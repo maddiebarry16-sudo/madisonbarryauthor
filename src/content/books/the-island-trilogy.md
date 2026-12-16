@@ -11,6 +11,11 @@ kindleUnlimited: false
 featured: false
 releaseDate: ""
 contentNote: ""
+boxSet: true
+includes:
+  - "src/content/books/amys-year.md"
+  - "src/content/books/amys-choice.md"
+  - "src/content/books/amys-island.md"
 hidden: false
 retailers:
   - store: "Amazon (Kindle)"

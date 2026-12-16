@@ -5,5 +5,7 @@
   "filterLabel": "Show:",
   "filterAllLabel": "All books",
   "standalonesHeading": "Standalones & short stories",
-  "seriesLinkLabel": "Series page on Amazon"
+  "seriesLinkLabel": "Series page on Amazon",
+  "boxSetEyebrow": "Box set",
+  "boxSetLinkLabel": "See the box set"
 }

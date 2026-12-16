@@ -97,6 +97,19 @@ content:
         label: Content note (optional)
         description: Content warnings, shown in a small box under the description.
         type: text
+      - name: boxSet
+        label: This is a box set / collection
+        description: Tick for omnibus editions of books already listed (e.g. The Island Trilogy). Box sets are shown separately below their series instead of in the reading order.
+        type: boolean
+        default: false
+      - name: includes
+        label: Books included (box sets only)
+        description: Pick the books this box set collects. Each of those book pages will show "Also available in" this box set.
+        type: reference
+        options:
+          collection: books
+          multiple: true
+          label: '{title}'
       - name: retailers
         label: Buy links
         description: The first link becomes the big red button.
@@ -169,6 +182,8 @@ content:
       - { name: filterAllLabel, label: '"All books" button text', type: string }
       - { name: standalonesHeading, label: Standalones heading, type: string }
       - { name: seriesLinkLabel, label: Series Amazon link text, type: string }
+      - { name: boxSetEyebrow, label: Small label above box set titles, type: string }
+      - { name: boxSetLinkLabel, label: Box set link text, type: string }
 
   - name: series
     label: Series descriptions
@@ -200,6 +215,9 @@ content:
       - { name: moreInSeriesHeading, label: '"More in this series" heading', type: string }
       - { name: backLabel, label: Back link text, type: string }
       - { name: noLinksText, label: Text when a book has no buy links, type: string }
+      - { name: boxSetPromoHeading, label: '"Also available in" heading (on books that are part of a box set)', type: string }
+      - { name: boxSetPromoLinkLabel, label: Box set link text, type: string }
+      - { name: booksInBoxSetHeading, label: '"Books in this box set" heading (on box set pages)', type: string }
 
   - name: about
     label: About page

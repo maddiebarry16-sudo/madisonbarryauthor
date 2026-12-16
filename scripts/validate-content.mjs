@@ -55,6 +55,12 @@ for (const { file, fm, body } of books) {
   if (!fm.hidden && !body.trim()) warnings.push(`${where}: "${fm.title}" has no description yet`);
   if (/PLACEHOLDER/.test(body)) warnings.push(`${where}: "${fm.title}" still has placeholder description text`);
   if (!fm.hidden && !(fm.retailers ?? []).some((r) => r?.url)) warnings.push(`${where}: "${fm.title}" has no buy links yet`);
+  const bookIds = new Set(books.map((b) => path.basename(b.file, '.md')));
+  for (const inc of fm.includes ?? []) {
+    const id = String(inc).split('/').pop().replace(/\.md$/, '');
+    if (!bookIds.has(id)) errors.push(`${where}: box set includes a book that doesn't exist: ${inc}`);
+  }
+  if (fm.boxSet && !(fm.includes ?? []).length) warnings.push(`${where}: "${fm.title}" is a box set but no "Books included" are picked`);
   for (const r of fm.retailers ?? []) {
     if (r?.url && !r.store && !r.label) errors.push(`${where}: a buy link has no store or button text`);
   }
