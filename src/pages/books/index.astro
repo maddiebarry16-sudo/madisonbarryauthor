@@ -1,0 +1,76 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import BookCard from '../../components/BookCard.astro';
+import page from '../../data/books-page.json';
+import { getBooks, groupBySeries, slugify } from '../../lib/books';
+
+const books = await getBooks();
+const { groups, standalones } = groupBySeries(books);
+const sections = [
+  ...groups.map((g) => ({ id: slugify(g.name), name: g.name, description: g.description, note: g.readingNote, url: g.seriesUrl, books: g.books })),
+  ...(standalones.length ? [{ id: 'standalones', name: page.standalonesHeading, description: '', note: '', url: '', books: standalones }] : []),
+];
+---
+
+<Layout title={page.seoTitle} description={page.intro}>
+  <div class="mx-auto max-w-6xl px-6 pt-10">
+    <header class="mb-10 text-center" data-reveal>
+      <h1 class="font-display text-[clamp(2.6rem,6vw,4rem)] font-semibold">{page.heading}</h1>
+      {page.intro && <p class="mx-auto mt-4 max-w-2xl font-body text-lg text-cream/80 italic">{page.intro}</p>}
+    </header>
+
+    <div class="mb-14 flex flex-wrap items-center justify-center gap-2" role="group" aria-label={page.filterLabel} data-filters>
+      {page.filterLabel && <span class="mr-1 font-ui text-sm text-muted">{page.filterLabel}</span>}
+      <button type="button" class="btn btn-ghost px-4 py-1.5 text-sm" aria-pressed="true" data-filter="all">{page.filterAllLabel}</button>
+      {
+        sections.map((s) => (
+          <button type="button" class="btn btn-ghost px-4 py-1.5 text-sm" aria-pressed="false" data-filter={s.id}>
+            {s.name}
+          </button>
+        ))
+      }
+    </div>
+
+    <div class="space-y-20">
+      {
+        sections.map((s) => (
+          <section id={s.id} class="scroll-mt-8" data-section={s.id}>
+            <h2 class="section-title mb-6">{s.name}</h2>
+            {s.description && <p class="mx-auto mb-3 max-w-3xl text-center font-body text-lg leading-relaxed text-cream/85">{s.description}</p>}
+            {s.note && <p class="mx-auto mb-3 max-w-3xl text-center font-body text-sm text-muted italic">{s.note}</p>}
+            {s.url && (
+              <p class="mb-3 text-center">
+                <a href={s.url} target="_blank" rel="noopener" class="font-body text-sm text-gold italic hover:underline">
+                  {page.seriesLinkLabel} →
+                </a>
+              </p>
+            )}
+            <div class="mt-10 grid grid-cols-2 gap-6 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
+              {s.books.map((b) => (
+                <BookCard book={b} />
+              ))}
+            </div>
+          </section>
+        ))
+      }
+    </div>
+  </div>
+
+  <style>
+    [aria-pressed='true'] {
+      border-color: var(--color-gold);
+      color: var(--color-gold);
+      background: rgb(201 162 126 / 0.1);
+    }
+  </style>
+
+  <script>
+    const buttons = document.querySelectorAll<HTMLButtonElement>('[data-filter]');
+    const sections = document.querySelectorAll<HTMLElement>('[data-section]');
+    function apply(id: string) {
+      buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filter === id)));
+      sections.forEach((s) => (s.hidden = id !== 'all' && s.dataset.section !== id));
+    }
+    buttons.forEach((b) => b.addEventListener('click', () => apply(b.dataset.filter!)));
+  </script>
+</Layout>

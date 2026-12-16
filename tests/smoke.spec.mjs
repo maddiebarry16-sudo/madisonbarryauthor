@@ -1,0 +1,117 @@
+// Data-driven smoke tests: everything is read from the content files,
+// so edits made in Pages CMS never cause false failures.
+import { test, expect } from '@playwright/test';
+import fs from 'node:fs';
+import path from 'node:path';
+import { parse as parseYaml } from 'yaml';
+
+const readJson = (f) => JSON.parse(fs.readFileSync(path.join('src/data', f), 'utf8'));
+const general = readJson('general.json');
+const series = readJson('series.json').series;
+
+const booksDir = 'src/content/books';
+const books = fs
+  .readdirSync(booksDir)
+  .filter((f) => f.endsWith('.md'))
+  .map((f) => {
+    const fm = parseYaml(fs.readFileSync(path.join(booksDir, f), 'utf8').split(/^---\s*$/m)[1]) ?? {};
+    return { slug: f.replace(/\.md$/, ''), ...fm };
+  })
+  .filter((b) => !b.hidden);
+
+const featured = books
+  .filter((b) => b.featured)
+  .sort((a, b) => new Date(b.releaseDate || 0) - new Date(a.releaseDate || 0))[0];
+
+const pages = ['/', '/books/', '/about/', ...books.map((b) => `/books/${b.slug}/`)];
+
+/** Collects console errors, page errors and failed same-site requests. */
+function watch(page) {
+  const problems = [];
+  page.on('console', (m) => m.type() === 'error' && problems.push(`console: ${m.text()}`));
+  page.on('pageerror', (e) => problems.push(`page error: ${e.message}`));
+  page.on('response', (r) => {
+    if (r.url().startsWith('http://127.0.0.1') && r.status() >= 400) problems.push(`${r.status()} ${r.url()}`);
+  });
+  page.on('requestfailed', (r) => {
+    if (r.url().startsWith('http://127.0.0.1')) problems.push(`failed: ${r.url()}`);
+  });
+  return problems;
+}
+
+for (const url of pages) {
+  test(`page loads cleanly: ${url}`, async ({ page }) => {
+    const problems = watch(page);
+    await page.goto(url);
+
+    // Load every lazy image, then check each one actually decoded.
+    await page.evaluate(() => document.querySelectorAll('img[loading="lazy"]').forEach((i) => (i.loading = 'eager')));
+    await page.waitForLoadState('networkidle');
+    const broken = await page.evaluate(() =>
+      [...document.images].filter((i) => i.getBoundingClientRect().width > 0 && (!i.complete || i.naturalWidth === 0)).map((i) => i.src),
+    );
+    expect(broken, 'images that failed to load').toEqual([]);
+
+    // Compiled CSS is applied (dark background).
+    const bg = await page.evaluate(() => getComputedStyle(document.documentElement).backgroundColor);
+    expect(bg).toBe('rgb(12, 10, 11)');
+
+    // No sideways scrolling.
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    expect(overflow, 'horizontal overflow in px').toBeLessThanOrEqual(0);
+
+    if (general.adultNotice) await expect(page.getByTestId('adult-notice')).toHaveText(general.adultNotice);
+
+    expect(problems).toEqual([]);
+  });
+}
+
+test('home page spotlights the featured book', async ({ page }) => {
+  test.skip(!featured, 'no featured book');
+  await page.goto('/');
+  await expect(page.getByTestId('hero').getByRole('heading', { level: 1 })).toHaveText(featured.title);
+});
+
+test('every series with books appears on the Books page, and the filter works', async ({ page }) => {
+  await page.goto('/books/');
+  const withBooks = series.filter((s) => books.some((b) => b.series === s.name));
+  for (const s of withBooks) await expect(page.getByRole('heading', { level: 2, name: s.name })).toBeVisible();
+
+  test.skip(withBooks.length < 2, 'filter needs two series');
+  const [first, second] = withBooks;
+  await page.getByRole('button', { name: first.name, exact: true }).click();
+  await expect(page.getByRole('heading', { level: 2, name: first.name })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 2, name: second.name })).toBeHidden();
+  await page.locator('[data-filter="all"]').click();
+  await expect(page.getByRole('heading', { level: 2, name: second.name })).toBeVisible();
+});
+
+test('book cards link to every visible book', async ({ page }) => {
+  await page.goto('/books/');
+  await expect(page.locator('[data-book-card]')).toHaveCount(books.length);
+});
+
+test('phone menu opens and shows every menu link', async ({ page }, info) => {
+  test.skip(info.project.name !== 'mobile', 'phone only');
+  await page.goto('/');
+  const menu = page.locator('[data-menu]');
+  await expect(menu).toBeHidden();
+  await page.locator('[data-menu-toggle]').click();
+  await expect(menu).toBeVisible();
+  for (const item of general.nav) await expect(menu.getByRole('link', { name: item.label })).toBeVisible();
+});
+
+test('back to top button works', async ({ page }) => {
+  await page.goto('/books/');
+  await page.evaluate(() => window.scrollTo({ top: document.body.scrollHeight, behavior: 'instant' }));
+  const btn = page.locator('[data-back-to-top]');
+  await expect(btn).not.toHaveClass(/opacity-0/);
+  await btn.click();
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeLessThan(5);
+});
+
+test('unknown pages show the custom 404 page', async ({ page }) => {
+  const res = await page.goto('/this-page-does-not-exist/');
+  expect(res?.status()).toBe(404);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(general.notFoundHeading);
+});

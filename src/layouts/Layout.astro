@@ -1,0 +1,159 @@
+---
+import '../styles/global.css';
+import general from '../data/general.json';
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+}
+const { title, description, image } = Astro.props;
+const pageTitle = title ? `${title} | ${general.siteTitle}` : general.siteTitle;
+const metaDescription = description || general.siteDescription;
+const shareImage = image || general.shareImage;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const isActive = (url: string) => {
+  const u = url.replace(/\/$/, '') || '/';
+  return u === '/' ? path === '/' : path === u || path.startsWith(u + '/');
+};
+const links = general.links.filter((l) => l.url);
+const year = new Date().getFullYear();
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={metaDescription} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="rating" content="adult" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={metaDescription} />
+    <meta property="og:url" content={canonical} />
+    {shareImage && <meta property="og:image" content={new URL(shareImage, Astro.site)} />}
+    <meta name="twitter:card" content={shareImage ? 'summary_large_image' : 'summary'} />
+    <meta name="theme-color" content="#0c0a0b" />
+  </head>
+  <body class="flex min-h-screen flex-col">
+    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded focus:bg-ink focus:px-4 focus:py-2">
+      {general.skipLinkLabel}
+    </a>
+
+    {
+      general.adultNotice && (
+        <div class="bg-ink-raised px-4 py-2 text-center font-body text-sm italic tracking-wide text-[#b79a9f]" data-testid="adult-notice">
+          {general.adultNotice}
+        </div>
+      )
+    }
+
+    <header class="relative z-40">
+      <div class="mx-auto flex max-w-6xl items-center justify-between px-6 py-5">
+        <a href="/" class="font-display text-3xl italic text-cream-bright transition-colors hover:text-gold">{general.siteTitle}</a>
+
+        <nav aria-label="Main" class="hidden sm:block">
+          <ul class="flex gap-8 font-body text-base tracking-wide">
+            {
+              general.nav.map((item) => (
+                <li>
+                  <a
+                    href={item.url}
+                    class:list={['transition-colors hover:text-gold', isActive(item.url) && 'text-gold']}
+                    aria-current={isActive(item.url) ? 'page' : undefined}
+                  >
+                    {item.label}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </nav>
+
+        <button
+          type="button"
+          class="font-ui text-sm tracking-widest uppercase text-cream sm:hidden"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+          data-menu-toggle
+          data-open-label={general.menuOpenLabel}
+          data-close-label={general.menuCloseLabel}
+        >
+          {general.menuOpenLabel}
+        </button>
+      </div>
+
+      <nav id="mobile-menu" aria-label="Mobile" class="hidden border-y border-line bg-ink-raised sm:hidden" data-menu>
+        <ul class="flex flex-col px-6 py-2 font-body text-lg">
+          {
+            general.nav.map((item) => (
+              <li>
+                <a href={item.url} class:list={['block py-3', isActive(item.url) && 'text-gold']}>
+                  {item.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+    </header>
+
+    <main id="main" class="flex-1">
+      <slot />
+    </main>
+
+    <footer class="mt-20 border-t border-line">
+      <div class="mx-auto max-w-6xl px-6 py-10 text-center font-body text-sm text-muted">
+        {
+          links.length > 0 && (
+            <ul class="mb-6 flex flex-wrap justify-center gap-x-6 gap-y-2">
+              {links.map((l) => (
+                <li>
+                  <a href={l.url} class="transition-colors hover:text-gold" target="_blank" rel="noopener">
+                    {l.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )
+        }
+        {general.footerNotice && <p class="italic">{general.footerNotice}</p>}
+        <p class="mt-2">&copy; {year} {general.copyrightName}</p>
+      </div>
+    </footer>
+
+    <button
+      type="button"
+      class="btn btn-ghost pointer-events-none fixed right-5 bottom-5 z-30 bg-ink/80 px-4 py-2 text-xs opacity-0 backdrop-blur transition-opacity"
+      data-back-to-top
+      aria-label={general.backToTopLabel}
+    >
+      ↑ <span class="hidden sm:inline">{general.backToTopLabel}</span>
+    </button>
+
+    <script>
+      const toggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
+      const menu = document.querySelector<HTMLElement>('[data-menu]');
+      toggle?.addEventListener('click', () => {
+        const open = toggle.getAttribute('aria-expanded') !== 'true';
+        toggle.setAttribute('aria-expanded', String(open));
+        toggle.textContent = (open ? toggle.dataset.closeLabel : toggle.dataset.openLabel) ?? '';
+        menu?.classList.toggle('hidden', !open);
+      });
+
+      const top = document.querySelector<HTMLButtonElement>('[data-back-to-top]');
+      const update = () => {
+        const show = window.scrollY > 600;
+        top?.classList.toggle('opacity-0', !show);
+        top?.classList.toggle('pointer-events-none', !show);
+      };
+      window.addEventListener('scroll', update, { passive: true });
+      update();
+      top?.addEventListener('click', () => window.scrollTo({ top: 0 }));
+    </script>
+  </body>
+</html>

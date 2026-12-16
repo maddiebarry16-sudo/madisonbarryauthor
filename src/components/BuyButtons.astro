@@ -1,0 +1,23 @@
+---
+import type { Book } from '../lib/books';
+
+interface Props {
+  retailers: Book['data']['retailers'];
+  emptyText?: string;
+}
+const { retailers, emptyText } = Astro.props;
+---
+
+{
+  retailers.length > 0 ? (
+    <div class="flex flex-wrap gap-3" data-buy-buttons>
+      {retailers.map((r, i) => (
+        <a href={r.url} class:list={['btn', i === 0 ? 'btn-primary' : 'btn-ghost']} target="_blank" rel="noopener">
+          {r.label || r.store}
+        </a>
+      ))}
+    </div>
+  ) : (
+    emptyText && <p class="font-body text-muted italic">{emptyText}</p>
+  )
+}
