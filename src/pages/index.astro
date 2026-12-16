@@ -1,0 +1,109 @@
+---
+import Layout from '../layouts/Layout.astro';
+import BookCover from '../components/BookCover.astro';
+import BookCard from '../components/BookCard.astro';
+import BuyButtons from '../components/BuyButtons.astro';
+import home from '../data/home.json';
+import { getBooks, getFeatured, groupBySeries, bookUrl, firstParagraph, slugify } from '../lib/books';
+
+const books = await getBooks();
+const featured = getFeatured(books);
+const { groups, standalones } = groupBySeries(books.filter((b) => b !== featured));
+const teaser = home.heroTeaser || (featured ? firstParagraph(featured.body) : '');
+---
+
+<Layout title={home.seoTitle || undefined}>
+  {
+    featured && (
+      <section class="candle-glow relative" data-testid="hero">
+        <div class="mx-auto grid max-w-6xl items-center gap-10 px-6 pt-10 pb-20 md:grid-cols-[minmax(240px,360px)_1fr] md:gap-14 md:pt-16">
+          <a href={bookUrl(featured)} class="mx-auto block w-full max-w-[280px] md:max-w-none" data-reveal>
+            <BookCover title={featured.data.title} cover={featured.data.cover} alt={featured.data.coverAlt} glow eager />
+          </a>
+          <div data-reveal="2">
+            <div class="mb-5 flex flex-wrap gap-2">
+              {featured.data.status && <span class="badge">{featured.data.status}</span>}
+            </div>
+            {featured.data.seriesLabel && <p class="mb-2 font-body text-lg text-gold italic">{featured.data.seriesLabel}</p>}
+            <h1 class="font-display text-[clamp(2.8rem,7vw,5.2rem)] leading-[1.05] font-semibold">{featured.data.title}</h1>
+            {featured.data.tagline && <p class="mt-3 font-body text-lg text-cream/80 italic">{featured.data.tagline}</p>}
+            {teaser && <p class="mt-6 mb-4 max-w-2xl font-body text-lg leading-relaxed text-cream/90">{teaser}</p>}
+            {
+              home.heroMoreLabel && (
+                <a href={bookUrl(featured)} class="mb-8 inline-block font-body text-gold italic underline-offset-4 hover:underline">
+                  {home.heroMoreLabel} →
+                </a>
+              )
+            }
+            <BuyButtons retailers={featured.data.retailers} />
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <div class="mx-auto max-w-6xl space-y-20 px-6">
+    {home.seriesHeading && <h2 class="section-title pt-4">{home.seriesHeading}</h2>}
+
+    {
+      groups.map((g) => (
+        <section aria-labelledby={`series-${slugify(g.name)}`}>
+          <div class="mb-8 flex flex-wrap items-baseline justify-between gap-4 border-b border-line pb-3">
+            <h3 id={`series-${slugify(g.name)}`} class="font-display text-2xl text-cream-bright italic">
+              {g.name}
+            </h3>
+            {home.seriesLinkLabel && (
+              <a href={`/books/#${slugify(g.name)}`} class="font-body text-sm text-gold italic hover:underline">
+                {home.seriesLinkLabel} →
+              </a>
+            )}
+          </div>
+          <div class="grid grid-cols-3 gap-4 sm:gap-6 md:grid-cols-6">
+            {g.books.slice(0, 6).map((b) => (
+              <BookCard book={b} />
+            ))}
+          </div>
+        </section>
+      ))
+    }
+
+    {
+      standalones.length > 0 && (
+        <section aria-labelledby="standalones">
+          <div class="mb-8 border-b border-line pb-3">
+            <h3 id="standalones" class="font-display text-2xl text-cream-bright italic">
+              {home.standalonesHeading}
+            </h3>
+          </div>
+          <div class="grid grid-cols-3 gap-4 sm:gap-6 md:grid-cols-6">
+            {standalones.map((b) => (
+              <BookCard book={b} />
+            ))}
+          </div>
+        </section>
+      )
+    }
+
+    {
+      (home.aboutHeading || home.aboutText) && (
+        <section
+          class:list={[
+            'candle-glow mx-auto grid max-w-4xl items-center gap-10 rounded-lg border border-line px-6 py-12 sm:px-12',
+            home.aboutImage ? 'md:grid-cols-[200px_1fr]' : 'text-center',
+          ]}
+        >
+          {home.aboutImage && <img src={home.aboutImage} alt="" class="mx-auto aspect-square w-48 rounded-full object-cover" loading="lazy" />}
+          <div>
+            {home.aboutHeading && <h2 class="mb-4 font-display text-3xl text-cream-bright italic">{home.aboutHeading}</h2>}
+            {home.aboutText && <p class="mb-6 font-body text-lg leading-relaxed text-cream/90">{home.aboutText}</p>}
+            {home.aboutButton && (
+              <a href="/about/" class="btn btn-ghost">
+                {home.aboutButton}
+              </a>
+            )}
+          </div>
+        </section>
+      )
+    }
+  </div>
+</Layout>

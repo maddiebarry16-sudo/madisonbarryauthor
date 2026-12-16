@@ -1,0 +1,32 @@
+---
+// A 2:3 portrait book cover. If no cover image is set yet, shows a typographic stand-in.
+interface Props {
+  title: string;
+  cover?: string;
+  alt?: string;
+  class?: string;
+  glow?: boolean;
+  eager?: boolean;
+}
+const { title, cover, alt, class: className, glow = false, eager = false } = Astro.props;
+---
+
+<div class:list={['aspect-[2/3] w-full overflow-hidden rounded', glow && 'cover-glow', className]}>
+  {
+    cover ? (
+      <img
+        src={cover}
+        alt={alt || title}
+        class="h-full w-full object-cover"
+        loading={eager ? 'eager' : 'lazy'}
+        decoding="async"
+        width="600"
+        height="900"
+      />
+    ) : (
+      <div class="flex h-full w-full items-center justify-center rounded border border-[#5a1a26] bg-gradient-to-b from-[#2a0b12] to-[#080606] p-6 text-center" role="img" aria-label={title}>
+        <span class="font-display text-[clamp(1.4rem,4vw,2.6rem)] leading-tight text-[#e8d3c0] italic">{title}</span>
+      </div>
+    )
+  }
+</div>

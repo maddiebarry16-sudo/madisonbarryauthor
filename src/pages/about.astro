@@ -1,0 +1,48 @@
+---
+import Layout from '../layouts/Layout.astro';
+import about from '../data/about.json';
+import general from '../data/general.json';
+import { paragraphs } from '../lib/books';
+
+const links = general.links.filter((l) => l.url);
+---
+
+<Layout title={about.seoTitle} description={paragraphs(about.bio)[0]}>
+  <div class="candle-glow">
+    <div
+      class:list={[
+        'mx-auto grid max-w-5xl items-center gap-12 px-6 pt-12 pb-10',
+        about.photo ? 'md:grid-cols-[minmax(220px,340px)_1fr]' : 'max-w-3xl text-center',
+      ]}
+    >
+      {
+        about.photo && (
+          <img src={about.photo} alt={about.photoAlt} class="cover-glow mx-auto w-full max-w-[300px] rounded object-cover" data-reveal />
+        )
+      }
+      <div data-reveal="2">
+        <h1 class="mb-8 font-display text-[clamp(2.6rem,6vw,4rem)] font-semibold">{about.heading}</h1>
+        <div class="space-y-5 font-body text-lg leading-relaxed text-cream/90">
+          {paragraphs(about.bio).map((p) => <p>{p}</p>)}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  {
+    links.length > 0 && (
+      <section class="mx-auto mt-10 max-w-3xl px-6 text-center">
+        {about.linksHeading && <h2 class="section-title mb-8">{about.linksHeading}</h2>}
+        <ul class="flex flex-wrap justify-center gap-3">
+          {links.map((l) => (
+            <li>
+              <a href={l.url} target="_blank" rel="noopener" class="btn btn-ghost">
+                {l.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )
+  }
+</Layout>

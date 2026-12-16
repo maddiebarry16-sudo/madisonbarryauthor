@@ -1,0 +1,115 @@
+// Checks the site's content files before building.
+// ERRORS block publishing; WARNINGS are printed but don't block.
+import fs from 'node:fs';
+import path from 'node:path';
+import { parse as parseYaml } from 'yaml';
+
+const root = process.cwd();
+const errors = [];
+const warnings = [];
+const MAX_FILE = 25 * 1024 * 1024; // Cloudflare's per-file limit
+const BIG_IMAGE = 2 * 1024 * 1024;
+
+const rel = (p) => path.relative(root, p).replaceAll('\\', '/');
+
+// ---------- JSON data files
+const dataDir = path.join(root, 'src/data');
+const data = {};
+for (const f of fs.readdirSync(dataDir).filter((f) => f.endsWith('.json'))) {
+  const file = path.join(dataDir, f);
+  try {
+    data[f] = JSON.parse(fs.readFileSync(file, 'utf8'));
+  } catch (e) {
+    errors.push(`${rel(file)} is not valid JSON: ${e.message}`);
+  }
+}
+
+// ---------- Book Markdown files
+const booksDir = path.join(root, 'src/content/books');
+const books = [];
+for (const f of fs.readdirSync(booksDir).filter((f) => f.endsWith('.md'))) {
+  const file = path.join(booksDir, f);
+  const text = fs.readFileSync(file, 'utf8');
+  const m = text.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/);
+  if (!m) {
+    errors.push(`${rel(file)} is missing its --- settings block at the top`);
+    continue;
+  }
+  try {
+    books.push({ file, fm: parseYaml(m[1]) ?? {}, body: m[2] });
+  } catch (e) {
+    errors.push(`${rel(file)} has a broken settings block: ${e.message}`);
+  }
+}
+
+const seriesNames = new Set((data['series.json']?.series ?? []).map((s) => s.name));
+const visible = books.filter((b) => !b.fm.hidden);
+
+for (const { file, fm, body } of books) {
+  const where = rel(file);
+  if (!fm.title) errors.push(`${where}: the book has no title`);
+  if (fm.series && fm.series !== 'Standalone' && !seriesNames.has(fm.series)) {
+    errors.push(`${where}: series "${fm.series}" isn't listed in "Series descriptions" (src/data/series.json)`);
+  }
+  if (!fm.hidden && !fm.cover) warnings.push(`${where}: "${fm.title}" has no cover image yet (a text placeholder is shown)`);
+  if (!fm.hidden && !body.trim()) warnings.push(`${where}: "${fm.title}" has no description yet`);
+  if (/PLACEHOLDER/.test(body)) warnings.push(`${where}: "${fm.title}" still has placeholder description text`);
+  if (!fm.hidden && !(fm.retailers ?? []).some((r) => r?.url)) warnings.push(`${where}: "${fm.title}" has no buy links yet`);
+  for (const r of fm.retailers ?? []) {
+    if (r?.url && !r.store && !r.label) errors.push(`${where}: a buy link has no store or button text`);
+  }
+}
+if (!visible.some((b) => b.fm.featured)) warnings.push('No book is ticked "Feature on the home page", so the home page has no spotlight');
+
+// ---------- Every link and media path in data + books
+const mediaRefs = [];
+function walk(value, where) {
+  if (typeof value === 'string') {
+    const v = value.trim();
+    if (!v) return;
+    if (/^\/(images|videos)\//.test(v)) mediaRefs.push({ ref: v, where });
+    else if (/^http:\/\//.test(v)) errors.push(`${where}: link must start with https:// (not http://): ${v}`);
+    else if (/^https:\/\//.test(v)) {
+      try {
+        new URL(v);
+      } catch {
+        errors.push(`${where}: broken link: ${v}`);
+      }
+    } else if (/^(www\.|[a-z0-9-]+\.(com|org|net|co)\b)/i.test(v)) errors.push(`${where}: link is missing https:// at the start: ${v}`);
+  } else if (Array.isArray(value)) value.forEach((v) => walk(v, where));
+  else if (value && typeof value === 'object') Object.values(value).forEach((v) => walk(v, where));
+}
+for (const [f, v] of Object.entries(data)) walk(v, `src/data/${f}`);
+for (const { file, fm, body } of books) {
+  walk(fm, rel(file));
+  for (const [, src] of body.matchAll(/!\[[^\]]*\]\(([^)\s]+)/g)) walk(src, rel(file));
+}
+for (const { ref, where } of mediaRefs) {
+  const decoded = decodeURIComponent(ref.split(/[?#]/)[0]);
+  if (!fs.existsSync(path.join(root, 'public', decoded))) errors.push(`${where}: image not found: ${ref}`);
+}
+
+// ---------- File sizes under public/
+function* filesIn(dir) {
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const p = path.join(dir, entry.name);
+    if (entry.isDirectory()) yield* filesIn(p);
+    else yield p;
+  }
+}
+for (const file of filesIn(path.join(root, 'public'))) {
+  const size = fs.statSync(file).size;
+  const mb = (size / 1024 / 1024).toFixed(1);
+  if (size > MAX_FILE) errors.push(`${rel(file)} is ${mb} MB — the limit is 25 MB per file`);
+  else if (size > BIG_IMAGE && /\.(jpe?g|png|webp|gif)$/i.test(file)) warnings.push(`${rel(file)} is ${mb} MB — it will load slowly; under 2 MB is better`);
+}
+
+// ---------- Report
+for (const w of warnings) console.warn(`⚠  ${w}`);
+for (const e of errors) console.error(`✖  ${e}`);
+console.log(`\nChecked ${Object.keys(data).length} data files, ${books.length} books, ${mediaRefs.length} image references.`);
+if (errors.length) {
+  console.error(`${errors.length} problem(s) must be fixed before publishing.`);
+  process.exit(1);
+}
+console.log(warnings.length ? `OK, with ${warnings.length} warning(s).` : 'All good.');

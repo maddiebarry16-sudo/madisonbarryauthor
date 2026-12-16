@@ -1,0 +1,250 @@
+# Pages CMS configuration — turns the site's content files into simple edit forms.
+# Edit on the STAGING branch, check the preview, then publish staging -> main.
+
+settings:
+  content:
+    merge: true
+
+media:
+  - name: images
+    label: Images
+    input: public/images
+    output: /images
+    categories: [image]
+    rename: safe
+    maxsize: 10MB
+
+content:
+  # ---------------------------------------------------------------- Books
+  - name: books
+    label: Books
+    icon: Book
+    type: collection
+    path: src/content/books
+    format: yaml-frontmatter
+    filename: '{primary}.md'
+    create:
+      label: Add a book
+    view:
+      fields: [title, series, status, featured]
+      primary: title
+      sort: [title, series]
+      search: [title, series]
+      default:
+        sort: title
+        order: asc
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: tagline
+        label: Tagline (optional)
+        description: A short line under the title, e.g. "A BDSM Romance". Leave blank to hide.
+        type: string
+      - name: cover
+        label: Cover image
+        description: Portrait book cover (2:3 shape, e.g. 1600 × 2400). JPG or PNG under 2 MB loads fastest.
+        type: image
+        options:
+          path: public/images/covers
+      - name: coverAlt
+        label: Cover description for screen readers (optional)
+        description: Leave blank to use the book title.
+        type: string
+      - name: series
+        label: Series
+        description: Pick "Standalone" for books that aren't part of a series. To add a brand-new series, ask Claude.
+        type: select
+        options:
+          values:
+            - Standalone
+            - The Benjaminites
+            - The Island Series
+            - The House Series
+            - The Disciplinary Diversion Series
+      - name: seriesOrder
+        label: Position in list
+        description: Books are sorted by this number within their series (1 first). Standalones use it too.
+        type: number
+        default: 1
+      - name: seriesLabel
+        label: Series line (optional)
+        description: Shown above the title, e.g. "The Island Series · Book Two".
+        type: string
+      - name: status
+        label: Status badge (optional)
+        description: Leave blank for no badge.
+        type: select
+        options:
+          values: ['Out Now', 'New Release', 'Coming Soon', 'Pre-order Now', 'Free']
+      - name: kindleUnlimited
+        label: Show "Kindle Unlimited" badge
+        type: boolean
+        default: false
+      - name: featured
+        label: Feature on the home page
+        description: The big spotlight at the top of the home page. If several books are ticked, the newest release date wins.
+        type: boolean
+        default: false
+      - name: releaseDate
+        label: Release date (optional)
+        type: date
+        default: ''
+        options:
+          format: yyyy-MM-dd
+      - name: contentNote
+        label: Content note (optional)
+        description: Content warnings, shown in a small box under the description.
+        type: text
+      - name: retailers
+        label: Buy links
+        description: The first link becomes the big red button.
+        type: object
+        list: true
+        fields:
+          - name: store
+            label: Store
+            type: select
+            options:
+              values:
+                - Amazon (Kindle)
+                - Amazon (Paperback)
+                - Apple Books
+                - Barnes & Noble
+                - Kobo
+                - Smashwords
+                - Google Play
+                - Books2Read
+                - Other
+          - name: label
+            label: Button text (optional)
+            description: Leave blank to use the store name.
+            type: string
+          - name: url
+            label: Link
+            type: string
+            required: true
+            pattern:
+              regex: '^https://'
+              message: Links must start with https://
+      - name: hidden
+        label: Hide this book from the site
+        type: boolean
+        default: false
+      - name: body
+        label: Description / blurb
+        type: rich-text
+        options:
+          format: markdown
+
+  # ---------------------------------------------------------------- Pages
+  - name: home
+    label: Home page
+    icon: Home
+    type: file
+    path: src/data/home.json
+    fields:
+      - { name: seoTitle, label: Browser tab title (optional), type: string, description: Leave blank to use just "Madison Barry". }
+      - { name: heroTeaser, label: Spotlight teaser (optional), type: text, description: Short text next to the featured book. Leave blank to use the first paragraph of its description. }
+      - { name: heroMoreLabel, label: '"Read more" link text', type: string }
+      - { name: seriesHeading, label: Series section heading, type: string }
+      - { name: seriesLinkLabel, label: '"See the whole series" link text', type: string }
+      - { name: standalonesHeading, label: Standalones heading, type: string }
+      - { name: aboutHeading, label: About box heading, type: string }
+      - { name: aboutText, label: About box text, type: text }
+      - { name: aboutButton, label: About box button text, type: string }
+      - { name: aboutImage, label: About box photo (optional), type: image }
+
+  - name: books-page
+    label: Books page
+    icon: Books
+    type: file
+    path: src/data/books-page.json
+    fields:
+      - { name: seoTitle, label: Browser tab title, type: string }
+      - { name: heading, label: Heading, type: string }
+      - { name: intro, label: Intro text, type: text }
+      - { name: filterLabel, label: Filter label, type: string }
+      - { name: filterAllLabel, label: '"All books" button text', type: string }
+      - { name: standalonesHeading, label: Standalones heading, type: string }
+      - { name: seriesLinkLabel, label: Series Amazon link text, type: string }
+
+  - name: series
+    label: Series descriptions
+    icon: Stack2
+    type: file
+    path: src/data/series.json
+    fields:
+      - name: series
+        label: Series (in the order they appear on the Books page)
+        description: The name must match the Series choice on each book exactly. To add a brand-new series, ask Claude.
+        type: object
+        list: true
+        fields:
+          - { name: name, label: Series name, type: string, required: true }
+          - { name: description, label: Description (optional), type: text }
+          - { name: readingNote, label: Reading note (optional), type: text }
+          - { name: seriesUrl, label: Series page on Amazon (optional), type: string }
+
+  - name: book-page
+    label: Book page labels
+    icon: Tag
+    type: file
+    path: src/data/book-page.json
+    fields:
+      - { name: buyHeading, label: Buy section heading, type: string }
+      - { name: kindleUnlimitedBadge, label: Kindle Unlimited badge text, type: string }
+      - { name: contentNoteHeading, label: Content note heading, type: string }
+      - { name: releaseDateLabel, label: Release date label, type: string }
+      - { name: moreInSeriesHeading, label: '"More in this series" heading', type: string }
+      - { name: backLabel, label: Back link text, type: string }
+      - { name: noLinksText, label: Text when a book has no buy links, type: string }
+
+  - name: about
+    label: About page
+    icon: User
+    type: file
+    path: src/data/about.json
+    fields:
+      - { name: seoTitle, label: Browser tab title, type: string }
+      - { name: heading, label: Heading, type: string }
+      - { name: photo, label: Author photo (optional), type: image }
+      - { name: photoAlt, label: Photo description, type: string }
+      - { name: bio, label: Bio, type: text, description: Leave a blank line between paragraphs. }
+      - { name: linksHeading, label: Links heading, type: string }
+
+  - name: general
+    label: Site-wide settings
+    icon: Settings
+    type: file
+    path: src/data/general.json
+    fields:
+      - { name: siteTitle, label: Site name, type: string, required: true }
+      - { name: siteDescription, label: Search engine description, type: text }
+      - { name: shareImage, label: Social share image (optional), type: image, description: Shown when the site is shared on social media. 1200 × 630 works best. }
+      - { name: adultNotice, label: Adults-only notice (top bar), type: string, description: Leave blank to hide the bar. }
+      - name: nav
+        label: Menu
+        type: object
+        list: true
+        fields:
+          - { name: label, label: Text, type: string }
+          - { name: url, label: Link, type: string }
+      - name: links
+        label: Social & reading links (footer and About page)
+        description: Leave a link blank to hide it.
+        type: object
+        list: true
+        fields:
+          - { name: label, label: Name, type: string }
+          - { name: url, label: Link, type: string }
+      - { name: footerNotice, label: Footer notice, type: string }
+      - { name: copyrightName, label: Copyright name, type: string }
+      - { name: backToTopLabel, label: Back-to-top button text, type: string }
+      - { name: skipLinkLabel, label: Skip-link text (screen readers), type: string }
+      - { name: menuOpenLabel, label: Phone menu button text, type: string }
+      - { name: menuCloseLabel, label: Phone menu close text, type: string }
+      - { name: notFoundHeading, label: 404 page heading, type: string }
+      - { name: notFoundText, label: 404 page text, type: text }
+      - { name: notFoundButton, label: 404 page button text, type: string }

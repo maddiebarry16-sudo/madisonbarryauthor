@@ -2,6 +2,15 @@
 
 This is Madison Barry's author website. The owner is not a developer. Explain things in plain English. The agreed scope is in `SITE-PLAN.md`.
 
+## Where things live
+
+- `src/content/books/*.md`: one file per book. The settings block holds the details; the text below it is the blurb. The schema is in `src/content.config.ts`.
+- `src/data/*.json`: all other text (home, books page, book-page labels, about, series list, site-wide settings).
+- `.pages.yml`: Pages CMS forms. When adding a series, add it to **both** `src/data/series.json` and the `series` select options here.
+- `public/images/covers/`: book covers.
+- `scripts/validate-*.mjs`, `tests/smoke.spec.mjs`, `.github/workflows/ci.yml`: the automated checks (the job is named `verify`).
+- Local preview: `npm run dev` (port 4321).
+
 ## Rules
 
 1. **No hardcoded copy or media in templates.** Every visible heading, label, paragraph, button, link, image, and book detail must live in `src/data/*.json` or a Markdown collection, and be mapped with plain-English labels in `.pages.yml` so it can be edited in Pages CMS. When an optional field is blank, hide it cleanly.

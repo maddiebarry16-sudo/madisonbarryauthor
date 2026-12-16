@@ -1,0 +1,29 @@
+{
+  "siteTitle": "Madison Barry",
+  "siteDescription": "Dark erotica and BDSM romance by Madison Barry — The Island, The House, The Disciplinary Diversion Series, and more.",
+  "shareImage": "",
+  "adultNotice": "Adult fiction · intended for readers 18+",
+  "skipLinkLabel": "Skip to content",
+  "menuOpenLabel": "Menu",
+  "menuCloseLabel": "Close",
+  "nav": [
+    { "label": "Home", "url": "/" },
+    { "label": "Books", "url": "/books/" },
+    { "label": "About", "url": "/about/" }
+  ],
+  "links": [
+    { "label": "Amazon", "url": "https://www.amazon.com/stores/author/B01HUJ2DVC" },
+    { "label": "Goodreads", "url": "" },
+    { "label": "Facebook", "url": "https://www.facebook.com/MadisonBarryAuthor/" },
+    { "label": "Instagram", "url": "" },
+    { "label": "TikTok", "url": "https://www.tiktok.com/@maddiebarryauthor" },
+    { "label": "Medium", "url": "https://medium.com/@maddiebarry16" },
+    { "label": "Free stories on Literotica", "url": "https://www.literotica.com/stories/memberpage.php?uid=3223042&page=submissions" }
+  ],
+  "footerNotice": "Madison Barry's books are intended for an adult audience.",
+  "copyrightName": "Madison Barry",
+  "backToTopLabel": "Back to top",
+  "notFoundHeading": "This page has slipped its restraints",
+  "notFoundText": "The page you were looking for doesn't exist. Try the books instead.",
+  "notFoundButton": "Browse the books"
+}
