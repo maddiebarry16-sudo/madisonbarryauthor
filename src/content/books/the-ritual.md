@@ -1,27 +1,30 @@
 ---
-title: "The Ritual"
+title: The Ritual
 tagline: ""
-series: "The Benjaminites"
-seriesOrder: 1
-seriesLabel: "The Benjaminites · Book One"
-cover: "/images/covers/the-ritual.jpg"
+cover: /images/covers/the-ritual.jpg
 coverAlt: "The Ritual cover: a woman's silhouette against a full moon"
-status: "Out Now"
+series: The Benjaminites
+seriesOrder: 1
+seriesLabel: The Benjaminites · Book One
+status: Out Now
 kindleUnlimited: true
 featured: true
 releaseDate: 2026-12-18
-contentNote: "CW: strong BDSM, dubcon, sexual abuse, miscarriage, religious trauma, punishment"
-hidden: false
+contentNote: >-
+  CW: strong BDSM, dubcon, sexual abuse, miscarriage, religious trauma,
+  punishment
+boxSet: false
+includes: []
 retailers:
-  - store: "Amazon (Kindle)"
+  - store: Amazon (Kindle)
     label: ""
-    url: "https://www.amazon.com/Ritual-Benjaminites-Book-One-ebook/dp/B0HVV7HNFV"
+    url: https://www.amazon.com/Ritual-Benjaminites-Book-One-ebook/dp/B0HVV7HNFV
+hidden: false
 ---
-
-At the Second Full Moon of Autumn, I was summoned for my Ritual.\
-The Ritual.\
-We had many rituals, of course, but this was The Ritual.\
-Mysterious, frightening, holy.
+> A*t the Second Full Moon of Autumn, I was summoned for my Ritual.*  
+> *The Ritual.*  
+> *We had many rituals, of course, but this was The Ritual.*  
+> *Mysterious, frightening, holy.*
 
 I had waited nineteen years for the night when I would be opened so that my spirit could finally enter my body. On this night, I was holy, and afterward, I would be a woman.
 
