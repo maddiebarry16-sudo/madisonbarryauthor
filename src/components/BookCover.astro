@@ -11,13 +11,24 @@ interface Props {
 const { title, cover, alt, class: className, glow = false, eager = false } = Astro.props;
 ---
 
-<div class:list={['aspect-[2/3] w-full overflow-hidden rounded', glow && 'cover-glow', className]}>
+<!--
+  Large "glow" covers keep the 2:3 space but let the page background show around
+  covers that aren't exactly 2:3; the glow follows the cover's real edges.
+-->
+<div
+  class:list={[
+    'aspect-[2/3] w-full rounded',
+    glow && cover ? 'flex items-center justify-center' : 'overflow-hidden',
+    glow && !cover && 'cover-glow',
+    className,
+  ]}
+>
   {
     cover ? (
       <img
         src={cover}
         alt={alt || title}
-        class="h-full w-full bg-ink object-contain"
+        class:list={[glow ? 'cover-glow h-auto max-h-full w-auto max-w-full rounded' : 'h-full w-full bg-ink object-contain']}
         loading={eager ? 'eager' : 'lazy'}
         decoding="async"
         width="600"

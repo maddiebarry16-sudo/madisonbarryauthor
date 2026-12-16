@@ -43,13 +43,14 @@ const released = d.releaseDate?.toLocaleDateString('en-US', { year: 'numeric', m
         <a href="/books/" class="mb-6 inline-block font-body text-sm text-muted italic hover:text-gold">← {labels.backLabel}</a>
         <div class="mb-4 flex flex-wrap gap-2">
           {d.status && <span class="badge">{d.status}</span>}
+          {d.bannedByAmazon && labels.bannedBadge && <span class="badge badge-banned" data-banned-badge>{labels.bannedBadge}</span>}
           {d.kindleUnlimited && labels.kindleUnlimitedBadge && <span class="badge badge-red">{labels.kindleUnlimitedBadge}</span>}
         </div>
-        {d.seriesLabel && <p class="mb-2 font-body text-lg text-gold italic">{d.seriesLabel}</p>}
-        <h1 class="font-display text-[clamp(2.4rem,6vw,4.2rem)] leading-[1.08] font-semibold">{d.title}</h1>
-        {d.tagline && <p class="mt-3 font-body text-lg text-cream/80 italic">{d.tagline}</p>}
+        {d.seriesLabel && <p class="mb-2 font-body text-base text-gold italic">{d.seriesLabel}</p>}
+        <h1 class="font-display text-[clamp(1.8rem,3.6vw,2.7rem)] leading-[1.15] font-semibold">{d.title}</h1>
+        {d.tagline && <p class="mt-2 font-body text-base text-cream/80 italic">{d.tagline}</p>}
 
-        <div class="prose prose-invert prose-lg mt-8 max-w-none font-body prose-p:text-cream/90 prose-a:text-gold prose-hr:border-line">
+        <div class="prose prose-invert prose-sm mt-6 max-w-2xl font-body sm:prose-base prose-p:text-cream/90 prose-p:leading-relaxed prose-a:text-gold prose-hr:border-line prose-blockquote:border-gold/50 [&_blockquote_p]:before:content-none [&_blockquote_p]:after:content-none">
           <Content />
         </div>
 
