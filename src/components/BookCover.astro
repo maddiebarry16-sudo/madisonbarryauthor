@@ -17,7 +17,7 @@ const { title, cover, alt, class: className, glow = false, eager = false } = Ast
       <img
         src={cover}
         alt={alt || title}
-        class="h-full w-full object-cover"
+        class="h-full w-full bg-ink object-contain"
         loading={eager ? 'eager' : 'lazy'}
         decoding="async"
         width="600"

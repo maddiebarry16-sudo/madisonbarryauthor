@@ -38,7 +38,12 @@ export function slugify(s: string) {
 /** First paragraph of a Markdown blurb, as plain text. */
 export function firstParagraph(md: string | undefined) {
   const para = (md ?? '').trim().split(/\n\s*\n/)[0] ?? '';
-  return para.replace(/<[^>]+>/g, '').replace(/[*_]/g, '').trim();
+  return para
+    .replace(/<br\s*\/?>/g, '\n')
+    .replace(/(\\| {2,})\r?\n/g, '\n') // Markdown hard line breaks
+    .replace(/<[^>]+>/g, '')
+    .replace(/[*_]/g, '')
+    .trim();
 }
 
 export function paragraphs(text: string | undefined) {
