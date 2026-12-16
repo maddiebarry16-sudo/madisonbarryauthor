@@ -4,6 +4,7 @@ import Layout from '../../layouts/Layout.astro';
 import BookCover from '../../components/BookCover.astro';
 import BookCard from '../../components/BookCard.astro';
 import BuyButtons from '../../components/BuyButtons.astro';
+import BoxSetCard from '../../components/BoxSetCard.astro';
 import labels from '../../data/book-page.json';
 import { getBooks, firstParagraph, type Book } from '../../lib/books';
 
@@ -19,7 +20,15 @@ interface Props {
 const { book, books } = Astro.props;
 const d = book.data;
 const { Content } = await render(book);
-const siblings = d.series ? books.filter((b) => b.data.series === d.series && b.id !== book.id) : [];
+// On a box set's page: the books it collects. On any other page: other (non-box-set) books in the series.
+const siblings = d.boxSet
+  ? books.filter((b) => d.includes.includes(b.id))
+  : d.series && d.series !== 'Standalone'
+    ? books.filter((b) => b.data.series === d.series && b.id !== book.id && !b.data.boxSet)
+    : [];
+const siblingsHeading = d.boxSet ? labels.booksInBoxSetHeading : labels.moreInSeriesHeading;
+// Box sets that include this book.
+const inBoxSets = books.filter((b) => b.data.boxSet && b.data.includes.includes(book.id));
 const released = d.releaseDate?.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
 ---
 
@@ -63,6 +72,19 @@ const released = d.releaseDate?.toLocaleDateString('en-US', { year: 'numeric', m
           {labels.buyHeading && <h2 class="mb-4 font-display text-2xl italic">{labels.buyHeading}</h2>}
           <BuyButtons retailers={d.retailers} emptyText={labels.noLinksText} />
         </div>
+
+        {
+          inBoxSets.length > 0 && (
+            <div class="mt-12" data-also-in>
+              {labels.boxSetPromoHeading && <h2 class="mb-4 font-display text-2xl italic">{labels.boxSetPromoHeading}</h2>}
+              <div class="grid gap-4">
+                {inBoxSets.map((b) => (
+                  <BoxSetCard book={b} linkLabel={labels.boxSetPromoLinkLabel} />
+                ))}
+              </div>
+            </div>
+          )
+        }
       </div>
     </div>
   </article>
@@ -70,7 +92,7 @@ const released = d.releaseDate?.toLocaleDateString('en-US', { year: 'numeric', m
   {
     siblings.length > 0 && (
       <section class="mx-auto max-w-6xl px-6">
-        <h2 class="section-title mb-10">{labels.moreInSeriesHeading}</h2>
+        <h2 class="section-title mb-10">{siblingsHeading}</h2>
         <div class="grid grid-cols-3 gap-4 sm:gap-6 md:grid-cols-6">
           {siblings.slice(0, 12).map((b) => (
             <BookCard book={b} />
