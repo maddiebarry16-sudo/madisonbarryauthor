@@ -5,5 +5,8 @@
   "releaseDateLabel": "Released",
   "moreInSeriesHeading": "More in this series",
   "backLabel": "All books",
-  "noLinksText": "Buy links coming soon."
+  "noLinksText": "Buy links coming soon.",
+  "boxSetPromoHeading": "Also available in",
+  "boxSetPromoLinkLabel": "See the box set",
+  "booksInBoxSetHeading": "Books in this box set"
 }

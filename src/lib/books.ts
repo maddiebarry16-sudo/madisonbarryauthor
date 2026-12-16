@@ -15,8 +15,11 @@ export function bookUrl(book: Book) {
 /** Series in the order listed in series.json, each with its (visible) books. */
 export function groupBySeries(books: Book[]) {
   const groups = seriesData.series
-    .map((s) => ({ ...s, books: books.filter((b) => b.data.series === s.name) }))
-    .filter((g) => g.books.length > 0);
+    .map((s) => {
+      const inSeries = books.filter((b) => b.data.series === s.name);
+      return { ...s, books: inSeries.filter((b) => !b.data.boxSet), boxSets: inSeries.filter((b) => b.data.boxSet) };
+    })
+    .filter((g) => g.books.length + g.boxSets.length > 0);
   const standalones = books.filter((b) => !b.data.series || !seriesData.series.some((s) => s.name === b.data.series));
   return { groups, standalones };
 }

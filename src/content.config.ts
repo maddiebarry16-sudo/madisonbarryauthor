@@ -23,6 +23,12 @@ const books = defineCollection({
     featured: z.boolean().default(false),
     releaseDate: optionalDate,
     contentNote: optionalString,
+    boxSet: z.boolean().default(false),
+    // Pages CMS stores references as file paths (e.g. src/content/books/pet-lucy.md); keep just the book id.
+    includes: z
+      .array(z.string())
+      .nullish()
+      .transform((v) => (v ?? []).map((p) => p.split('/').pop()!.replace(/\.md$/, '')).filter(Boolean)),
     hidden: z.boolean().default(false),
     retailers: z
       .array(

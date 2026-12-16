@@ -1,14 +1,15 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import BookCard from '../../components/BookCard.astro';
+import BoxSetCard from '../../components/BoxSetCard.astro';
 import page from '../../data/books-page.json';
 import { getBooks, groupBySeries, slugify } from '../../lib/books';
 
 const books = await getBooks();
 const { groups, standalones } = groupBySeries(books);
 const sections = [
-  ...groups.map((g) => ({ id: slugify(g.name), name: g.name, description: g.description, note: g.readingNote, url: g.seriesUrl, books: g.books })),
-  ...(standalones.length ? [{ id: 'standalones', name: page.standalonesHeading, description: '', note: '', url: '', books: standalones }] : []),
+  ...groups.map((g) => ({ id: slugify(g.name), name: g.name, description: g.description, note: g.readingNote, url: g.seriesUrl, books: g.books, boxSets: g.boxSets })),
+  ...(standalones.length ? [{ id: 'standalones', name: page.standalonesHeading, description: '', note: '', url: '', books: standalones, boxSets: [] }] : []),
 ];
 ---
 
@@ -45,11 +46,20 @@ const sections = [
                 </a>
               </p>
             )}
-            <div class="mt-10 grid grid-cols-2 gap-6 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
+            <div class="mt-10 flex flex-wrap justify-center gap-6">
               {s.books.map((b) => (
-                <BookCard book={b} />
+                <div class="w-[calc(50%-12px)] sm:w-[calc(33.333%-16px)] md:w-[calc(25%-18px)] lg:w-[calc(16.666%-20px)]">
+                  <BookCard book={b} />
+                </div>
               ))}
             </div>
+            {s.boxSets.length > 0 && (
+              <div class="mx-auto mt-10 grid max-w-3xl gap-4">
+                {s.boxSets.map((b) => (
+                  <BoxSetCard book={b} eyebrow={page.boxSetEyebrow} linkLabel={page.boxSetLinkLabel} />
+                ))}
+              </div>
+            )}
           </section>
         ))
       }

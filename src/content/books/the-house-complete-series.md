@@ -11,6 +11,14 @@ kindleUnlimited: false
 featured: false
 releaseDate: ""
 contentNote: ""
+boxSet: true
+includes:
+  - "src/content/books/pet-lucy.md"
+  - "src/content/books/master-michael.md"
+  - "src/content/books/slave-tara.md"
+  - "src/content/books/master-james.md"
+  - "src/content/books/pet-alicia.md"
+  - "src/content/books/sir-leo.md"
 hidden: false
 retailers:
   - store: "Amazon (Kindle)"

@@ -91,6 +91,20 @@ test('book cards link to every visible book', async ({ page }) => {
   await expect(page.locator('[data-book-card]')).toHaveCount(books.length);
 });
 
+test('box sets list their books, and those books point back to the box set', async ({ page }) => {
+  const boxSets = books.filter((b) => b.boxSet && (b.includes ?? []).length);
+  test.skip(!boxSets.length, 'no box sets');
+  const set = boxSets[0];
+  const ids = set.includes.map((p) => String(p).split('/').pop().replace(/\.md$/, ''));
+  const included = books.filter((b) => ids.includes(b.slug));
+
+  await page.goto(`/books/${set.slug}/`);
+  for (const b of included) await expect(page.locator(`a[href="/books/${b.slug}/"]`).first()).toBeVisible();
+
+  await page.goto(`/books/${included[0].slug}/`);
+  await expect(page.locator('[data-also-in]').locator(`a[href="/books/${set.slug}/"]`)).toBeVisible();
+});
+
 test('phone menu opens and shows every menu link', async ({ page }, info) => {
   test.skip(info.project.name !== 'mobile', 'phone only');
   await page.goto('/');
