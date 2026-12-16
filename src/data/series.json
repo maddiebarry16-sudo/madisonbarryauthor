@@ -1,12 +1,6 @@
 {
   "series": [
     {
-      "name": "The Benjaminites",
-      "description": "",
-      "readingNote": "",
-      "seriesUrl": ""
-    },
-    {
       "name": "The Island Series",
       "description": "The Island series explores themes of submission, dominance, and sexual slavery. How much would you do and how far would you go for the promise of financial security? How does a year of serving the sexual desires of dozens of men affect a person long into the future?",
       "readingNote": "Shown in suggested reading order.",
@@ -15,6 +9,12 @@
     {
       "name": "The House Series",
       "description": "The House series explores themes of willing submission. Can you find freedom and healing in letting go of yourself and becoming Pet?",
+      "readingNote": "",
+      "seriesUrl": ""
+    },
+    {
+      "name": "The Benjaminites",
+      "description": "",
       "readingNote": "",
       "seriesUrl": ""
     },

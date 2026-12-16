@@ -20,6 +20,7 @@ const books = defineCollection({
     coverAlt: optionalString,
     status: optionalString,
     kindleUnlimited: z.boolean().default(false),
+    bannedByAmazon: z.boolean().default(false),
     featured: z.boolean().default(false),
     releaseDate: optionalDate,
     contentNote: optionalString,

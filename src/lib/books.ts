@@ -12,15 +12,27 @@ export function bookUrl(book: Book) {
   return `/books/${book.id}/`;
 }
 
-/** Series in the order listed in series.json, each with its (visible) books. */
+/** A series needs at least this many (non-box-set) books to get its own section. */
+export const MIN_SERIES_BOOKS = 2;
+
+/** True for books that belong to a real series (not "Standalone"). */
+export function inSeries(book: Book) {
+  return !!book.data.series && book.data.series !== 'Standalone';
+}
+
+/**
+ * Series in the order listed in series.json, each with its (visible) books.
+ * A series with only one book so far is shown among the standalones instead
+ * (its cards still show the series line), until the next book arrives.
+ */
 export function groupBySeries(books: Book[]) {
-  const groups = seriesData.series
-    .map((s) => {
-      const inSeries = books.filter((b) => b.data.series === s.name);
-      return { ...s, books: inSeries.filter((b) => !b.data.boxSet), boxSets: inSeries.filter((b) => b.data.boxSet) };
-    })
-    .filter((g) => g.books.length + g.boxSets.length > 0);
-  const standalones = books.filter((b) => !b.data.series || !seriesData.series.some((s) => s.name === b.data.series));
+  const all = seriesData.series.map((s) => {
+    const members = books.filter((b) => b.data.series === s.name);
+    return { ...s, books: members.filter((b) => !b.data.boxSet), boxSets: members.filter((b) => b.data.boxSet) };
+  });
+  const groups = all.filter((g) => g.books.length >= MIN_SERIES_BOOKS);
+  const inGroups = new Set(groups.flatMap((g) => [...g.books, ...g.boxSets]));
+  const standalones = books.filter((b) => !inGroups.has(b));
   return { groups, standalones };
 }
 
@@ -43,6 +55,7 @@ export function firstParagraph(md: string | undefined) {
   const para = (md ?? '').trim().split(/\n\s*\n/)[0] ?? '';
   return para
     .replace(/<br\s*\/?>/g, '\n')
+    .replace(/^[ \t]*>[ \t]?/gm, '') // Markdown quote markers
     .replace(/(\\| {2,})\r?\n/g, '\n') // Markdown hard line breaks
     .replace(/<[^>]+>/g, '')
     .replace(/[*_]/g, '')

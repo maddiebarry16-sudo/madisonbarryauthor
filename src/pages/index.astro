@@ -4,6 +4,7 @@ import BookCover from '../components/BookCover.astro';
 import BookCard from '../components/BookCard.astro';
 import BuyButtons from '../components/BuyButtons.astro';
 import home from '../data/home.json';
+import bookLabels from '../data/book-page.json';
 import { getBooks, getFeatured, groupBySeries, bookUrl, firstParagraph, slugify } from '../lib/books';
 
 const books = await getBooks();
@@ -23,6 +24,7 @@ const teaser = home.heroTeaser || (featured ? firstParagraph(featured.body) : ''
           <div data-reveal="2">
             <div class="mb-5 flex flex-wrap gap-2">
               {featured.data.status && <span class="badge">{featured.data.status}</span>}
+              {featured.data.bannedByAmazon && bookLabels.bannedBadge && <span class="badge badge-banned">{bookLabels.bannedBadge}</span>}
             </div>
             {featured.data.seriesLabel && <p class="mb-2 font-body text-lg text-gold italic">{featured.data.seriesLabel}</p>}
             <h1 class="font-display text-[clamp(2.8rem,7vw,5.2rem)] leading-[1.05] font-semibold">{featured.data.title}</h1>
@@ -77,7 +79,7 @@ const teaser = home.heroTeaser || (featured ? firstParagraph(featured.body) : ''
           </div>
           <div class="grid grid-cols-3 gap-4 sm:gap-6 md:grid-cols-6">
             {standalones.map((b) => (
-              <BookCard book={b} />
+              <BookCard book={b} showSeries />
             ))}
           </div>
         </section>

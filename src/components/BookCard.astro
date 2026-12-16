@@ -1,20 +1,34 @@
 ---
 import BookCover from './BookCover.astro';
-import { bookUrl, type Book } from '../lib/books';
+import bookLabels from '../data/book-page.json';
+import { bookUrl, inSeries, type Book } from '../lib/books';
 
 interface Props {
   book: Book;
+  /** Show the book's series line under its title (used among standalones). */
+  showSeries?: boolean;
 }
-const { book } = Astro.props;
+const { book, showSeries = false } = Astro.props;
 const d = book.data;
+const seriesLine = showSeries && inSeries(book) ? d.seriesLabel || d.series : '';
 ---
 
 <a href={bookUrl(book)} class="group block" data-book-card>
-  <BookCover
-    title={d.title}
-    cover={d.cover}
-    alt={d.coverAlt}
-    class="transition duration-300 group-hover:-translate-y-1.5 group-hover:shadow-[0_0_35px_rgb(122_16_34/0.6)]"
-  />
+  <div class="relative">
+    <BookCover
+      title={d.title}
+      cover={d.cover}
+      alt={d.coverAlt}
+      class="transition duration-300 group-hover:-translate-y-1.5 group-hover:shadow-[0_0_35px_rgb(122_16_34/0.6)]"
+    />
+    {
+      d.bannedByAmazon && bookLabels.bannedBadge && (
+        <span class="badge badge-banned pointer-events-none absolute inset-x-1.5 top-2 rounded-md px-1.5 py-1 text-center text-[0.6rem] leading-tight tracking-[0.1em] shadow-lg" data-banned-badge>
+          {bookLabels.bannedBadge}
+        </span>
+      )
+    }
+  </div>
   <p class="mt-3 text-center font-body text-sm text-cream/80 italic transition-colors group-hover:text-gold">{d.title}</p>
+  {seriesLine && <p class="mt-1 text-center font-ui text-[0.7rem] tracking-wide text-gold/80" data-series-line>{seriesLine}</p>}
 </a>
