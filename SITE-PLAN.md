@@ -43,5 +43,14 @@ Madison Barry is a pen name but not a secret. Use the pen name on the site and i
 ## GitHub
 The project is **public**, so it can use GitHub's free protection rules on `main`. No secrets are stored in it.
 
+## Addresses
+| What | Where |
+|---|---|
+| Live site (until the domain moves) | https://madisonbarryauthor.maddiebarry16.workers.dev |
+| Staging preview (check edits here) | https://staging-madisonbarryauthor.maddiebarry16.workers.dev |
+| Feature-branch previews | `https://<branch-name>-madisonbarryauthor.maddiebarry16.workers.dev` (shown on each pull request) |
+| GitHub project | https://github.com/maddiebarry16-sudo/madisonbarryauthor |
+| Cloudflare project | Workers & Pages → `madisonbarryauthor` (Deployments tab → Rollback to undo a bad publish) |
+
 ## Tech (from handoff brief)
 Astro 5 + Tailwind v4, Cloudflare Workers Static Assets, Pages CMS, GitHub Actions + Playwright checks, `staging` → `main` publishing with merge commits.
