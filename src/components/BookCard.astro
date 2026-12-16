@@ -23,7 +23,7 @@ const seriesLine = showSeries && inSeries(book) ? d.seriesLabel || d.series : ''
     />
     {
       d.bannedByAmazon && bookLabels.bannedBadge && (
-        <span class="badge badge-banned pointer-events-none absolute top-2 left-1/2 -translate-x-1/2 px-2.5 py-1 text-[0.6rem] tracking-[0.12em] whitespace-nowrap shadow-lg" data-banned-badge>
+        <span class="badge badge-banned pointer-events-none absolute inset-x-1.5 top-2 rounded-md px-1.5 py-1 text-center text-[0.6rem] leading-tight tracking-[0.1em] shadow-lg" data-banned-badge>
           {bookLabels.bannedBadge}
         </span>
       )
