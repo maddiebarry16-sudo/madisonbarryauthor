@@ -74,8 +74,13 @@ test('home page spotlights the featured book', async ({ page }) => {
 
 test('every series with books appears on the Books page, and the filter works', async ({ page }) => {
   await page.goto('/books/');
-  const withBooks = series.filter((s) => books.some((b) => b.series === s.name));
+  // A series gets its own section once it has 2+ books (box sets don't count).
+  const count = (s) => books.filter((b) => b.series === s.name && !b.boxSet).length;
+  const withBooks = series.filter((s) => count(s) >= 2);
   for (const s of withBooks) await expect(page.getByRole('heading', { level: 2, name: s.name })).toBeVisible();
+  for (const s of series.filter((s) => count(s) === 1)) {
+    await expect(page.getByRole('heading', { level: 2, name: s.name })).toHaveCount(0);
+  }
 
   test.skip(withBooks.length < 2, 'filter needs two series');
   const [first, second] = withBooks;
@@ -103,6 +108,16 @@ test('box sets list their books, and those books point back to the box set', asy
 
   await page.goto(`/books/${included[0].slug}/`);
   await expect(page.locator('[data-also-in]').locator(`a[href="/books/${set.slug}/"]`)).toBeVisible();
+});
+
+test('"Banned by Amazon" books show the badge on their card and page', async ({ page }) => {
+  const banned = books.filter((b) => b.bannedByAmazon);
+  test.skip(!banned.length, 'no banned books');
+  await page.goto('/books/');
+  const card = page.locator(`[data-book-card][href="/books/${banned[0].slug}/"]`);
+  await expect(card.locator('[data-banned-badge]')).toBeVisible();
+  await page.goto(`/books/${banned[0].slug}/`);
+  await expect(page.locator('[data-banned-badge]').first()).toBeVisible();
 });
 
 test('phone menu opens and shows every menu link', async ({ page }, info) => {

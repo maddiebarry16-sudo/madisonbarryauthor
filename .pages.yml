@@ -82,6 +82,11 @@ content:
         label: Show "Kindle Unlimited" badge
         type: boolean
         default: false
+      - name: bannedByAmazon
+        label: Show "Banned by Amazon" badge
+        description: A bold red badge on the book's cover in the book lists and next to its title.
+        type: boolean
+        default: false
       - name: featured
         label: Feature on the home page
         description: The big spotlight at the top of the home page. If several books are ticked, the newest release date wins.
@@ -210,6 +215,7 @@ content:
     fields:
       - { name: buyHeading, label: Buy section heading, type: string }
       - { name: kindleUnlimitedBadge, label: Kindle Unlimited badge text, type: string }
+      - { name: bannedBadge, label: '"Banned by Amazon" badge text', type: string }
       - { name: contentNoteHeading, label: Content note heading, type: string }
       - { name: releaseDateLabel, label: Release date label, type: string }
       - { name: moreInSeriesHeading, label: '"More in this series" heading', type: string }

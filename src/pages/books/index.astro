@@ -9,7 +9,7 @@ const books = await getBooks();
 const { groups, standalones } = groupBySeries(books);
 const sections = [
   ...groups.map((g) => ({ id: slugify(g.name), name: g.name, description: g.description, note: g.readingNote, url: g.seriesUrl, books: g.books, boxSets: g.boxSets })),
-  ...(standalones.length ? [{ id: 'standalones', name: page.standalonesHeading, description: '', note: '', url: '', books: standalones, boxSets: [] }] : []),
+  ...(standalones.length ? [{ id: 'standalones', name: page.standalonesHeading, description: '', note: '', url: '', books: standalones, boxSets: [] as typeof standalones }] : []),
 ];
 ---
 
@@ -49,7 +49,7 @@ const sections = [
             <div class="mt-10 flex flex-wrap justify-center gap-6">
               {s.books.map((b) => (
                 <div class="w-[calc(50%-12px)] sm:w-[calc(33.333%-16px)] md:w-[calc(25%-18px)] lg:w-[calc(16.666%-20px)]">
-                  <BookCard book={b} />
+                  <BookCard book={b} showSeries={s.id === 'standalones'} />
                 </div>
               ))}
             </div>

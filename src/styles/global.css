@@ -90,6 +90,12 @@
     background: rgb(122 16 34 / 0.35);
     color: #f2c9d0;
   }
+  .badge-banned {
+    border-color: #e0324f;
+    background: #b3132f;
+    color: #fff;
+    font-weight: 700;
+  }
   .section-title {
     font-family: var(--font-display);
     font-style: italic;
