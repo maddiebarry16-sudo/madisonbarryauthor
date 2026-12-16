@@ -55,6 +55,7 @@ export function firstParagraph(md: string | undefined) {
   const para = (md ?? '').trim().split(/\n\s*\n/)[0] ?? '';
   return para
     .replace(/<br\s*\/?>/g, '\n')
+    .replace(/^[ \t]*>[ \t]?/gm, '') // Markdown quote markers
     .replace(/(\\| {2,})\r?\n/g, '\n') // Markdown hard line breaks
     .replace(/<[^>]+>/g, '')
     .replace(/[*_]/g, '')

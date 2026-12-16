@@ -50,7 +50,7 @@ const released = d.releaseDate?.toLocaleDateString('en-US', { year: 'numeric', m
         <h1 class="font-display text-[clamp(1.8rem,3.6vw,2.7rem)] leading-[1.15] font-semibold">{d.title}</h1>
         {d.tagline && <p class="mt-2 font-body text-base text-cream/80 italic">{d.tagline}</p>}
 
-        <div class="prose prose-invert prose-sm mt-6 max-w-2xl font-body sm:prose-base prose-p:text-cream/90 prose-p:leading-relaxed prose-a:text-gold prose-hr:border-line">
+        <div class="prose prose-invert prose-sm mt-6 max-w-2xl font-body sm:prose-base prose-p:text-cream/90 prose-p:leading-relaxed prose-a:text-gold prose-hr:border-line prose-blockquote:border-gold/50 [&_blockquote_p]:before:content-none [&_blockquote_p]:after:content-none">
           <Content />
         </div>
 

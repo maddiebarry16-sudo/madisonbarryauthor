@@ -21,7 +21,7 @@ retailers:
     url: https://www.amazon.com/Ritual-Benjaminites-Book-One-ebook/dp/B0HVV7HNFV
 hidden: false
 ---
-> A*t the Second Full Moon of Autumn, I was summoned for my Ritual.*  
+> *At the Second Full Moon of Autumn, I was summoned for my Ritual.*  
 > *The Ritual.*  
 > *We had many rituals, of course, but this was The Ritual.*  
 > *Mysterious, frightening, holy.*
