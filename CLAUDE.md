@@ -1,0 +1,17 @@
+# Instructions for Claude (and other AI assistants)
+
+This is Madison Barry's author website. The owner is not a developer. Explain things in plain English. The agreed scope is in `SITE-PLAN.md`.
+
+## Rules
+
+1. **No hardcoded copy or media in templates.** Every visible heading, label, paragraph, button, link, image, and book detail must live in `src/data/*.json` or a Markdown collection, and be mapped with plain-English labels in `.pages.yml` so it can be edited in Pages CMS. When an optional field is blank, hide it cleanly.
+2. **Never push directly to `main`.** `main` is the live site. `staging` is the default and working branch.
+   - For code or design work, branch from `staging` (`feat/...` or `fix/...`) and open a PR into `staging`.
+   - To publish, open a PR from `staging` → `main` and merge it with a **regular merge commit**. Never squash it. (The `main` ruleset only allows merge commits.)
+3. **Always run `git pull --rebase origin staging` before starting work**, so Pages CMS edits are never overwritten.
+4. **Always run `npm run check` before opening a PR.** It runs `validate:content`, `build`, `validate:build`, and `test:e2e`.
+5. **Book covers are portrait (2:3).** Never crop them into landscape containers. Use `aspect-[2/3]` with `object-contain` or `object-cover` inside a 2:3 frame.
+6. **Keep tests data-driven.** Tests read `src/data/*.json`. Never hardcode copy or item counts.
+7. **Keep every file in `public/` under 25 MiB** (the Cloudflare limit).
+8. **Handle file paths with spaces.** Pages CMS uploads can contain spaces in folder and file names, so `decodeURIComponent()` paths in validation scripts.
+9. **Commits are authored as "Madison Barry"** with the GitHub noreply email. Do not add other personal names or emails to the repo.
