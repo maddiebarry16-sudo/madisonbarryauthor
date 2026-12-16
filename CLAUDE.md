@@ -10,6 +10,7 @@ This is Madison Barry's author website. The owner is not a developer. Explain th
 - `public/images/covers/`: book covers.
 - `scripts/validate-*.mjs`, `tests/smoke.spec.mjs`, `.github/workflows/ci.yml`: the automated checks (the job is named `verify`).
 - Local preview: `npm run dev` (port 4321).
+- Cloudflare: production branch `main` deploys with `npx wrangler deploy`; every other branch builds a preview with `npx wrangler preview`, which needs the `"previews": {}` block in `wrangler.jsonc`. Addresses are in `SITE-PLAN.md`.
 
 ## Rules
 

@@ -4,5 +4,7 @@
   "assets": {
     "directory": "./dist",
     "not_found_handling": "404-page"
-  }
+  },
+  // Required by `npx wrangler preview` (Cloudflare's preview builds for staging and feature branches).
+  "previews": {}
 }
