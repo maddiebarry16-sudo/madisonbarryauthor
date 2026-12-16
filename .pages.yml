@@ -245,6 +245,7 @@ content:
     path: src/data/general.json
     fields:
       - { name: siteTitle, label: Site name, type: string, required: true }
+      - { name: headerPhoto, label: Photo next to your name (top left), type: image, description: Shown as a small circle. A square photo works best. Leave blank to show just your name. }
       - { name: siteDescription, label: Search engine description, type: text }
       - { name: shareImage, label: Social share image (optional), type: image, description: Shown when the site is shared on social media. 1200 × 630 works best. }
       - { name: adultNotice, label: Adults-only notice (top bar), type: string, description: Leave blank to hide the bar. }
