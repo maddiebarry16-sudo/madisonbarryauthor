@@ -120,6 +120,25 @@ test('"Banned by Amazon" books show the badge on their card and page', async ({ 
   await expect(page.locator('[data-banned-badge]').first()).toBeVisible();
 });
 
+test('extra badge and review request show on books that use them', async ({ page }) => {
+  const withBadge = books.find((b) => b.lengthBadge);
+  if (withBadge) {
+    await page.goto(`/books/${withBadge.slug}/`);
+    await expect(page.locator('[data-length-badge]')).toHaveText(String(withBadge.lengthBadge));
+  }
+  const amazon = (b) => (b.retailers ?? []).find((r) => /amazon/i.test(r.store ?? '') || /amazon\./i.test(r.url ?? ''));
+  const withReview = books.find((b) => b.showReviewPrompt && amazon(b));
+  if (withReview) {
+    await page.goto(`/books/${withReview.slug}/`);
+    await expect(page.locator('[data-review-prompt] a')).toHaveAttribute('href', amazon(withReview).url);
+  }
+  const without = books.find((b) => !b.showReviewPrompt);
+  if (without) {
+    await page.goto(`/books/${without.slug}/`);
+    await expect(page.locator('[data-review-prompt]')).toHaveCount(0);
+  }
+});
+
 test('phone menu opens and shows every menu link', async ({ page }, info) => {
   test.skip(info.project.name !== 'mobile', 'phone only');
   await page.goto('/');

@@ -29,6 +29,9 @@ const siblings = d.boxSet
 const siblingsHeading = d.boxSet ? labels.booksInBoxSetHeading : labels.moreInSeriesHeading;
 // Box sets that include this book.
 const inBoxSets = books.filter((b) => b.data.boxSet && b.data.includes.includes(book.id));
+// Review request: "[word]" in the label becomes a link to the book's Amazon page.
+const amazonUrl = d.retailers.find((r) => /amazon/i.test(r.store) || /amazon\./i.test(r.url))?.url;
+const reviewParts = d.showReviewPrompt && amazonUrl && labels.reviewPrompt ? labels.reviewPrompt.match(/^(.*?)(?:\[(.+?)\](.*))?$/s) : null;
 const released = d.releaseDate?.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
 ---
 
@@ -45,6 +48,7 @@ const released = d.releaseDate?.toLocaleDateString('en-US', { year: 'numeric', m
           {d.status && <span class="badge">{d.status}</span>}
           {d.bannedByAmazon && labels.bannedBadge && <span class="badge badge-banned" data-banned-badge>{labels.bannedBadge}</span>}
           {d.kindleUnlimited && labels.kindleUnlimitedBadge && <span class="badge badge-red">{labels.kindleUnlimitedBadge}</span>}
+          {d.lengthBadge && <span class="badge" data-length-badge>{d.lengthBadge}</span>}
         </div>
         {d.seriesLabel && <p class="mb-2 font-body text-base text-gold italic">{d.seriesLabel}</p>}
         <h1 class="font-display text-[clamp(1.8rem,3.6vw,2.7rem)] leading-[1.15] font-semibold">{d.title}</h1>
@@ -72,6 +76,13 @@ const released = d.releaseDate?.toLocaleDateString('en-US', { year: 'numeric', m
         <div class="mt-10">
           {labels.buyHeading && <h2 class="mb-4 font-display text-2xl italic">{labels.buyHeading}</h2>}
           <BuyButtons retailers={d.retailers} emptyText={labels.noLinksText} />
+          {reviewParts && (
+            <p class="mt-4 font-body text-sm text-muted" data-review-prompt>
+              {reviewParts[1]}
+              {reviewParts[2] && <a href={amazonUrl} target="_blank" rel="noopener" class="underline decoration-gold/50 underline-offset-2 hover:text-gold">{reviewParts[2]}</a>}
+              {reviewParts[3]}
+            </p>
+          )}
         </div>
 
         {

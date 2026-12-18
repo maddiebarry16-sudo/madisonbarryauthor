@@ -21,6 +21,8 @@ const books = defineCollection({
     status: optionalString,
     kindleUnlimited: z.boolean().default(false),
     bannedByAmazon: z.boolean().default(false),
+    lengthBadge: optionalString,
+    showReviewPrompt: z.boolean().default(false),
     featured: z.boolean().default(false),
     releaseDate: optionalDate,
     contentNote: optionalString,
