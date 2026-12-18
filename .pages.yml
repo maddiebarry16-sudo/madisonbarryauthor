@@ -87,6 +87,10 @@ content:
         description: A bold red badge on the book's cover in the book lists and next to its title.
         type: boolean
         default: false
+      - name: lengthBadge
+        label: Extra badge on the book page (optional)
+        description: 'A short line shown with the other badges next to the title, e.g. "320,000 words. Cancel your plans." Leave blank for none.'
+        type: string
       - name: featured
         label: Feature on the home page
         description: The big spotlight at the top of the home page. If several books are ticked, the newest release date wins.
@@ -146,6 +150,11 @@ content:
             pattern:
               regex: '^https://'
               message: Links must start with https://
+      - name: showReviewPrompt
+        label: Ask readers for an Amazon review
+        description: Shows the review request (set under "Book page labels") below the buy buttons. Only appears if the book has an Amazon buy link.
+        type: boolean
+        default: false
       - name: hidden
         label: Hide this book from the site
         type: boolean
@@ -221,6 +230,7 @@ content:
       - { name: moreInSeriesHeading, label: '"More in this series" heading', type: string }
       - { name: backLabel, label: Back link text, type: string }
       - { name: noLinksText, label: Text when a book has no buy links, type: string }
+      - { name: reviewPrompt, label: Review request (below the buy buttons), type: string, description: 'Put [square brackets] around the word that should link to the book''s Amazon page. Only shows on books with "Ask readers for an Amazon review" ticked.' }
       - { name: boxSetPromoHeading, label: '"Also available in" heading (on books that are part of a box set)', type: string }
       - { name: boxSetPromoLinkLabel, label: Box set link text, type: string }
       - { name: booksInBoxSetHeading, label: '"Books in this box set" heading (on box set pages)', type: string }

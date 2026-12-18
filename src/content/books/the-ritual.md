@@ -8,6 +8,8 @@ seriesOrder: 1
 seriesLabel: The Benjaminites · Book One
 status: Out Now
 kindleUnlimited: true
+lengthBadge: 320,000 words. Cancel your plans.
+showReviewPrompt: true
 featured: true
 releaseDate: 2026-12-18
 contentNote: >-
