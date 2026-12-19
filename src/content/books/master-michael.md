@@ -37,9 +37,6 @@ retailers:
   - store: "Amazon (Paperback)"
     label: ""
     url: "https://www.amazon.com/Master-Michael-House-Book-Two/dp/1520295588"
-  - store: "Smashwords"
-    label: ""
-    url: "https://www.smashwords.com/books/view/691937"
 ---
 
 I'd played in dungeons for years, but a scene that ended at closing time was never enough. I wanted a woman who would kneel for me, trust me, and belong to me, not just for a night. Then my lawyer told me he knew a place, and I found The House.

@@ -39,9 +39,6 @@ retailers:
   - store: "Amazon (Paperback)"
     label: ""
     url: "https://www.amazon.com/Pet-Lucy-House-Book-One/dp/1520242336"
-  - store: "Smashwords"
-    label: ""
-    url: "https://www.smashwords.com/books/view/685301"
 ---
 
 I always thought something was wrong with me. Other women seemed to know what they wanted, how to ask for it, where to get it, but all I ever did was fail and push men away. By the time desperation drove me to a sex therapist, I'd given up on ever enjoying sex again. I would have done anything to fix myself, so when she handed me an application to a place called The House, I didn't hesitate.

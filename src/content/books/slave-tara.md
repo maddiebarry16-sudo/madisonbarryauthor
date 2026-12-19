@@ -39,9 +39,6 @@ retailers:
   - store: "Amazon (Paperback)"
     label: ""
     url: "https://www.amazon.com/Slave-Tara-House-Book-Three/dp/152051882X"
-  - store: "Smashwords"
-    label: ""
-    url: "https://www.smashwords.com/books/view/701248"
 ---
 
 I was only supposed to be his for a year. When the year was over, neither of us could let go, but he wouldn't keep me as his full-time submissive anymore, either. So for fifteen years, I've lived for the nights he calls me back, once every few months, and the rest of the time, I've waited.

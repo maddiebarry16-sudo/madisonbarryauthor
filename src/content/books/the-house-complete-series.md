@@ -7,7 +7,7 @@ seriesLabel: "The House · Collection"
 cover: "/images/covers/the-house-complete-series.jpg"
 coverAlt: ""
 status: ""
-kindleUnlimited: false
+kindleUnlimited: true
 featured: false
 releaseDate: ""
 boxSet: true
@@ -30,9 +30,6 @@ retailers:
   - store: "Amazon (Paperback)"
     label: ""
     url: "https://www.amazon.com/House-Madison-Barry/dp/1522023887/"
-  - store: "Smashwords"
-    label: ""
-    url: "https://www.smashwords.com/books/view/733751"
 ---
 
 Somewhere in an industrial park in Los Angeles, behind a door with a single bell, Masters train women who chose to be there.

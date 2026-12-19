@@ -41,9 +41,6 @@ retailers:
   - store: "Amazon (Paperback)"
     label: ""
     url: "https://www.amazon.com/Pet-Alicia-House-Book-Five/dp/1521048770"
-  - store: "Smashwords"
-    label: ""
-    url: "https://www.smashwords.com/books/view/717733"
 ---
 
 I married Greg too young and too fast, and it didn't take long to learn that the things I craved disgusted him. He looked at my fantasies and saw something wrong with me. So I hid them, and I lived in them instead, because they were the only place I ever felt truly satisfied.
