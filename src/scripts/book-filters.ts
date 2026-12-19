@@ -18,6 +18,7 @@ const picked = (name: string) => boxes.filter((b) => b.name === name && b.checke
 function matches(item: HTMLElement, f: Record<string, string[]>) {
   const tags = new Set(item.dataset.tags!.split(' '));
   return (
+    (!f.ku.length || item.dataset.ku === '1') &&
     !f.hide.some((t) => tags.has(t)) &&
     f.want.every((t) => tags.has(`n.${t}`)) &&
     (!f.setting.length || f.setting.some((t) => tags.has(`s.${t}`))) &&
@@ -41,7 +42,7 @@ const sorters: Record<string, (a: HTMLElement, b: HTMLElement) => number> = {
 };
 
 function apply() {
-  const f = Object.fromEntries(['hide', 'want', 'setting', 'length', 'series'].map((n) => [n, picked(n)]));
+  const f = Object.fromEntries(['hide', 'want', 'setting', 'length', 'series', 'ku'].map((n) => [n, picked(n)]));
   items.forEach((i) => (i.hidden = !matches(i, f)));
   sections.forEach((s) => (s.hidden = !s.querySelector('[data-item]:not([hidden])')));
 
