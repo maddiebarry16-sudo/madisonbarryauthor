@@ -1,0 +1,10 @@
+{
+  "title": "The Ritual: A Free Preview",
+  "description": "A scene from Chapter Five, “The New Moon Feast.” For readers 18+. Please see the note on page 3 before you read.",
+  "file": "/downloads/the-ritual-free-preview.pdf",
+  "books": [
+    "src/content/books/the-ritual.md"
+  ],
+  "order": 1,
+  "hidden": false
+}
