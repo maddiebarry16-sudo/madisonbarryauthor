@@ -20,9 +20,26 @@ export function richText(text: string, base?: URL) {
     .replace(/\*([^*]+)\*/g, '<em>$1</em>');
 }
 
+export interface Photo {
+  image?: string;
+  caption?: string;
+  alt?: string;
+}
+interface Question {
+  question: string;
+  answer: string;
+  anchor: string;
+  photos?: Photo[];
+}
+
 /** Groups with at least one finished question; blank ones are left out. */
 export const faqGroups = faq.groups
-  .map((g) => ({ ...g, questions: (g.questions ?? []).filter((q) => q.question && q.answer && q.anchor) }))
+  .map((g) => ({
+    ...g,
+    questions: ((g.questions ?? []) as Question[])
+      .filter((q) => q.question && q.answer && q.anchor)
+      .map((q) => ({ ...q, photos: (q.photos ?? []).filter((p) => p.image) })),
+  }))
   .filter((g) => g.questions.length);
 
 /** FAQPage structured data, from the same questions and answers shown on the page. */

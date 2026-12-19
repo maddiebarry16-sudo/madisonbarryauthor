@@ -48,6 +48,24 @@ test('a link to one question opens just that answer', async ({ page }) => {
   await expect(page.locator(`[id="${q.anchor}"] summary`)).toBeInViewport();
 });
 
+test('photos under an answer load when it is opened', async ({ page }) => {
+  await page.goto('/about/');
+  for (const q of questions) {
+    const photos = (q.photos ?? []).filter((p) => p.image);
+    const row = page.locator(`[id="${q.anchor}"]`);
+    const images = row.locator('img');
+    await expect(images).toHaveCount(photos.length);
+    if (!photos.length) continue;
+    await row.locator('summary').click();
+    for (const [i, p] of photos.entries()) {
+      await images.nth(i).scrollIntoViewIfNeeded();
+      await expect(images.nth(i)).toHaveAttribute('src', p.image);
+      await expect.poll(() => images.nth(i).evaluate((el) => el.naturalWidth)).toBeGreaterThan(0);
+      if (p.caption) await expect(row.getByText(p.caption, { exact: true })).toBeVisible();
+    }
+  }
+});
+
 test('the links at the top of the About page and in the footer reach the FAQ', async ({ page }) => {
   if (faq.jumpLinkLabel) {
     await page.goto('/about/');
