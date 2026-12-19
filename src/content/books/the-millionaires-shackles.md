@@ -9,7 +9,7 @@ coverAlt: ""
 status: ""
 kindleUnlimited: false
 featured: false
-releaseDate: ""
+releaseDate: 2018-01-19
 hidden: false
 wordCount: 101820
 contentWarnings:
