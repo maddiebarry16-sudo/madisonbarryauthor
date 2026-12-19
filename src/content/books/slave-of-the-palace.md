@@ -11,9 +11,25 @@ kindleUnlimited: false
 bannedByAmazon: false
 featured: false
 releaseDate: 2019-02-11
-contentNote: "This novella contains scenes of dubious consent and hardcore sadomasochism."
 boxSet: false
 hidden: false
+wordCount: 35630
+contentWarnings:
+  - src/content/tags/content-warnings/strong-bdsm-sadomasochism.json
+  - src/content/tags/content-warnings/punishment.json
+  - src/content/tags/content-warnings/dubious-consent.json
+  - src/content/tags/content-warnings/sex-trafficking-or-forced-sex-work.json
+  - src/content/tags/content-warnings/pregnancy.json
+contentNotes:
+  - src/content/tags/content-notes/anal-sex.json
+  - src/content/tags/content-notes/spanking-caning-or-other-impact-play.json
+  - src/content/tags/content-notes/bondage-and-restraints.json
+  - src/content/tags/content-notes/master-slave-or-24-7-power-exchange.json
+  - src/content/tags/content-notes/virginity-first-time.json
+  - src/content/tags/content-notes/nipple-torture.json
+  - src/content/tags/content-notes/knife-play.json
+settings:
+  - src/content/tags/settings/historical-or-fantasy-palace.json
 retailers:
   - store: "Smashwords"
     label: ""

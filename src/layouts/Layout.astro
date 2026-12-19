@@ -69,7 +69,7 @@ const year = new Date().getFullYear();
           <span class="font-[family-name:var(--font-brand)] text-lg font-semibold tracking-[0.14em] uppercase sm:text-2xl">{general.siteTitle}</span>
         </a>
 
-        <nav aria-label="Main" class="hidden sm:block">
+        <nav aria-label="Main" class="hidden md:block">
           <ul class="flex gap-8 font-body text-base tracking-wide">
             {
               general.nav.map((item) => (
@@ -89,7 +89,7 @@ const year = new Date().getFullYear();
 
         <button
           type="button"
-          class="font-ui text-sm tracking-widest uppercase text-cream sm:hidden"
+          class="font-ui text-sm tracking-widest uppercase text-cream md:hidden"
           aria-expanded="false"
           aria-controls="mobile-menu"
           data-menu-toggle
@@ -100,7 +100,7 @@ const year = new Date().getFullYear();
         </button>
       </div>
 
-      <nav id="mobile-menu" aria-label="Mobile" class="hidden border-y border-line bg-ink-raised sm:hidden" data-menu>
+      <nav id="mobile-menu" aria-label="Mobile" class="hidden border-y border-line bg-ink-raised md:hidden" data-menu>
         <ul class="flex flex-col px-6 py-2 font-body text-lg">
           {
             general.nav.map((item) => (

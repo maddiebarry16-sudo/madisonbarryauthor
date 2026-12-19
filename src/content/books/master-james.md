@@ -10,8 +10,29 @@ status: ""
 kindleUnlimited: false
 featured: false
 releaseDate: ""
-contentNote: ""
 hidden: false
+wordCount: 58000
+contentWarnings:
+  - src/content/tags/content-warnings/strong-bdsm-sadomasochism.json
+  - src/content/tags/content-warnings/punishment.json
+  - src/content/tags/content-warnings/humiliation.json
+  - src/content/tags/content-warnings/public-nudity.json
+  - src/content/tags/content-warnings/infidelity-or-cheating.json
+contentNotes:
+  - src/content/tags/content-notes/anal-sex.json
+  - src/content/tags/content-notes/spanking-caning-or-other-impact-play.json
+  - src/content/tags/content-notes/bondage-and-restraints.json
+  - src/content/tags/content-notes/master-slave-or-24-7-power-exchange.json
+  - src/content/tags/content-notes/pet-play.json
+  - src/content/tags/content-notes/multiple-partners-or-group-sex.json
+  - src/content/tags/content-notes/sharing-a-partner-given-to-others.json
+  - src/content/tags/content-notes/exhibitionism-or-being-watched.json
+  - src/content/tags/content-notes/femdom-female-dominant.json
+  - src/content/tags/content-notes/toys-and-plugs.json
+settings:
+  - src/content/tags/settings/contemporary.json
+  - src/content/tags/settings/bdsm-club.json
+  - src/content/tags/settings/forbidden-love.json
 retailers:
   - store: "Amazon (Kindle)"
     label: ""

@@ -10,8 +10,33 @@ status: ""
 kindleUnlimited: true
 featured: false
 releaseDate: ""
-contentNote: "CW: noncon, humiliation, medical fetish, bondage, punishment, forced orgasms"
 hidden: false
+wordCount: 16000
+contentWarnings:
+  - src/content/tags/content-warnings/strong-bdsm-sadomasochism.json
+  - src/content/tags/content-warnings/punishment.json
+  - src/content/tags/content-warnings/humiliation.json
+  - src/content/tags/content-warnings/public-nudity.json
+  - src/content/tags/content-warnings/nonconsent.json
+  - src/content/tags/content-warnings/kidnapping-or-captivity.json
+  - src/content/tags/content-warnings/drugging.json
+contentNotes:
+  - src/content/tags/content-notes/anal-sex.json
+  - src/content/tags/content-notes/spanking-caning-or-other-impact-play.json
+  - src/content/tags/content-notes/bondage-and-restraints.json
+  - src/content/tags/content-notes/master-slave-or-24-7-power-exchange.json
+  - src/content/tags/content-notes/multiple-partners-or-group-sex.json
+  - src/content/tags/content-notes/gangbang.json
+  - src/content/tags/content-notes/forced-orgasm.json
+  - src/content/tags/content-notes/toys-and-plugs.json
+  - src/content/tags/content-notes/urination-play-including-being-made-to-pee-while-watched.json
+  - src/content/tags/content-notes/catheter.json
+  - src/content/tags/content-notes/medical-play-or-exams.json
+  - src/content/tags/content-notes/figging.json
+  - src/content/tags/content-notes/electrical-play.json
+  - src/content/tags/content-notes/nipple-torture.json
+settings:
+  - src/content/tags/settings/near-future-united-states.json
 retailers:
   - store: "Amazon (Kindle)"
     label: ""

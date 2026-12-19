@@ -1,0 +1,19 @@
+---
+// A wrapping row of tappable checkboxes styled as chips.
+interface Props {
+  name: string;
+  options: { value: string; label: string }[];
+}
+const { name, options } = Astro.props;
+---
+
+<div class="flex flex-wrap gap-2">
+  {
+    options.map((o) => (
+      <label class="chip">
+        <input type="checkbox" name={name} value={o.value} autocomplete="off" />
+        <span>{o.label}</span>
+      </label>
+    ))
+  }
+</div>

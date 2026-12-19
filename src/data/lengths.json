@@ -1,0 +1,35 @@
+{
+  "wordsPerPage": 275,
+  "labels": [
+    {
+      "id": "snack",
+      "label": "Just a snack",
+      "minWords": 0,
+      "inGame": false
+    },
+    {
+      "id": "hour",
+      "label": "I have an hour to kill",
+      "minWords": 10000,
+      "inGame": true
+    },
+    {
+      "id": "evening",
+      "label": "Settling in for the evening",
+      "minWords": 25000,
+      "inGame": true
+    },
+    {
+      "id": "weekend",
+      "label": "A weekend read",
+      "minWords": 60000,
+      "inGame": true
+    },
+    {
+      "id": "cancel",
+      "label": "Cancel your plans",
+      "minWords": 150000,
+      "inGame": true
+    }
+  ]
+}

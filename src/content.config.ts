@@ -8,6 +8,23 @@ const optionalDate = z.preprocess(
   z.coerce.date().optional(),
 );
 
+// Pages CMS stores references as file paths (e.g. src/content/books/pet-lucy.md); keep just the id.
+const refs = z
+  .array(z.string())
+  .nullish()
+  .transform((v) => (v ?? []).map((p) => p.split('/').pop()!.replace(/\.(md|json)$/, '')).filter(Boolean));
+
+// The three master tag lists. One small file per tag; the file name is the tag's permanent id.
+const tagList = (list: string) =>
+  defineCollection({
+    loader: glob({ pattern: '*.json', base: `./src/content/tags/${list}` }),
+    schema: z.object({
+      label: z.string().min(1),
+      // Blank = end of the list.
+      order: z.preprocess((v) => (v === '' || v === null ? undefined : v), z.coerce.number().default(9999)),
+    }),
+  });
+
 const books = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/books' }),
   schema: z.object({
@@ -25,13 +42,14 @@ const books = defineCollection({
     showReviewPrompt: z.boolean().default(false),
     featured: z.boolean().default(false),
     releaseDate: optionalDate,
-    contentNote: optionalString,
+    wordCount: z.preprocess((v) => (v === '' || v === null ? undefined : v), z.coerce.number().int().positive().optional()),
+    // True for books a new reader can start a series with.
+    startHere: z.boolean().default(false),
+    contentWarnings: refs,
+    contentNotes: refs,
+    settings: refs,
     boxSet: z.boolean().default(false),
-    // Pages CMS stores references as file paths (e.g. src/content/books/pet-lucy.md); keep just the book id.
-    includes: z
-      .array(z.string())
-      .nullish()
-      .transform((v) => (v ?? []).map((p) => p.split('/').pop()!.replace(/\.md$/, '')).filter(Boolean)),
+    includes: refs,
     hidden: z.boolean().default(false),
     retailers: z
       .array(
@@ -46,4 +64,9 @@ const books = defineCollection({
   }),
 });
 
-export const collections = { books };
+export const collections = {
+  books,
+  contentWarnings: tagList('content-warnings'),
+  contentNotes: tagList('content-notes'),
+  settings: tagList('settings'),
+};

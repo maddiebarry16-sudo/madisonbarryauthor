@@ -5,10 +5,14 @@ This is Madison Barry's author website. The owner is not a developer. Explain th
 ## Where things live
 
 - `src/content/books/*.md`: one file per book. The settings block holds the details; the text below it is the blurb. The schema is in `src/content.config.ts`.
-- `src/data/*.json`: all other text (home, books page, book-page labels, about, series list, site-wide settings).
+- `src/data/*.json`: all other text (home, books page, book-page labels, about, Start Here game, series list, site-wide settings).
+- `src/content/tags/{content-warnings,content-notes,settings}/*.json`: the three master tag lists, one file per tag (`label`, `order`). The file name is the tag's permanent id; books refer to it, so change the `label`, never the file name. Box sets have no tags of their own: they combine the tags of the books in `includes`.
+- `src/data/lengths.json`: length labels, their word-count cutoffs, and words per page. `src/lib/tags.ts` does the working out.
+- `src/lib/match.ts`: the Start Here game's matching rules. Hard nos and the darkness choice are absolute; then length, then setting, then points for content notes. Box sets only join in for the longest length. `startHere: true` marks the books a new reader can start a series with.
+- `_backup/`: the old free-text content notes, kept for reference. Not used by the site.
 - `.pages.yml`: Pages CMS forms. When adding a series, add it to **both** `src/data/series.json` and the `series` select options here.
 - `public/images/covers/`: book covers.
-- `scripts/validate-*.mjs`, `tests/smoke.spec.mjs`, `.github/workflows/ci.yml`: the automated checks (the job is named `verify`).
+- `scripts/validate-*.mjs`, `tests/*.spec.mjs`, `.github/workflows/ci.yml`: the automated checks (the job is named `verify`).
 - Local preview: `npm run dev` (port 4321).
 - Cloudflare: production branch `main` deploys with `npx wrangler deploy`; every other branch builds a preview with `npx wrangler preview`, which needs the `"previews": {}` block in `wrangler.jsonc`. Addresses are in `SITE-PLAN.md`.
 

@@ -102,10 +102,44 @@ content:
         default: ''
         options:
           format: yyyy-MM-dd
-      - name: contentNote
-        label: Content note (optional)
-        description: Content warnings, shown in a small box under the description.
-        type: text
+      - name: wordCount
+        label: Word count
+        description: 'Numbers only, no comma. The site works out the page count and length label for you: check them on the staging preview. Cutoffs are under "Length labels".'
+        type: number
+        options:
+          min: 1
+      - name: startHere
+        label: Good place to start the series
+        description: Tick for books a new reader can start with. The Start Here game suggests these first. If a series has none ticked, its first book is used.
+        type: boolean
+        default: false
+      - name: contentWarnings
+        label: Content Warnings
+        description: 'Things that could upset or trigger a reader. Leave blank for box sets, which use the tags of the books inside. To make a new tag, add it under "Tags - Content Warnings" first.'
+        type: reference
+        options:
+          collection: content-warnings
+          multiple: true
+          label: '{label}'
+          search: label
+      - name: contentNotes
+        label: Content Notes
+        description: 'What''s on the page. Leave blank for box sets. To make a new tag, add it under "Tags - Content Notes" first.'
+        type: reference
+        options:
+          collection: content-notes
+          multiple: true
+          label: '{label}'
+          search: label
+      - name: settings
+        label: Settings
+        description: 'Setting or trope. Leave blank for box sets. To make a new tag, add it under "Tags - Settings" first.'
+        type: reference
+        options:
+          collection: settings
+          multiple: true
+          label: '{label}'
+          search: label
       - name: boxSet
         label: This is a box set / collection
         description: Tick for omnibus editions of books already listed (e.g. The Island Trilogy). Box sets are shown separately below their series instead of in the reading order.
@@ -165,6 +199,88 @@ content:
         options:
           format: markdown
 
+  # ---------------------------------------------------------------- Tags
+  - name: content-warnings
+    label: Tags - Content Warnings
+    icon: Tag
+    type: collection
+    path: src/content/tags/content-warnings
+    format: json
+    filename: '{primary}.json'
+    create:
+      label: Add a tag
+    view:
+      fields: [label, order]
+      primary: label
+      sort: [order, label]
+      search: [label]
+      default:
+        sort: order
+        order: asc
+    fields:
+      - { name: label, label: Tag, type: string, required: true, description: 'Shown to readers exactly as typed. You can reword it any time. Please do not rename the file itself: books find the tag by its file name.' }
+      - { name: order, label: Position in the list, type: number, description: Leave blank to put it at the end. }
+
+  - name: content-notes
+    label: Tags - Content Notes
+    icon: Tag
+    type: collection
+    path: src/content/tags/content-notes
+    format: json
+    filename: '{primary}.json'
+    create:
+      label: Add a tag
+    view:
+      fields: [label, order]
+      primary: label
+      sort: [order, label]
+      search: [label]
+      default:
+        sort: order
+        order: asc
+    fields:
+      - { name: label, label: Tag, type: string, required: true, description: 'Shown to readers exactly as typed. You can reword it any time. Please do not rename the file itself: books find the tag by its file name.' }
+      - { name: order, label: Position in the list, type: number, description: Leave blank to put it at the end. }
+
+  - name: settings
+    label: Tags - Settings
+    icon: Tag
+    type: collection
+    path: src/content/tags/settings
+    format: json
+    filename: '{primary}.json'
+    create:
+      label: Add a tag
+    view:
+      fields: [label, order]
+      primary: label
+      sort: [order, label]
+      search: [label]
+      default:
+        sort: order
+        order: asc
+    fields:
+      - { name: label, label: Tag, type: string, required: true, description: 'Shown to readers exactly as typed. You can reword it any time. Please do not rename the file itself: books find the tag by its file name.' }
+      - { name: order, label: Position in the list, type: number, description: Leave blank to put it at the end. }
+
+  - name: lengths
+    label: Length labels
+    icon: Clock
+    type: file
+    path: src/data/lengths.json
+    fields:
+      - { name: wordsPerPage, label: Words per ebook page, type: number, required: true }
+      - name: labels
+        label: Length labels
+        description: A book gets the label with the highest "from" number it reaches.
+        type: object
+        list: true
+        fields:
+          - { name: id, label: Id, type: string, hidden: true }
+          - { name: label, label: Label, type: string, required: true }
+          - { name: minWords, label: From this many words, type: number, required: true }
+          - { name: inGame, label: Offer as a choice in the Start Here game, type: boolean, default: true, description: 'If unticked, these books count as the next longer choice in the game. The label still shows everywhere else.' }
+
   # ---------------------------------------------------------------- Pages
   - name: home
     label: Home page
@@ -192,12 +308,102 @@ content:
       - { name: seoTitle, label: Browser tab title, type: string }
       - { name: heading, label: Heading, type: string }
       - { name: intro, label: Intro text, type: text }
-      - { name: filterLabel, label: Filter label, type: string }
-      - { name: filterAllLabel, label: '"All books" button text', type: string }
+      - { name: filtersButton, label: 'Open the filters (phones)', type: string }
+      - { name: sortLabel, label: 'Sort menu label', type: string }
+      - { name: sortSeries, label: 'Sort: reading order', type: string }
+      - { name: sortTitle, label: 'Sort: title', type: string }
+      - { name: sortShortest, label: 'Sort: shortest', type: string }
+      - { name: sortLongest, label: 'Sort: longest', type: string }
+      - { name: sortNewest, label: 'Sort: newest', type: string }
+      - { name: hideHeading, label: '"Hide books with" heading', type: string }
+      - { name: hideHelp, label: '"Hide books with" help text', type: string }
+      - { name: hideWarningsHeading, label: 'Warnings group heading', type: string }
+      - { name: hideNotesHeading, label: 'Notes group heading', type: string }
+      - { name: seriesHeading, label: 'Series filter heading', type: string }
+      - { name: lengthHeading, label: 'Length filter heading', type: string }
+      - { name: settingHeading, label: 'Setting filter heading', type: string }
+      - { name: wantHeading, label: '"I want" heading', type: string }
+      - { name: wantHelp, label: '"I want" help text', type: string }
+      - { name: pickedText, label: 'Number picked', type: string }
+      - { name: matchText, label: 'Number of matching books', type: string }
+      - { name: clearLabel, label: 'Clear button', type: string }
+      - { name: noMatchText, label: 'Text when nothing matches', type: string }
       - { name: standalonesHeading, label: Standalones heading, type: string }
       - { name: seriesLinkLabel, label: Series Amazon link text, type: string }
       - { name: boxSetEyebrow, label: Small label above box set titles, type: string }
       - { name: boxSetLinkLabel, label: Box set link text, type: string }
+
+  - name: start-here
+    label: Start Here game
+    icon: Cards
+    type: file
+    path: src/data/start-here.json
+    fields:
+      - { name: seoTitle, label: 'Browser tab title', type: string }
+      - { name: heading, label: 'Page heading', type: string }
+      - { name: intro, label: 'Intro text', type: string }
+      - { name: startButton, label: 'Start button', type: string }
+      - { name: backButton, label: 'Back button', type: string }
+      - { name: nextButton, label: 'Next button', type: string }
+      - { name: progressText, label: 'Progress text ({step} and {total})', type: string }
+      - { name: noScriptText, label: 'Text if the game can’t run', type: string }
+      - name: time
+        label: 'Question 1. Time'
+        type: object
+        fields:
+          - { name: question, label: Question, type: string }
+          - { name: help, label: Help text, type: string }
+          - { name: anyLabel, label: '"Doesn''t matter" button', type: string }
+      - name: place
+        label: 'Question 3. Place'
+        type: object
+        fields:
+          - { name: question, label: Question, type: string }
+          - { name: help, label: Help text, type: string }
+          - { name: anyLabel, label: '"Surprise me" button', type: string }
+      - name: kinks
+        label: 'Question 4. Kinks'
+        type: object
+        fields:
+          - { name: question, label: Question, type: string }
+          - { name: help, label: Help text, type: string }
+          - { name: anyLabel, label: '"Surprise me" button', type: string }
+      - name: nos
+        label: 'Question 5. Hard nos'
+        type: object
+        fields:
+          - { name: question, label: Question, type: string }
+          - { name: help, label: Help text, type: string }
+          - { name: anyLabel, label: '"Nope" button', type: string }
+      - name: darkness
+        label: 'Question 2. Darkness'
+        type: object
+        fields:
+          - { name: question, label: Question, type: string }
+          - { name: help, label: Help text, type: string }
+          - name: options
+            label: Choices
+            type: object
+            list: true
+            fields:
+              - { name: label, label: Choice, type: string, required: true }
+              - name: hides
+                label: Hide books with any of these warnings
+                type: reference
+                options: { collection: content-warnings, multiple: true, label: '{label}', search: label }
+      - { name: resultHeading, label: 'Result heading', type: string }
+      - { name: resultIntro, label: 'Result intro', type: string }
+      - { name: resultButton, label: 'Link to the book', type: string }
+      - { name: closestText, label: 'Note when no book fits both the length and setting', type: string }
+      - { name: runnersUpHeading, label: 'Runners-up heading', type: string }
+      - { name: playAgainButton, label: 'Play again button', type: string }
+      - { name: startWithText, label: 'Note on a later book ({book} and {start})', type: string }
+      - { name: startBlockedText, label: 'Later book, when Book One has a hard no ({series} and {start})', type: string }
+      - { name: startTooDarkText, label: 'Later book, when Book One is too dark ({series} and {start})', type: string }
+      - { name: recommendedStartText, label: 'Note when another book is your recommended start ({series} and {start})', type: string }
+      - { name: noneHeading, label: 'No match: heading', type: string }
+      - { name: noneText, label: 'No match: text', type: string }
+      - { name: loosenButton, label: 'No match: loosen button', type: string }
 
   - name: series
     label: Series descriptions
@@ -225,7 +431,14 @@ content:
       - { name: buyHeading, label: Buy section heading, type: string }
       - { name: kindleUnlimitedBadge, label: Kindle Unlimited badge text, type: string }
       - { name: bannedBadge, label: '"Banned by Amazon" badge text', type: string }
-      - { name: contentNoteHeading, label: Content note heading, type: string }
+      - { name: beforeYouReadHeading, label: '"Before you read" heading', type: string }
+      - { name: lengthHeading, label: Length label, type: string }
+      - { name: lengthText, label: Length line, type: string, description: 'Use {words}, {pages} and {label} where those should appear.' }
+      - { name: settingHeading, label: Setting label, type: string }
+      - { name: showWarningsLabel, label: Button that shows the warnings, type: string }
+      - { name: hideWarningsLabel, label: Button that hides them again, type: string }
+      - { name: contentWarningsHeading, label: Content Warnings heading, type: string }
+      - { name: contentNotesHeading, label: Content Notes heading, type: string }
       - { name: releaseDateLabel, label: Release date label, type: string }
       - { name: moreInSeriesHeading, label: '"More in this series" heading', type: string }
       - { name: backLabel, label: Back link text, type: string }

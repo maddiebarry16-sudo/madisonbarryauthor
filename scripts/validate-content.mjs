@@ -42,6 +42,31 @@ for (const f of fs.readdirSync(booksDir).filter((f) => f.endsWith('.md'))) {
   }
 }
 
+// ---------- Tags
+const tagLists = { contentWarnings: 'content-warnings', contentNotes: 'content-notes', settings: 'settings' };
+const tagIds = {};
+for (const [field, list] of Object.entries(tagLists)) {
+  tagIds[field] = new Set();
+  const dir = path.join(root, 'src/content/tags', list);
+  const seen = new Map();
+  for (const f of fs.readdirSync(dir).filter((f) => f.endsWith('.json'))) {
+    const file = path.join(dir, f);
+    tagIds[field].add(f.replace(/\.json$/, ''));
+    try {
+      const label = String(JSON.parse(fs.readFileSync(file, 'utf8')).label ?? '').trim();
+      if (!label) errors.push(`${rel(file)}: the tag has no label`);
+      else if (seen.has(label.toLowerCase())) warnings.push(`${rel(file)}: "${label}" is already in this list (${seen.get(label.toLowerCase())})`);
+      seen.set(label.toLowerCase(), f);
+    } catch (e) {
+      errors.push(`${rel(file)} is not valid JSON: ${e.message}`);
+    }
+  }
+}
+const refId = (p) => String(p).split('/').pop().replace(/\.(md|json)$/, '');
+for (const o of data['start-here.json']?.darkness?.options ?? []) {
+  for (const t of o.hides ?? []) if (!tagIds.contentWarnings.has(refId(t))) errors.push(`src/data/start-here.json: "${o.label}" hides a content warning that doesn't exist: ${t}`);
+}
+
 const seriesNames = new Set((data['series.json']?.series ?? []).map((s) => s.name));
 const visible = books.filter((b) => !b.fm.hidden);
 
@@ -60,6 +85,11 @@ for (const { file, fm, body } of books) {
     const id = String(inc).split('/').pop().replace(/\.md$/, '');
     if (!bookIds.has(id)) errors.push(`${where}: box set includes a book that doesn't exist: ${inc}`);
   }
+  for (const field of Object.keys(tagLists)) {
+    for (const t of fm[field] ?? []) if (!tagIds[field].has(refId(t))) errors.push(`${where}: uses a tag that doesn't exist: ${t}`);
+  }
+  if (!fm.hidden && !fm.wordCount) warnings.push(`${where}: "${fm.title}" has no word count, so it shows no length`);
+  if (!fm.hidden && !fm.boxSet && !(fm.contentWarnings ?? []).length) warnings.push(`${where}: "${fm.title}" has no content warnings picked, so readers hiding books by warning will still see it`);
   if (fm.boxSet && !(fm.includes ?? []).length) warnings.push(`${where}: "${fm.title}" is a box set but no "Books included" are picked`);
   for (const r of fm.retailers ?? []) {
     if (r?.url && !r.store && !r.label) errors.push(`${where}: a buy link has no store or button text`);

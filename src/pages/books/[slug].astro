@@ -5,8 +5,10 @@ import BookCover from '../../components/BookCover.astro';
 import BookCard from '../../components/BookCard.astro';
 import BuyButtons from '../../components/BuyButtons.astro';
 import BoxSetCard from '../../components/BoxSetCard.astro';
+import WarningsToggle from '../../components/WarningsToggle.astro';
 import labels from '../../data/book-page.json';
 import { getBooks, firstParagraph, type Book } from '../../lib/books';
+import { bookTags, getTags, lengthLine } from '../../lib/tags';
 
 export async function getStaticPaths() {
   const books = await getBooks();
@@ -32,6 +34,13 @@ const inBoxSets = books.filter((b) => b.data.boxSet && b.data.includes.includes(
 // Review request: "[word]" in the label becomes a link to the book's Amazon page.
 const amazonUrl = d.retailers.find((r) => /amazon/i.test(r.store) || /amazon\./i.test(r.url))?.url;
 const reviewParts = d.showReviewPrompt && amazonUrl && labels.reviewPrompt ? labels.reviewPrompt.match(/^(.*?)(?:\[(.+?)\](.*))?$/s) : null;
+const tags = bookTags(book, books, await getTags());
+const length = lengthLine(d.wordCount, labels.lengthText);
+const warningGroups = [
+  { id: 'warnings', heading: labels.contentWarningsHeading, tags: tags.warnings },
+  { id: 'notes', heading: labels.contentNotesHeading, tags: tags.notes },
+];
+const hasWarnings = warningGroups.some((g) => g.tags.length);
 const released = d.releaseDate?.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
 ---
 
@@ -59,11 +68,35 @@ const released = d.releaseDate?.toLocaleDateString('en-US', { year: 'numeric', m
         </div>
 
         {
-          d.contentNote && (
-            <aside class="mt-8 rounded border border-line bg-ink-raised px-5 py-4 font-body text-sm text-cream/80">
-              {labels.contentNoteHeading && <p class="mb-1 font-ui text-xs tracking-[0.2em] text-gold uppercase">{labels.contentNoteHeading}</p>}
-              <p>{d.contentNote}</p>
-            </aside>
+          (length || tags.settings.length > 0 || hasWarnings) && (
+            <section class="mt-8 rounded border border-line bg-ink-raised px-5 py-5" data-before-you-read>
+              {labels.beforeYouReadHeading && <h2 class="mb-3 font-display text-xl text-cream-bright italic">{labels.beforeYouReadHeading}</h2>}
+              <dl class="grid gap-x-5 gap-y-2 font-body text-sm text-cream/80 sm:grid-cols-[auto_1fr]">
+                {length && (
+                  <>
+                    <dt class="font-ui text-xs leading-5 tracking-[0.2em] text-gold uppercase">{labels.lengthHeading}</dt>
+                    <dd data-length-line>{length}</dd>
+                  </>
+                )}
+                {tags.settings.length > 0 && (
+                  <>
+                    <dt class="font-ui text-xs leading-5 tracking-[0.2em] text-gold uppercase">{labels.settingHeading}</dt>
+                    <dd>
+                      <ul class="flex flex-wrap gap-x-4" data-tag-list="settings">
+                        {tags.settings.map((t) => (
+                          <li>{t.label}</li>
+                        ))}
+                      </ul>
+                    </dd>
+                  </>
+                )}
+              </dl>
+              {hasWarnings && (
+                <div class="mt-4">
+                  <WarningsToggle groups={warningGroups} />
+                </div>
+              )}
+            </section>
           )
         }
 

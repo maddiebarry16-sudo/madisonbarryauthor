@@ -11,9 +11,31 @@ kindleUnlimited: false
 bannedByAmazon: true
 featured: false
 releaseDate: 2019-03-15
-contentNote: "This book contains scenes of dubious consent, BDSM-style scenes and punishments, and explicit sexual situations."
 boxSet: false
 hidden: false
+wordCount: 68800
+contentWarnings:
+  - src/content/tags/content-warnings/strong-bdsm-sadomasochism.json
+  - src/content/tags/content-warnings/punishment.json
+  - src/content/tags/content-warnings/public-nudity.json
+  - src/content/tags/content-warnings/dubious-consent.json
+  - src/content/tags/content-warnings/nonconsent.json
+  - src/content/tags/content-warnings/kidnapping-or-captivity.json
+  - src/content/tags/content-warnings/sex-trafficking-or-forced-sex-work.json
+  - src/content/tags/content-warnings/pseudo-incest.json
+  - src/content/tags/content-warnings/murder-attempted-murder-or-death.json
+  - src/content/tags/content-warnings/violence.json
+  - src/content/tags/content-warnings/large-age-gap.json
+  - src/content/tags/content-warnings/drug-dealing-or-cartel-crime.json
+contentNotes:
+  - src/content/tags/content-notes/anal-sex.json
+  - src/content/tags/content-notes/spanking-caning-or-other-impact-play.json
+  - src/content/tags/content-notes/bondage-and-restraints.json
+  - src/content/tags/content-notes/multiple-partners-or-group-sex.json
+  - src/content/tags/content-notes/virginity-first-time.json
+settings:
+  - src/content/tags/settings/contemporary.json
+  - src/content/tags/settings/cartel-or-crime-world.json
 retailers:
   - store: "Smashwords"
     label: ""

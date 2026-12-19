@@ -10,8 +10,17 @@ status: ""
 kindleUnlimited: false
 featured: false
 releaseDate: ""
-contentNote: ""
 hidden: false
+wordCount: 59350
+contentWarnings:
+  - src/content/tags/content-warnings/nonconsent.json
+  - src/content/tags/content-warnings/kidnapping-or-captivity.json
+  - src/content/tags/content-warnings/sex-trafficking-or-forced-sex-work.json
+contentNotes:
+  - src/content/tags/content-notes/forced-orgasm.json
+  - src/content/tags/content-notes/alien-or-non-human-partner.json
+settings:
+  - src/content/tags/settings/sci-fi-space.json
 retailers:
   - store: "Amazon (Kindle)"
     label: ""

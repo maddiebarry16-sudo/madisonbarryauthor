@@ -10,7 +10,6 @@ status: ""
 kindleUnlimited: false
 featured: false
 releaseDate: ""
-contentNote: ""
 boxSet: true
 includes:
   - "src/content/books/pet-lucy.md"
@@ -20,6 +19,10 @@ includes:
   - "src/content/books/pet-alicia.md"
   - "src/content/books/sir-leo.md"
 hidden: false
+wordCount: 333000
+contentWarnings: []
+contentNotes: []
+settings: []
 retailers:
   - store: "Amazon (Kindle)"
     label: ""
