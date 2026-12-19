@@ -23,8 +23,10 @@ const facts = (b: Book, series: string) => ({
   'data-words': b.data.wordCount ?? '',
   'data-length': lengthOf(b.data.wordCount)?.id ?? '',
   'data-date': b.data.releaseDate?.getTime() ?? '',
+  'data-ku': b.data.kindleUnlimited ? '1' : '',
   'data-tags': tokens(bookTags(b, books, tags)).join(' '),
 });
+const hasKu = books.some((b) => b.data.kindleUnlimited);
 const hasDates = books.some((b) => b.data.releaseDate);
 const sorts = [
   ['series', page.sortSeries],
@@ -98,6 +100,12 @@ const cardWidth = 'w-[calc(50%-12px)] sm:w-[calc(33.333%-16px)] md:w-[calc(25%-1
             {sorts.map(([value, label]) => <option value={value}>{label}</option>)}
           </select>
         </label>
+        {hasKu && page.kindleUnlimitedLabel && (
+          <label class="chip">
+            <input type="checkbox" name="ku" value="1" autocomplete="off" />
+            <span>{page.kindleUnlimitedLabel}</span>
+          </label>
+        )}
         <p aria-live="polite" data-count data-text={page.matchText}></p>
         <button type="reset" class="text-gold underline underline-offset-4 hover:text-cream" data-clear hidden>{page.clearLabel}</button>
       </div>

@@ -146,6 +146,35 @@ test('tags are listed under their groups, A to Z, in the filters and the game', 
   expect(await values('[data-step="notes"] input')).toEqual(want('n.', offered));
 });
 
+test('Kindle Unlimited filter works alone, with other filters, from a link, and clears', async ({ page }) => {
+  const ku = books.filter((b) => b.kindleUnlimited);
+  const label = readJson('books-page.json').kindleUnlimitedLabel;
+  test.skip(!ku.length || !label, 'no Kindle Unlimited books or no tick box');
+  const ids = (list) => list.map((b) => b.slug).sort();
+
+  await page.goto('/books/');
+  const box = page.getByLabel(label, { exact: true });
+  await box.check();
+  expect((await shown(page)).sort()).toEqual(ids(ku));
+
+  // Survives a reload, and works in the plain grid too.
+  await page.reload();
+  await expect(box).toBeChecked();
+  await page.locator('select[name="sort"]').selectOption('title');
+  expect((await shown(page)).sort()).toEqual(ids(ku));
+
+  // Combined with hiding a tag, from a shared link.
+  const tag = tagsOf(ku[0], 'contentWarnings')[0];
+  if (tag) {
+    await page.goto(`/books/?ku=1&hide=w.${tag}`);
+    expect((await shown(page)).sort()).toEqual(ids(ku.filter((b) => !tagsOf(b, 'contentWarnings').includes(tag))));
+  }
+
+  await page.locator('[data-clear]').click();
+  await expect(box).not.toBeChecked();
+  expect((await shown(page)).length).toBe(books.length);
+});
+
 test('Books page sorting works', async ({ page }) => {
   await page.goto('/books/?sort=shortest');
   const words = (await shown(page)).map((id) => bySlug(id).wordCount ?? Infinity);
