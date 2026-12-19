@@ -11,8 +11,27 @@ seriesOrder: 6
 kindleUnlimited: true
 featured: false
 releaseDate: 2026-01-31
-contentNote: noncon, punishment, anal, public nudity, public humiliation, religious trauma
 boxSet: false
+wordCount: 29000
+contentWarnings:
+  - src/content/tags/content-warnings/strong-bdsm-sadomasochism.json
+  - src/content/tags/content-warnings/punishment.json
+  - src/content/tags/content-warnings/humiliation.json
+  - src/content/tags/content-warnings/public-nudity.json
+  - src/content/tags/content-warnings/nonconsent.json
+  - src/content/tags/content-warnings/kidnapping-or-captivity.json
+  - src/content/tags/content-warnings/religious-coercion-or-trauma.json
+contentNotes:
+  - src/content/tags/content-notes/anal-sex.json
+  - src/content/tags/content-notes/spanking-caning-or-other-impact-play.json
+  - src/content/tags/content-notes/bondage-and-restraints.json
+  - src/content/tags/content-notes/multiple-partners-or-group-sex.json
+  - src/content/tags/content-notes/exhibitionism-or-being-watched.json
+  - src/content/tags/content-notes/virginity-first-time.json
+  - src/content/tags/content-notes/electrical-play.json
+settings:
+  - src/content/tags/settings/near-future-united-states.json
+  - src/content/tags/settings/forbidden-love.json
 retailers:
   - store: Amazon (Kindle)
     url: https://a.co/d/0ilHpxxc

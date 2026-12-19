@@ -2,7 +2,6 @@
   "buyHeading": "Get your copy",
   "kindleUnlimitedBadge": "Kindle Unlimited",
   "bannedBadge": "Banned by Amazon",
-  "contentNoteHeading": "Content note",
   "releaseDateLabel": "Released",
   "moreInSeriesHeading": "More in this series",
   "backLabel": "All books",
@@ -10,5 +9,13 @@
   "reviewPrompt": "Finished it? A short [review] on Amazon helps more than you'd think.",
   "boxSetPromoHeading": "Also available in",
   "boxSetPromoLinkLabel": "See the box set",
-  "booksInBoxSetHeading": "Books in this box set"
+  "booksInBoxSetHeading": "Books in this box set",
+  "beforeYouReadHeading": "Before you read",
+  "lengthHeading": "Length",
+  "lengthText": "{words} words · about {pages} pages · {label}",
+  "settingHeading": "Setting",
+  "showWarningsLabel": "Show content warnings",
+  "hideWarningsLabel": "Hide content warnings",
+  "contentWarningsHeading": "Content Warnings",
+  "contentNotesHeading": "Content Notes"
 }

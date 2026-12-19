@@ -10,8 +10,29 @@ status: ""
 kindleUnlimited: true
 featured: false
 releaseDate: ""
-contentNote: ""
 hidden: false
+wordCount: 48300
+contentWarnings:
+  - src/content/tags/content-warnings/strong-bdsm-sadomasochism.json
+  - src/content/tags/content-warnings/punishment.json
+  - src/content/tags/content-warnings/humiliation.json
+  - src/content/tags/content-warnings/public-nudity.json
+  - src/content/tags/content-warnings/domestic-abuse.json
+  - src/content/tags/content-warnings/emotional-abuse-or-manipulation.json
+contentNotes:
+  - src/content/tags/content-notes/anal-sex.json
+  - src/content/tags/content-notes/spanking-caning-or-other-impact-play.json
+  - src/content/tags/content-notes/bondage-and-restraints.json
+  - src/content/tags/content-notes/master-slave-or-24-7-power-exchange.json
+  - src/content/tags/content-notes/multiple-partners-or-group-sex.json
+  - src/content/tags/content-notes/exhibitionism-or-being-watched.json
+  - src/content/tags/content-notes/orgasm-denial-or-edging.json
+  - src/content/tags/content-notes/toys-and-plugs.json
+  - src/content/tags/content-notes/fire-play.json
+settings:
+  - src/content/tags/settings/contemporary.json
+  - src/content/tags/settings/billionaire-or-millionaire.json
+  - src/content/tags/settings/competition.json
 retailers:
   - store: "Amazon (Kindle)"
     label: ""

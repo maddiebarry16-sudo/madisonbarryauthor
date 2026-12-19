@@ -10,8 +10,27 @@ status: ""
 kindleUnlimited: true
 featured: false
 releaseDate: ""
-contentNote: "CW: noncon, humiliation, medical fetish, bondage, punishment"
 hidden: false
+wordCount: 15000
+contentWarnings:
+  - src/content/tags/content-warnings/strong-bdsm-sadomasochism.json
+  - src/content/tags/content-warnings/punishment.json
+  - src/content/tags/content-warnings/humiliation.json
+  - src/content/tags/content-warnings/public-nudity.json
+  - src/content/tags/content-warnings/nonconsent.json
+  - src/content/tags/content-warnings/kidnapping-or-captivity.json
+contentNotes:
+  - src/content/tags/content-notes/anal-sex.json
+  - src/content/tags/content-notes/spanking-caning-or-other-impact-play.json
+  - src/content/tags/content-notes/bondage-and-restraints.json
+  - src/content/tags/content-notes/multiple-partners-or-group-sex.json
+  - src/content/tags/content-notes/catheter.json
+  - src/content/tags/content-notes/enema.json
+  - src/content/tags/content-notes/medical-play-or-exams.json
+  - src/content/tags/content-notes/electrical-play.json
+  - src/content/tags/content-notes/shaving-or-waxing.json
+settings:
+  - src/content/tags/settings/near-future-united-states.json
 retailers:
   - store: "Amazon (Kindle)"
     label: ""

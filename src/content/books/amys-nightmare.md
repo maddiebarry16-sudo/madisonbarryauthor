@@ -10,8 +10,41 @@ status: ""
 kindleUnlimited: false
 featured: false
 releaseDate: ""
-contentNote: ""
 hidden: false
+wordCount: 84590
+contentWarnings:
+  - src/content/tags/content-warnings/strong-bdsm-sadomasochism.json
+  - src/content/tags/content-warnings/punishment.json
+  - src/content/tags/content-warnings/humiliation.json
+  - src/content/tags/content-warnings/public-nudity.json
+  - src/content/tags/content-warnings/dubious-consent.json
+  - src/content/tags/content-warnings/nonconsent.json
+  - src/content/tags/content-warnings/kidnapping-or-captivity.json
+  - src/content/tags/content-warnings/sex-trafficking-or-forced-sex-work.json
+  - src/content/tags/content-warnings/religious-coercion-or-trauma.json
+  - src/content/tags/content-warnings/domestic-abuse.json
+  - src/content/tags/content-warnings/murder-attempted-murder-or-death.json
+  - src/content/tags/content-warnings/violence.json
+  - src/content/tags/content-warnings/infidelity-or-cheating.json
+  - src/content/tags/content-warnings/pregnancy.json
+  - src/content/tags/content-warnings/self-harm-suicide-or-suicidal-thoughts.json
+  - src/content/tags/content-warnings/large-age-gap.json
+  - src/content/tags/content-warnings/abortion.json
+  - src/content/tags/content-warnings/torture.json
+  - src/content/tags/content-warnings/ptsd-or-flashbacks.json
+  - src/content/tags/content-warnings/drug-use.json
+  - src/content/tags/content-warnings/violent-or-graphic-sexual-assault.json
+contentNotes:
+  - src/content/tags/content-notes/anal-sex.json
+  - src/content/tags/content-notes/spanking-caning-or-other-impact-play.json
+  - src/content/tags/content-notes/bondage-and-restraints.json
+  - src/content/tags/content-notes/master-slave-or-24-7-power-exchange.json
+  - src/content/tags/content-notes/sharing-a-partner-given-to-others.json
+  - src/content/tags/content-notes/exhibitionism-or-being-watched.json
+  - src/content/tags/content-notes/toys-and-plugs.json
+settings:
+  - src/content/tags/settings/private-island.json
+  - src/content/tags/settings/billionaire-or-millionaire.json
 retailers:
   - store: "Amazon (Kindle)"
     label: ""

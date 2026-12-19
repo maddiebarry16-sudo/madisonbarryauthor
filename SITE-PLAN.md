@@ -9,8 +9,9 @@ Replace the Wix site at madisonbarryauthor.com with a fast, $0/month static site
 | Page | Contents |
 |---|---|
 | **Home** | Big "Out Now" feature for **The Ritual** (Book 1 of *The Benjaminites*): cover, teaser, buy buttons. Then series/recent books as a cover grid, a short "Meet Madison" teaser, and the adults-only notice. |
-| **Books** | Full catalog (20+ titles), grouped by series with reading order, then standalones. Filter by series. |
-| **Book page (one per book)** | Cover (portrait, never cropped), title, series badge ("Book 3 of The Island Series"), status badges (Out Now / New / Kindle Unlimited), blurb, optional content note, buy buttons for any number of stores. |
+| **Books** | Full catalog (20+ titles), grouped by series with reading order, then standalones. Sort by title, length or newest. Filter by series, length, setting, content notes, and "Hide books with". |
+| **Start Here** | A five-question game that suggests a book from its tags and length. |
+| **Book page (one per book)** | Cover (portrait, never cropped), title, series badge ("Book 3 of The Island Series"), status badges (Out Now / New / Kindle Unlimited), blurb, "Before you read" (length, setting, and content warnings and notes behind a button), buy buttons for any number of stores. |
 | **About** | Bio, author photo, links to Amazon author page, Goodreads, Facebook, Instagram, TikTok, Medium, Literotica. |
 | **Footer (every page)** | Social and reading links, adults-only notice. |
 
@@ -31,7 +32,7 @@ Each book gets its own list of buy links. Some books are Kindle-exclusive (Amazo
 Dark and moody, building on the current site but more polished and lively: near-black backgrounds, deep red/oxblood accents, an elegant serif for titles, large uncropped covers, and subtle hover and fade-in effects. I'll show two or three style samples before the full build.
 
 ## Adult content
-A quiet adults-only notice in the banner and footer. No 18+ entry screen. Optional content notes on each book.
+A quiet adults-only notice in the banner and footer. No 18+ entry screen. Content warnings and notes on each book, hidden until the reader taps to see them.
 
 ## Identity
 Madison Barry is a pen name but not a secret. Use the pen name on the site and in commit history (with GitHub's noreply email). The legal name is fine on accounts where it's easier (billing, registrar), with free WHOIS privacy turned on.

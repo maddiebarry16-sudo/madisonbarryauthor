@@ -1,0 +1,66 @@
+{
+  "seoTitle": "Start Here",
+  "heading": "Let me make your next decision",
+  "intro": "Five quick questions and I’ll find you a book. No kink shaming here. I wrote them all, so I’m in no position to judge!",
+  "startButton": "Go on, then",
+  "backButton": "Back",
+  "nextButton": "Next",
+  "progressText": "Question {step} of {total}",
+  "noScriptText": "The game needs JavaScript to run. You can browse all the books instead.",
+  "time": {
+    "question": "How much time have you got?",
+    "help": "Be honest. We both know you’ll say “one more chapter.”",
+    "anyLabel": "Doesn’t matter"
+  },
+  "darkness": {
+    "question": "Pick your poison.",
+    "help": "How dark are we going tonight?",
+    "options": [
+      {
+        "label": "Spicy, but everyone means it",
+        "hides": [
+          "src/content/tags/content-warnings/dubious-consent.json",
+          "src/content/tags/content-warnings/nonconsent.json"
+        ]
+      },
+      {
+        "label": "A little dubious is fine",
+        "hides": [
+          "src/content/tags/content-warnings/nonconsent.json"
+        ]
+      },
+      {
+        "label": "Take me all the way down",
+        "hides": []
+      }
+    ]
+  },
+  "place": {
+    "question": "Where do you want to be?",
+    "help": "Pick as many as you like. Packing is optional. So are clothes.",
+    "anyLabel": "Surprise me"
+  },
+  "kinks": {
+    "question": "What gets you going?",
+    "help": "Pick up to five. Greedy is fine. Six is just showing off.",
+    "anyLabel": "Surprise me"
+  },
+  "nos": {
+    "question": "Any hard nos?",
+    "help": "Anything you pick is gone, no questions asked. Limits are sexy.",
+    "anyLabel": "Nope, I’m good"
+  },
+  "resultHeading": "Oh, you’re going to like this one",
+  "resultIntro": "Your match",
+  "resultButton": "Take me to it",
+  "closestText": "Nothing ticked every box, so this is as close as I can get you.",
+  "runnersUpHeading": "Or, if you’re feeling fickle",
+  "playAgainButton": "Play again",
+  "startWithText": "{book} comes later in its series. New here? Start with {start}.",
+  "startBlockedText": "{series} starts with {start}, but that one has one of your hard nos.",
+  "startTooDarkText": "{series} starts with {start}, but that one goes darker than you asked for.",
+  "recommendedStartText": "This one is a fine place to jump in. If you want all of {series}, I’d start with {start}.",
+  "noneHeading": "Even I don’t write that",
+  "noneText": "You’ve ruled out my entire back catalog. Honestly, I’m impressed. Want to loosen that last answer?",
+  "loosenButton": "Loosen my last answer"
+}

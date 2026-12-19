@@ -10,8 +10,19 @@ status: ""
 kindleUnlimited: false
 featured: false
 releaseDate: ""
-contentNote: ""
 hidden: false
+wordCount: 6420
+contentWarnings:
+  - src/content/tags/content-warnings/death-of-a-loved-one.json
+contentNotes:
+  - src/content/tags/content-notes/spanking-caning-or-other-impact-play.json
+  - src/content/tags/content-notes/bondage-and-restraints.json
+  - src/content/tags/content-notes/toys-and-plugs.json
+  - src/content/tags/content-notes/virginity-first-time.json
+settings:
+  - src/content/tags/settings/contemporary.json
+  - src/content/tags/settings/billionaire-or-millionaire.json
+  - src/content/tags/settings/boss-and-employee.json
 retailers:
   - store: "Amazon (Kindle)"
     label: ""
