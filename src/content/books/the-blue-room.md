@@ -1,17 +1,18 @@
 ---
-title: "The Blue Room"
-tagline: "A BDSM Murder Mystery"
-series: "Standalone"
+title: The Blue Room
+tagline: A BDSM Murder Mystery
+cover: /images/covers/the-blue-room.jpg
+coverAlt: ""
+series: Standalone
 seriesOrder: 3
 seriesLabel: ""
-cover: "/images/covers/the-blue-room.jpg"
-coverAlt: ""
 status: ""
 kindleUnlimited: false
+bannedByAmazon: false
 featured: false
 releaseDate: ""
-hidden: false
 wordCount: 73000
+startHere: false
 contentWarnings:
   - src/content/tags/content-warnings/strong-bdsm-sadomasochism.json
   - src/content/tags/content-warnings/drugging.json
@@ -31,18 +32,18 @@ settings:
   - src/content/tags/settings/contemporary.json
   - src/content/tags/settings/bdsm-club.json
   - src/content/tags/settings/murder-mystery.json
+boxSet: false
+includes: []
 retailers:
-  - store: "Amazon (Kindle)"
+  - store: Amazon (Kindle)
     label: ""
-    url: "https://www.amazon.com/dp/B072JZFWZ1"
-  - store: "Amazon (Paperback)"
+    url: https://www.amazon.com/dp/B072JZFWZ1
+  - store: Amazon (Paperback)
     label: ""
-    url: "https://www.amazon.com/dp/1521459649"
-  - store: "Smashwords"
-    label: ""
-    url: "https://www.smashwords.com/books/view/728958"
+    url: https://www.amazon.com/dp/1521459649
+showReviewPrompt: false
+hidden: false
 ---
-
 Katie arrives on Evan's doorstep in a rather unusual fashion. On the run from an abusive boyfriend and looking for a place to hide, she knocks on his door, expecting to find an old friend there. Instead, she finds herself being welcomed into a stranger's home, which also happens to be the site of a popular, private BDSM dungeon called Club 92. Katie has no experience with BDSM and is skeptical, but as her relationship with Evan develops, he and his business partner Dustin begin to introduce her to the lifestyle.
 
 Eight months later, Katie is found dead in a private playroom just as a party is getting underway.
