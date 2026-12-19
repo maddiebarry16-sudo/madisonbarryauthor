@@ -8,12 +8,10 @@ seriesOrder: 1
 seriesLabel: The Benjaminites · Book One
 status: Out Now
 kindleUnlimited: true
+bannedByAmazon: false
 lengthBadge: 320,000 words. Cancel your plans.
-showReviewPrompt: true
 featured: true
 releaseDate: 2026-12-18
-boxSet: false
-includes: []
 wordCount: 323500
 startHere: true
 contentWarnings:
@@ -42,13 +40,17 @@ contentNotes:
   - src/content/tags/content-notes/figging.json
   - src/content/tags/content-notes/nipple-torture.json
   - src/content/tags/content-notes/shaving-or-waxing.json
+  - src/content/tags/content-notes/needle-play.json
 settings:
   - src/content/tags/settings/isolated-religious-community.json
   - src/content/tags/settings/forbidden-love.json
+boxSet: false
+includes: []
 retailers:
   - store: Amazon (Kindle)
     label: ""
     url: https://www.amazon.com/Ritual-Benjaminites-Book-One-ebook/dp/B0HVV7HNFV
+showReviewPrompt: true
 hidden: false
 ---
 > *At the Second Full Moon of Autumn, I was summoned for my Ritual.*  
