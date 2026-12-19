@@ -10,7 +10,7 @@ status: ""
 kindleUnlimited: false
 bannedByAmazon: false
 featured: false
-releaseDate: ""
+releaseDate: 2018-04-01
 wordCount: 59350
 startHere: false
 contentWarnings:
