@@ -128,6 +128,21 @@ for (const { file, d } of downloads) {
   if (!d.hidden && !(d.books ?? []).length) warnings.push(`${rel(file)}: "${d.title}" has no books picked, so it doesn't show anywhere`);
 }
 
+// ---------- FAQ
+const socialLinks = new Set((data['general.json']?.links ?? []).map((l) => l.label));
+const anchors = new Set(['faq', 'main', 'mobile-menu']); // already used on the About page
+for (const q of (data['faq.json']?.groups ?? []).flatMap((g) => g.questions ?? [])) {
+  const where = `src/data/faq.json: "${q.question || q.anchor || 'blank question'}"`;
+  if (!q.question || !q.answer) errors.push(`${where} needs both a question and an answer`);
+  if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(q.anchor ?? '')) errors.push(`${where} needs a link name made of small letters, numbers and hyphens`);
+  else if (anchors.has(q.anchor)) errors.push(`${where}: the link name "${q.anchor}" is already used`);
+  anchors.add(q.anchor);
+  for (const [, words, link] of (q.answer ?? '').matchAll(/\[([^\]]+)\](?:\(([^)]*)\))?/g)) {
+    if (link === undefined && !socialLinks.has(words)) errors.push(`${where}: [${words}] has no link, and isn't the name of a link in Site-wide settings`);
+    else if (link !== undefined && !/^(\/|#|https:\/\/)\S*$/.test(link)) errors.push(`${where}: the link on [${words}] must start with / or https:// and have no spaces`);
+  }
+}
+
 // ---------- Every link and media path in data + books
 const mediaRefs = [];
 function walk(value, where) {

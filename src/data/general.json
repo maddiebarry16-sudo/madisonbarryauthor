@@ -52,6 +52,12 @@
       "url": "https://www.literotica.com/stories/memberpage.php?uid=3223042&page=submissions"
     }
   ],
+  "footerLinks": [
+    {
+      "label": "FAQ",
+      "url": "/about/#faq"
+    }
+  ],
   "footerNotice": "Madison Barry's books are intended for an adult audience.",
   "copyrightName": "Madison Barry",
   "backToTopLabel": "Back to top",

@@ -18,6 +18,7 @@ const isActive = (url: string) => {
   return u === '/' ? path === '/' : path === u || path.startsWith(u + '/');
 };
 const links = general.links.filter((l) => l.url);
+const footerLinks = general.footerLinks.filter((l) => l.label && l.url);
 const year = new Date().getFullYear();
 ---
 
@@ -122,11 +123,18 @@ const year = new Date().getFullYear();
     <footer class="mt-20 border-t border-line">
       <div class="mx-auto max-w-6xl px-6 py-10 text-center font-body text-sm text-muted">
         {
-          links.length > 0 && (
+          links.length + footerLinks.length > 0 && (
             <ul class="mb-6 flex flex-wrap justify-center gap-x-6 gap-y-2">
               {links.map((l) => (
                 <li>
                   <a href={l.url} class="transition-colors hover:text-gold" target="_blank" rel="noopener">
+                    {l.label}
+                  </a>
+                </li>
+              ))}
+              {footerLinks.map((l) => (
+                <li>
+                  <a href={l.url} class="transition-colors hover:text-gold">
                     {l.label}
                   </a>
                 </li>

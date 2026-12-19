@@ -1,0 +1,3 @@
+# Short addresses. Cloudflare reads this file; it only works on the real site and previews, not in the local dev server.
+/faq /about/#faq 301
+/faq/ /about/#faq 301
