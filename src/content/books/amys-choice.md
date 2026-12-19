@@ -9,7 +9,7 @@ coverAlt: ""
 status: ""
 kindleUnlimited: false
 featured: false
-releaseDate: ""
+releaseDate: 2016-08-23
 hidden: false
 wordCount: 99990
 contentWarnings:
@@ -52,8 +52,10 @@ retailers:
     url: "https://www.smashwords.com/books/view/660337"
 ---
 
-In this sequel to "Amy's Year," we rejoin Amy, who has been home from the Island and is adjusting to real life, dating Trevor and working at the hotel. But she finds herself dwelling all too much on Sir and can't understand why she still hears his voice in her head and still craves his touch.
+Amy did her year on the Island, and she came home with enough money to start over. Now she has a job at a hotel, a sweet boyfriend, and the normal life she told herself she wanted. But she still hears Sir's voice in her head, and she still craves his touch, and no amount of normal seems to make that go away.
 
-Meanwhile, a recent Island release named Julia has found work on a cruise ship as a stripper/prostitute. When Julia gets into trouble on the ship, Amy is asked to go rescue her, where things quickly go south.
+Julia has just finished her own year, and she has no idea what to do with the rest of her life. When she hears about a cruise ship called Venus, where the entertainment is a lot like what she was trained for, she signs on, sure she's found the perfect fit. Before long, she's in more trouble than she can get herself out of.
 
-Amy finds herself faced with a difficult choice: Stay with Trevor and enjoy a "normal" life, or go back to Sir and the unique excitements of the Island.
+Amy is asked to go and bring her back, and what starts as a rescue goes wrong fast. By the time it's over, Amy has to decide what she really wants: the safe, ordinary life she came home to, or Sir and the Island she can't stop thinking about.
+
+This is Book Two of The Island Series, a dark erotica series of temptation, surrender, and the price of saying yes.

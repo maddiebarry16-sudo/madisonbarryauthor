@@ -9,7 +9,7 @@ coverAlt: ""
 status: ""
 kindleUnlimited: false
 featured: false
-releaseDate: ""
+releaseDate: 2024-07-18
 hidden: false
 wordCount: 84590
 contentWarnings:
@@ -54,10 +54,10 @@ retailers:
     url: "https://www.smashwords.com/books/view/1591345"
 ---
 
-Amy is not doing well after her double ordeal at Alex's hands. Everyone can see it, Hailey, Sir, even Sophie, all the way across the ocean in Los Angeles. She needs help, and she can't get it on the Island. Sophie, Hailey, and Sir devise a scheme to trick Amy into going to Los Angeles to meet with Sophie and her therapist partner Tara.
+Amy isn't doing well after everything Alex put her through, and everyone around her can see it, from Hailey and Sir on the Island to Sophie, all the way across the ocean in Los Angeles. She needs help she can't get on the Island, so Sophie, Hailey, and Sir come up with a plan to get her to Los Angeles to see Sophie's colleague Tara, whether Amy likes it or not.
 
-Meanwhile, former Island resident Marie has found herself trapped in a marriage with a volatile, unpredictable LAPD sergeant. She needs to escape, but she's not sure how, so she comes to Sophie for help.
+Meanwhile, Marie, another former Island girl, is trapped in a marriage to a volatile, controlling LAPD sergeant. She needs to get out, but she doesn't know how, so she turns to Sophie for help.
 
-Everything is going to plan until Sophie suddenly disappears, apparently at the hands of Marie's husband. Sir insists that no police be involved in the search for her, so it's up to Amy, Hailey, and a few other familiar faces to track down and rescue Sophie before it's too late.
+Then Sophie disappears, and everything points to Marie's husband. Sir won't allow the police to be involved, so it's up to Amy, Hailey, and a few familiar faces to find Sophie before it's too late. The Island brought these women together, and now one of them needs the others more than ever.
 
-Amy's Nightmare is Book 7 of The Island Series, and picks up where Alex's Revenge leaves off.
+This is Book Seven of The Island Series, a dark erotica series of temptation, surrender, and the price of saying yes.

@@ -35,18 +35,8 @@ retailers:
     url: "https://www.smashwords.com/books/view/733751"
 ---
 
-All six of Madison Barry's The House books in one volume!
+Somewhere in an industrial park in Los Angeles, behind a door with a single bell, Masters train women who chose to be there.
 
-At The House, submissive women are recruited to become temporary sex slaves to the masters there, all of whom are carefully selected for their discretion, character, wealth, and dominance. The House has many customs and rules, one of the most important of which is that masters are not permitted to enter into romantic relationships, either with their own slave or another woman, because of the danger exposure could pose to the members there. But when one of the masters falls in love with Lucy, a new slave at the House, his obsession with her sets off a chain of events that threatens the very existence of The House and the reputations of its members.
+Lucy comes to The House to fix what she thinks is broken in her. Michael comes looking for a woman who will truly be his. Tara has waited fifteen years for her Master to put her first. James thinks he can keep his two lives apart. Alicia finally finds a place where her fantasies aren't something to be ashamed of. And Leo, who built The House, will do anything to keep it standing.
 
-Book One: Pet Lucy
-
-Book Two: Master Michael
-
-Book Three: Slave Tara
-
-Book Four: Master James
-
-Book Five: Pet Alicia
-
-Book Six: Sir Leo
+Each of them tells their own story, and no two of them see The House quite the same way. The House: The Complete Series collects all six books of The House Series, an erotic BDSM series about willing submission and the freedom of letting go. When you've finished, Sophie's Punishment is where The House meets The Island.

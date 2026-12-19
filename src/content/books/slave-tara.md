@@ -9,7 +9,7 @@ coverAlt: ""
 status: ""
 kindleUnlimited: false
 featured: false
-releaseDate: ""
+releaseDate: 2017-02-03
 hidden: false
 wordCount: 52000
 contentWarnings:
@@ -44,8 +44,10 @@ retailers:
     url: "https://www.smashwords.com/books/view/701248"
 ---
 
-Tara was only supposed to be a full-time submissive for a year to her powerful, wealthy, somewhat sadistic master, but when the time comes for her to move on, they both realize they can't let go. They are deeply in love, and though neither wants to part permanently, he will no longer allow her to be his sub 24/7. Instead, they can meet only every few months. Their infrequent sessions are intense and satisfying, and Tara craves the total submission she can only achieve under her master's control, but she wishes for more.
+I was only supposed to be his for a year. When the year was over, neither of us could let go, but he wouldn't keep me as his full-time submissive anymore, either. So for fifteen years, I've lived for the nights he calls me back, once every few months, and the rest of the time, I've waited.
 
-Her master is involved in building The House, an exclusive, secret club where male Dominants gather to network, socialize, and, most importantly, train female submissives. His dedication to The House means Tara always comes second to his duties there, and she is never quite satisfied with the attention she gets from him. And when her master brings home a new full-time submissive without warning, Tara knows that he will never put her first.
+He keeps promising that someday the timing will be right, that The House won't always come first, and that we'll finally be together. I'm a therapist, so I know exactly how that sounds.
 
-He insists that some day, the time will be right, and he will be able to have a real relationship with her and continue working with the masters at The House, but after 15 years, Tara is ready to give up. She connects with one of the other masters and becomes his submissive/girlfriend. He claims he would drop his membership in a heartbeat in order to be with her, but is just a line to make her feel better? What will happen when a real crisis strikes and he has to choose between her and The House?
+Then he brings a new full-time submissive home without even telling me, and I finally understand that someday is never coming. So I let another Master into my life, one who swears he'd walk away from The House for me in a heartbeat. I want to believe him. But I've heard promises before, and I'm about to find out what happens when a man has to choose between me and The House.
+
+This is Book Three of The House Series, an erotic BDSM series about willing submission and the freedom of letting go.

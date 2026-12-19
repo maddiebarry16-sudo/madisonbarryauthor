@@ -9,7 +9,7 @@ coverAlt: ""
 status: ""
 kindleUnlimited: false
 featured: false
-releaseDate: ""
+releaseDate: 2017-03-17
 hidden: false
 wordCount: 58000
 contentWarnings:
@@ -45,6 +45,8 @@ retailers:
     url: "https://www.smashwords.com/books/view/711158"
 ---
 
-When James is introduced to BDSM by his friend and business partner, he immediately develops a strong affinity for domination. So when James' financial adviser invites him to join a secretive, mysterious community of BDSM masters who train and keep willing submissive women as slaves at a place called The House, he is more than intrigued. When another master becomes involved in a relationship that turns sour, the reputations of the members of the community are put at risk, and it's up to James to fix the problem before the community is torn apart.
+When I was invited into The House, I thought I'd found everything I wanted: a brotherhood of Masters, women who chose to belong to us, and, eventually, a Pet of my own, sweet and playful and devoted to me.
 
-Many years later, James has finally been granted a slave of his own. Their arrangement works well, and James is thrilled with his lovely and playful Pet. But when James meets and becomes infatuated with a "vanilla" woman, he realizes he must keep his Pet secret or cause problems at The House once again. What will happen when the girlfriend and the Pet finally cross paths? How will James sort out the mess that is sure to arise when his love triangle falls apart?
+Then I met a woman who didn't have a submissive bone in her body, but I couldn't stop thinking about her. Masters of The House aren't allowed outside relationships, especially while they're keeping a slave, so I told myself I could keep the two halves of my life apart. I should have known better. Sooner or later, my girlfriend and my Pet were bound to meet, and when they did, it could only end in disaster.
+
+This is Book Four of The House Series, an erotic BDSM series about willing submission and the freedom of letting go.

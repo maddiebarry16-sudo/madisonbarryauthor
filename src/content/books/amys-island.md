@@ -9,7 +9,7 @@ coverAlt: ""
 status: ""
 kindleUnlimited: false
 featured: false
-releaseDate: ""
+releaseDate: 2016-10-11
 hidden: false
 wordCount: 97790
 contentWarnings:
@@ -52,8 +52,10 @@ retailers:
     url: "https://www.smashwords.com/books/view/671684"
 ---
 
-Amy returns to the Island and Sir, only to find that the reality isn't quite what she'd dreamed of. Clashes with Sir and mismatched expectations mar what she hoped would be a happy homecoming. When she runs into a former client in the bar, she begins to think that maybe there's a different, and better, option out there for her. Will Sir be willing to make changes of his own to hold on to Amy, or will Amy realize that maybe life on the Island isn't her path after all?
+Amy has chosen Sir and the Island, and she comes back expecting a happy homecoming. Instead, she and Sir clash over almost everything, and it turns out they never wanted quite the same things from each other. When a former guest turns up in the bar and reminds her that a different life might be waiting somewhere else, she starts to wonder whether she chose right after all.
 
-At the same time Sir is distracted by his troubles with Amy, Mac and Andrew are rebelling in their own way, creating further divisions within the Island hierarchy. Andrew is upset that Sir doesn't appear interested in giving him more responsibility, and Mac has fallen for one of the service girls, breaking one of Sir's cardinal rules for Island staff.
+Dani is halfway through her year and wants nothing more than to get through it quietly. But obedience and submission were never her strong suits. To make matters worse, Andrew's been following her around just waiting for her to slip up, and Mac has a sudden, inexplicable interest in her, too. Now she's stuck between two of the most powerful men on the Island.
 
-Things finally come to a head when a blast from Sir's past appears out of nowhere, creating even more complications in Sir and Amy's already tenuous situation. Will Amy force Sir to confront the reality of what he's created on the Island? Will Sir leave everything behind? Or is there a resolution that will work for everyone?
+Then someone from Sir's past arrives without warning, and everything he has built is suddenly in question, Amy included.
+
+This is Book Three of The Island Series, a dark erotica series of temptation, surrender, and the price of saying yes.
