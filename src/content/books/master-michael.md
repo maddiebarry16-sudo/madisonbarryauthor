@@ -9,7 +9,7 @@ coverAlt: ""
 status: ""
 kindleUnlimited: false
 featured: false
-releaseDate: ""
+releaseDate: 2016-12-27
 hidden: false
 wordCount: 45000
 contentWarnings:
@@ -42,8 +42,10 @@ retailers:
     url: "https://www.smashwords.com/books/view/691937"
 ---
 
-Michael fantasizes about becoming a dom and having a submissive at his beck and call. When he reveals these desires to a friend, he is introduced to the House, where he learns to train and discipline the women who come there to become temporary slaves to the masters there.
+I'd played in dungeons for years, but a scene that ended at closing time was never enough. I wanted a woman who would kneel for me, trust me, and belong to me, not just for a night. Then my lawyer told me he knew a place, and I found The House.
 
-After years of participation, a woman comes to the House who captures his attention as much more than just a slave. Her name is Lucy, and he wants her badly, not as a slave but because he's in love with her and wants to be with her. But House rules strictly forbid masters from entering into romantic relationships, especially with a slave! Now Michael must decide between his loyalty to the House and his love for Lucy.
+At The House, I finally became the man I'd always imagined. I learned to train the women who came to us, to discipline them, and to read what they needed before they knew it themselves. And I followed every rule, including the one that mattered most: a Master never falls in love.
 
-But even if he chooses Lucy, will she want him? Will she be willing to submit to him the way he dreams of? And if she doesn't, will he be able to return to the House?
+Then Lucy walked through the door, frightened and curious and so very appealing, and from her first day of training, I knew I was in trouble. I didn't just want her as a slave. I wanted her as mine, in every way The House forbids. But if I chose her, I could lose everything I'd built, and I had no idea whether she would ever want me the way I wanted her.
+
+This is Book Two of The House Series, an erotic BDSM series about willing submission and the freedom of letting go.

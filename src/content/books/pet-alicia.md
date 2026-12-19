@@ -9,7 +9,7 @@ coverAlt: ""
 status: ""
 kindleUnlimited: false
 featured: false
-releaseDate: ""
+releaseDate: 2017-04-11
 hidden: false
 wordCount: 54000
 contentWarnings:
@@ -46,8 +46,10 @@ retailers:
     url: "https://www.smashwords.com/books/view/717733"
 ---
 
-Alicia and Greg got married too young and too fast, and their sex life leaves a lot to be desired. Alicia's fantasies make up for her dismal reality, lost in dreams of being enslaved and dominated sexually. But her husband thinks those fantasies mean something is wrong with her, and not only does he not want to participate in them, he is disgusted by them. But she can't stop thinking about it. The fantasies turn her on and give her the sexual satisfaction she isn't getting from him.
+I married Greg too young and too fast, and it didn't take long to learn that the things I craved disgusted him. He looked at my fantasies and saw something wrong with me. So I hid them, and I lived in them instead, because they were the only place I ever felt truly satisfied.
 
-When Alicia meets a man online who introduces her to the BDSM lifestyle, she is hooked, and she eventually finds herself applying to be a slave at the House, where she finds life as a sexual submissive every bit as fulfilling as she dreamed. She is desperately in love with her Master, James, and can't imagine life without him. When she is separated from him because of his own mistakes, she is devastated, but then she is re-matched to the tall, handsome Jonathan, and she thinks maybe life will turn out just fine after all.
+When I finally met someone who took those fantasies seriously, he showed me they had a name, and that I wasn't the only one who had them. Before long, I was standing at the door of The House, ready to find out whether the life I'd imagined could be real, and it was even better than I'd dreamed. What I hadn't planned on was falling in love with my Master.
 
-What she doesn't realize is that she's been pulled into the middle of a major conflict at the House, with Jonathan at the center of it, and all she can do is watch her life and the lives of her masters fall apart around her. Will the masters at the House resolve their clash, or is the House slowly but surely disintegrating?
+Then his mistakes tore us apart, and I was given to someone new. I told myself I could be happy again. I didn't realize I'd landed in the middle of a war inside The House, and all I could do was watch my life, and the lives of the Masters I trusted, fall apart around me.
+
+This is Book Five of The House Series, an erotic BDSM series about willing submission and the freedom of letting go.

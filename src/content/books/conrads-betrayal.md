@@ -1,6 +1,6 @@
 ---
 title: "Conrad's Betrayal"
-tagline: "An Island sequel"
+tagline: ""
 series: "The Island Series"
 seriesOrder: 7
 seriesLabel: "The Island Series · Book Five"
@@ -9,7 +9,7 @@ coverAlt: ""
 status: ""
 kindleUnlimited: false
 featured: false
-releaseDate: ""
+releaseDate: 2018-07-09
 hidden: false
 wordCount: 64220
 contentWarnings:
@@ -46,8 +46,10 @@ retailers:
     url: "https://www.smashwords.com/books/view/876456"
 ---
 
-Everything's falling apart on the Island. Amy's mad at Sir. Andrew's mad at Sir. Sir is mad at Andrew. Alex, still in charge of the cruise ship Venus, is misbehaving and has to be removed from that position. Conrad Sinclair puts his nose where it doesn't belong and convinces Julia to join him in Los Angeles and be his submissive, despite his long-ago promise to his wife never to bring someone home. Now Conrad's marriage is threatened, and Sir and Amy's relationship is on the line. Meanwhile, Andrew has become enamored of the newest arrival on the Island, a redhead named Caitlyn whom Sir was having more difficulty than usual training. Andrew takes over her training and then doesn't want to let her go.
+Conrad Sinclair has been in love with Julia since they met, and he has made himself stay away. He's a married man, and he made his wife one promise: he would never bring anyone home. But Julia is never far from his thoughts, and finally he can't stand it anymore. He goes to the Venus just to see her, only to find that Alex, the man running the ship beside her, has been crossing lines he shouldn't—and Julia needs Conrad far more than either of them expected.
 
-Andrew and Amy concoct a scheme to snap Sir out of his strange mood, but it backfires, and Sir storms off the Island to stir up trouble in L.A., leaving Andrew to run the Island by himself.
+Meanwhile, the Island is coming apart. Amy is tired of waiting for Sir to keep the promises he made her. Andrew is sick of Sir treating him like he doesn't matter, and he's found a distraction in Caitlyn, a new girl whose training he has taken over and isn't in any hurry to give back. And Sir isn't himself. Something is clearly wrong, but no one knows what. When Amy and Andrew team up to shake him out of it, their plan backfires, and Sir storms off to Los Angeles, leaving Andrew to run the Island alone.
 
-The Island needs Sir's leadership, and Andrew can't fill his shoes. Everyone's future is uncertain, and no one knows how to fix it all. It will take something drastic to reorient Sir to what's important--his wife and his Island--but is it already too late?
+Conrad is accused of one betrayal and guilty of another, and only one of them is going to cost him. With his marriage on the line, Sir and Amy at odds, and the Island without its leader, it will take something drastic to bring Sir back to what matters most, if it isn't already too late.
+
+This is Book Five of The Island Series, a dark erotica series of temptation, surrender, and the price of saying yes.

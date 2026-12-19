@@ -9,7 +9,7 @@ coverAlt: ""
 status: ""
 kindleUnlimited: false
 featured: false
-releaseDate: ""
+releaseDate: 2016-11-26
 hidden: false
 wordCount: 56500
 startHere: true
@@ -44,8 +44,10 @@ retailers:
     url: "https://www.smashwords.com/books/view/685301"
 ---
 
-Lucy seems to always fail at having good sex, and it's reached a point where she is afraid to even try. She's never even had an orgasm, and she's just about given up. When she goes to a sex therapist desperate for help, she is encouraged to apply to "The House." There, a mysterious group of men begin training her to be their slave. She learns there is freedom in total submission, but she must let go of her pride, her shame, and her fears.
+I always thought something was wrong with me. Other women seemed to know what they wanted, how to ask for it, where to get it, but all I ever did was fail and push men away. By the time desperation drove me to a sex therapist, I'd given up on ever enjoying sex again. I would have done anything to fix myself, so when she handed me an application to a place called The House, I didn't hesitate.
 
-The men tell her she will be chosen by a master at the end of her training, who she will serve for the remainder of her time with the House. She has her eye on one of the men in particular, and she thinks he has similar feelings for her, but she finds herself severely punished when she tries to learn more about the secret inner workings of the House.
+At The House, I didn't have to know what I wanted. The Masters told me what to do. I didn't have to worry about pushing them away. They kept me close. In return for my clothes, my name, and my pride, they showed me the freedom in submission and the gift of total surrender.
 
-Who will become her master? Will she find the answers she seeks? Who will she become when she is released from Lucy's baggage and is remade into simply Pet?
+At the end of my first week, one of them would choose me. I already knew which one I wanted, and I already knew the rules said he could never want me back.
+
+This is Book One of The House Series, an erotic BDSM series about willing submission and the freedom of letting go.

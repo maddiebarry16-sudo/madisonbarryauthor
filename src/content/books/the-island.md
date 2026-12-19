@@ -9,7 +9,7 @@ coverAlt: ""
 status: ""
 kindleUnlimited: false
 featured: false
-releaseDate: ""
+releaseDate: 2016-07-24
 hidden: false
 wordCount: 64620
 contentWarnings:
@@ -47,4 +47,10 @@ retailers:
     url: "https://www.smashwords.com/books/view/652911"
 ---
 
-In this prequel to The Island Series, we meet Sir, the tall, handsome, wealthy, mysterious man long before he meets Amy. Assisted by his lover, a mistreated woman he purchases and frees, and an expanding circle of men who possess unique skills, Sir embarks on an ambitious project. Using money, the force of his personality, his prowess in bed, and a mix of punishment and reward, Sir will recruit and train young, beautiful women to serve as elite sex slaves on a secret island.
+Before Amy. Before the rules. Before the first girl ever stepped off his plane, Sir was just a very rich man who was very bored.
+
+Then he met a woman he couldn't stop paying for, and another he couldn't bear to leave where he found her. One would become the love of his life. The other would help him design something new: a resort where women come by choice, give one year, and leave with enough to start over.
+
+Building it would take more than money. It would take a broker who knew where to look, a friend with a very particular hobby, a man who knew how to run a bar, and the first woman brave enough, or desperate enough, to say yes.
+
+This is the story of how the Island began, told in the words of the people who built it and, just once, Sir's own. Read it after Amy's Year. Yes, the prequel comes second. Trust me.
