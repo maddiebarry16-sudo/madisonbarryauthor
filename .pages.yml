@@ -590,6 +590,16 @@ content:
                 pattern:
                   regex: '^[a-z0-9]+(-[a-z0-9]+)*$'
                   message: Use small letters, numbers and hyphens only, with no spaces
+              - name: photos
+                label: Photos (optional)
+                description: 'Shown in a row under the answer, cropped square. Phone photos can have your location hidden inside them, and uploads are public, so ask Claude to add those.'
+                type: object
+                list:
+                  collapsible: { collapsed: true, summary: '{caption}' }
+                fields:
+                  - { name: image, label: Photo, type: image }
+                  - { name: caption, label: Name under the photo (optional), type: string }
+                  - { name: alt, label: Photo description for screen readers, type: string }
 
   - name: general
     label: Site-wide settings

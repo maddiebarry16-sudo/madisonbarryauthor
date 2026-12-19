@@ -141,7 +141,24 @@
         {
           "question": "What's the snake's name?",
           "answer": "Soba. The cats are Thunder and Cloud, and they'd like it known that they were here first.",
-          "anchor": "snake-name"
+          "anchor": "snake-name",
+          "photos": [
+            {
+              "image": "/images/pets/soba.jpg",
+              "caption": "Soba",
+              "alt": "Soba, a pale pink and yellow banded snake, coiled on a piece of bark with head raised"
+            },
+            {
+              "image": "/images/pets/thunder.jpg",
+              "caption": "Thunder",
+              "alt": "Thunder, a brown and white cat with a dark mustache marking, glaring at the camera"
+            },
+            {
+              "image": "/images/pets/cloud.jpg",
+              "caption": "Cloud",
+              "alt": "Cloud, a large white cat, sprawled belly-up on a wooden floor"
+            }
+          ]
         },
         {
           "question": "How can I reach you?",
