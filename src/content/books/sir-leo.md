@@ -9,7 +9,7 @@ coverAlt: ""
 status: ""
 kindleUnlimited: false
 featured: false
-releaseDate: ""
+releaseDate: 2017-05-07
 hidden: false
 wordCount: 67500
 contentWarnings:
@@ -48,10 +48,10 @@ retailers:
     url: "https://www.smashwords.com/books/view/722844"
 ---
 
-Leo has an idea to start a club for BDSM masters to train willing women to be their slaves. It takes years, and there are bumps in the road, but over time, the House becomes Leo's life, recruiting women and masters, enforcing rules, navigating conflicts. House rules forbid outside romantic relationships for current members, but love happens, especially between a master and his slave. Over time, men have left or have been forced out because their mistakes put the House and its other members at risk.
+I built The House from nothing but an idea: a place where Masters could train women who truly wanted to submit, with rules strict enough to keep everyone safe. It took years to get it right, and somewhere along the way, The House became my whole life. I'm not sure who I'd be without it.
 
-Seventeen years later, Leo knows the House is slowly falling apart. Too much is happening all at once. First he had to suspend Michael because of his relationship with Lucy, and then James royally screwed up by trying to date a vanilla woman while keeping a slave. Too late, he discovers that the man he reassigned James' slave to is in a jealous rivalry with another master due to a love affair they each had with the same woman! Now he is concerned about the safety of the slave, given the conflict between those two masters.
+For seventeen years, I've enforced those rules, even when it meant sending good men away for breaking them. But now The House is coming apart faster than I can hold it together. The Masters are at each other's throats, and one of our slaves is caught in the middle.
 
-But Leo has a secret. Twice now, he himself has maintained his relationship with a slave he was supposed to have released. He knows that if this hypocrisy is revealed, especially with how volatile things are at the House already, the slow decline he's been trying to prevent will devolve into a free fall. He is desperate to save the House and everything it represents to him, even if that means changing it at its core.
+And I have a secret of my own. Twice, I kept seeing a woman I was supposed to let go. If anyone finds out, the man who made the rules will be the biggest hypocrite of them all, and everything I've spent my life protecting could fall apart for good. To save The House, I may have to let it become something I never wanted it to be, and I'm not sure either of us will survive it.
 
-Will the other members accept Leo's new version of the House, or in trying to save the House, will Leo end up tearing it apart for good?
+This is Book Six of The House Series, an erotic BDSM series about willing submission and the freedom of letting go.

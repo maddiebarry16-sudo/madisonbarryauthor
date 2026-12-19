@@ -9,7 +9,7 @@ coverAlt: ""
 status: ""
 kindleUnlimited: false
 featured: false
-releaseDate: ""
+releaseDate: 2017-05-18
 hidden: false
 wordCount: 50450
 contentWarnings:
@@ -43,10 +43,12 @@ retailers:
     url: "https://www.smashwords.com/books/view/740895"
 ---
 
-This book features a collection of stories set in the world of the Island, outside the timeline of the original trilogy.
+Long before Amy stepped off Sir's plane, the Island already had its secrets. This collection of a novella and three short stories opens up a few of them.
 
-Lacey's Education --- When a mysterious club uses Conrad Sinclair&rsquo;s Los Angeles hotel as a meeting site, Conrad is naturally curious as to what they&rsquo;re up to. What he discovers will lead him into a new hobby that will shape his future. At the same time that he is learning this group's hardcore BDSM slave training techniques, he meets and falls in love with a sweet, na&iuml;ve hotel housekeeper named Lacey. What will happen when Lacey discovers Conrad&rsquo;s unusual and distasteful hobby? Will their love survive?
+In "Lacey's Education," a private club starts holding its meetings at Conrad Sinclair's Los Angeles hotel, and his curiosity leads him into a hobby that will shape the rest of his life. At the same time, he falls for Lacey, a sweet, naive housekeeper who has no idea what he gets up to after hours and may not want to find out.
 
-"Forbidden Love" --- Hannah is one of the best performing girls on the Island, until she accidentally crosses paths with Bobby, a plumber who works for the resort. They fall in love, despite Sir's strict rule forbidding service girls and staff from interacting. Can they keep their relationship a secret from Sir and the other girls, or are they putting themselves at risk of severe punishment?
+In "Forbidden Love," we meet Hannah, one of the best girls on the Island… until she falls for a sweet plumber named Bobby. Sir expressly forbids staff from going anywhere near the girls, but that isn't enough to stop them. If you've read Amy's Year, you've heard the rumor about a girl who fell in love with a member of staff. Here's the real story.
 
-"Sir's Lost Love", parts I and II --- Before Amy, Sir had another lover, a former service girl named Caroline. After many years of being at Sir's beck and call, Caroline finally realizes she will always have to share Sir, and she's not sure she can live with that. How will Sir react to Caroline's rejection? Can Caroline bear to stay away?
+In "Sir's Lost Love," Caroline has spent years at Sir's side, and she has finally realized she will always have to share him with the Island. Leaving may be the only answer, if she can bear to stay away.
+
+Read these stories anytime after Amy's Year, ideally before Conrad's Betrayal. They're a companion to The Island Series, a dark erotica series of temptation, surrender, and the price of saying yes.

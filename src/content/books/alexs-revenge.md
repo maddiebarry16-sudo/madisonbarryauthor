@@ -9,7 +9,7 @@ coverAlt: ""
 status: ""
 kindleUnlimited: false
 featured: false
-releaseDate: ""
+releaseDate: 2021-12-31
 hidden: false
 wordCount: 107010
 contentWarnings:
@@ -46,10 +46,10 @@ retailers:
     url: "https://www.smashwords.com/books/view/1124104"
 ---
 
-The consequences are severe for any former service girl who reveals the details of her year on the Island. No one knows this better than Hailey, but when her girlfriend Sam issues an ultimatum, Hailey can't keep the secret any longer. The events that unfold after Sam storms off not only put Hailey at risk, but the Island, Sir, and Amy as well.
+Every girl who leaves the Island knows the rule: tell anyone what happened there, and Sir will come after you. Hailey has kept that secret for years, even from Sam, the woman she loves. But Sam is tired of the walls between them, and when she gives Hailey an ultimatum, Hailey finally breaks her silence. What Sam does next puts Hailey, Amy, Sir, and the Island itself in danger.
 
-Julia's been misbehaving, and Conrad knows she hates it on the Island. But even she doesn't realize the danger she's putting herself and the Island in when she allows herself to be seduced by Alex, formerly of Venus and now Sir's prisoner on the Island.
+Julia isn't happy either. She's lonely and bored, and Conrad can see how much she has come to hate the Island. That makes her exactly what Alex needs. Alex was once one of Sir's most trusted men. Now he's Sir's prisoner on the Island, and all he can think about is revenge.
 
-But the worst is still to come. Alex has a personal vendetta against Sir, and he won't let anyone stand in the way of his ultimate revenge, not even Amy herself. With Julia's unwitting assistance, Alex is able to set plans in motion that will force Sir to make an impossible choice between his love for Amy and his life on the Island.
+Sir built the Island, and it's always been his one true love. But Alex has seen firsthand how far Sir will go when Amy's in trouble, and he's going to use that to his advantage now. With Julia's unwitting help, he sets a plan in motion that will force Sir to choose between the woman he loves and the life he built—and Alex won't let anyone stand in his way, not even Amy.
 
-Alex's Revenge is Book 6 of The Island Series, and picks up where Conrad's Betrayal leaves off.
+This is Book Six of The Island Series, a dark erotica series of temptation, surrender, and the price of saying yes.
