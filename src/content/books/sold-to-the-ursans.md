@@ -1,17 +1,18 @@
 ---
-title: "Sold to the Ursans"
-tagline: "A Sci-Fi Alien Romance"
-series: "Standalone"
+title: Sold to the Ursans
+tagline: A Sci-Fi Alien Romance
+cover: /images/covers/sold-to-the-ursans.jpg
+coverAlt: ""
+series: Standalone
 seriesOrder: 4
 seriesLabel: ""
-cover: "/images/covers/sold-to-the-ursans.jpg"
-coverAlt: ""
 status: ""
 kindleUnlimited: false
+bannedByAmazon: false
 featured: false
 releaseDate: ""
-hidden: false
 wordCount: 59350
+startHere: false
 contentWarnings:
   - src/content/tags/content-warnings/nonconsent.json
   - src/content/tags/content-warnings/kidnapping-or-captivity.json
@@ -19,17 +20,24 @@ contentWarnings:
 contentNotes:
   - src/content/tags/content-notes/forced-orgasm.json
   - src/content/tags/content-notes/alien-or-non-human-partner.json
+  - src/content/tags/content-notes/anal-sex.json
+  - src/content/tags/content-notes/bondage-and-restraints.json
+  - src/content/tags/content-notes/spanking-caning-or-other-impact-play.json
+  - src/content/tags/content-notes/toys-and-plugs.json
 settings:
   - src/content/tags/settings/sci-fi-space.json
+boxSet: false
+includes: []
 retailers:
-  - store: "Amazon (Kindle)"
+  - store: Amazon (Kindle)
     label: ""
-    url: "https://www.amazon.com/gp/product/B07BVC32ZB"
-  - store: "Smashwords"
+    url: https://www.amazon.com/gp/product/B07BVC32ZB
+  - store: Smashwords
     label: ""
-    url: "https://www.smashwords.com/books/view/809722"
+    url: https://www.smashwords.com/books/view/809722
+showReviewPrompt: false
+hidden: false
 ---
-
 Kidnapped and sold to the Ursans for sex work, Taryn resigns herself to two years of servitude before she can earn her freedom. But when Gabriel Cordoba, son of the wealthy and powerful CEO of Cornithian Mining, meets Taryn and becomes besotted with her, he risks his father's company and his own wealth to buy her out of captivity. Will she embrace her savior, or will Gabriel's gamble backfire?
 
 ***
