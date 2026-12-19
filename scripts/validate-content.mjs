@@ -109,13 +109,32 @@ for (const { file, fm, body } of books) {
 }
 if (!visible.some((b) => b.fm.featured)) warnings.push('No book is ticked "Feature on the home page", so the home page has no spotlight');
 
+// ---------- Free downloads
+const downloadsDir = path.join(root, 'src/content/downloads');
+const downloads = [];
+for (const f of fs.existsSync(downloadsDir) ? fs.readdirSync(downloadsDir).filter((f) => f.endsWith('.json')) : []) {
+  const file = path.join(downloadsDir, f);
+  try {
+    downloads.push({ file, d: JSON.parse(fs.readFileSync(file, 'utf8')) });
+  } catch (e) {
+    errors.push(`${rel(file)} is not valid JSON: ${e.message}`);
+  }
+}
+const allBookIds = new Set(books.map((b) => path.basename(b.file, '.md')));
+for (const { file, d } of downloads) {
+  if (!d.title) errors.push(`${rel(file)}: the download has no title`);
+  if (!/^\/downloads\/.+\.pdf$/i.test(d.file ?? '')) errors.push(`${rel(file)}: the download has no PDF picked`);
+  for (const b of d.books ?? []) if (!allBookIds.has(refId(b))) errors.push(`${rel(file)}: is set to show on a book that doesn't exist: ${b}`);
+  if (!d.hidden && !(d.books ?? []).length) warnings.push(`${rel(file)}: "${d.title}" has no books picked, so it doesn't show anywhere`);
+}
+
 // ---------- Every link and media path in data + books
 const mediaRefs = [];
 function walk(value, where) {
   if (typeof value === 'string') {
     const v = value.trim();
     if (!v) return;
-    if (/^\/(images|videos)\//.test(v)) mediaRefs.push({ ref: v, where });
+    if (/^\/(images|videos|downloads)\//.test(v)) mediaRefs.push({ ref: v, where });
     else if (/^http:\/\//.test(v)) errors.push(`${where}: link must start with https:// (not http://): ${v}`);
     else if (/^https:\/\//.test(v)) {
       try {
@@ -132,9 +151,10 @@ for (const { file, fm, body } of books) {
   walk(fm, rel(file));
   for (const [, src] of body.matchAll(/!\[[^\]]*\]\(([^)\s]+)/g)) walk(src, rel(file));
 }
+for (const { file, d } of downloads) walk(d, rel(file));
 for (const { ref, where } of mediaRefs) {
   const decoded = decodeURIComponent(ref.split(/[?#]/)[0]);
-  if (!fs.existsSync(path.join(root, 'public', decoded))) errors.push(`${where}: image not found: ${ref}`);
+  if (!fs.existsSync(path.join(root, 'public', decoded))) errors.push(`${where}: file not found: ${ref}`);
 }
 
 // ---------- File sizes under public/
@@ -155,7 +175,7 @@ for (const file of filesIn(path.join(root, 'public'))) {
 // ---------- Report
 for (const w of warnings) console.warn(`⚠  ${w}`);
 for (const e of errors) console.error(`✖  ${e}`);
-console.log(`\nChecked ${Object.keys(data).length} data files, ${books.length} books, ${mediaRefs.length} image references.`);
+console.log(`\nChecked ${Object.keys(data).length} data files, ${books.length} books, ${downloads.length} downloads, ${mediaRefs.length} image and file references.`);
 if (errors.length) {
   console.error(`${errors.length} problem(s) must be fixed before publishing.`);
   process.exit(1);

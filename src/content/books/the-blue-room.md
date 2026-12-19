@@ -7,7 +7,7 @@ series: Standalone
 seriesOrder: 3
 seriesLabel: ""
 status: ""
-kindleUnlimited: false
+kindleUnlimited: true
 bannedByAmazon: false
 featured: false
 releaseDate: ""
