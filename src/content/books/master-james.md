@@ -40,9 +40,6 @@ retailers:
   - store: "Amazon (Paperback)"
     label: ""
     url: "https://www.amazon.com/Master-James-House-Book-Four/dp/1520838565"
-  - store: "Smashwords"
-    label: ""
-    url: "https://www.smashwords.com/books/view/711158"
 ---
 
 When I was invited into The House, I thought I'd found everything I wanted: a brotherhood of Masters, women who chose to belong to us, and, eventually, a Pet of my own, sweet and playful and devoted to me.

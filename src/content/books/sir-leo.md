@@ -43,9 +43,6 @@ retailers:
   - store: "Amazon (Paperback)"
     label: ""
     url: "https://www.amazon.com/Sir-Leo-House-Book-Six/dp/1521239975"
-  - store: "Smashwords"
-    label: ""
-    url: "https://www.smashwords.com/books/view/722844"
 ---
 
 I built The House from nothing but an idea: a place where Masters could train women who truly wanted to submit, with rules strict enough to keep everyone safe. It took years to get it right, and somewhere along the way, The House became my whole life. I'm not sure who I'd be without it.
