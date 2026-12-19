@@ -13,6 +13,7 @@
   "sortShortest": "Shortest first",
   "sortLongest": "Longest first",
   "sortNewest": "Newest first",
+  "kindleUnlimitedLabel": "Kindle Unlimited only",
   "hideHeading": "Hide books with…",
   "hideHelp": "Pick anything you don’t want to read. Any book with even one of these disappears.",
   "hideWarningsHeading": "Content warnings",

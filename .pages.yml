@@ -401,6 +401,7 @@ content:
       - { name: sortShortest, label: 'Sort: shortest', type: string }
       - { name: sortLongest, label: 'Sort: longest', type: string }
       - { name: sortNewest, label: 'Sort: newest', type: string }
+      - { name: kindleUnlimitedLabel, label: 'Kindle Unlimited tick box', type: string, description: 'Shows only books with "Show Kindle Unlimited badge" ticked. Leave blank to remove the tick box.' }
       - { name: hideHeading, label: '"Hide books with" heading', type: string }
       - { name: hideHelp, label: '"Hide books with" help text', type: string }
       - { name: hideWarningsHeading, label: 'Warnings group heading', type: string }
