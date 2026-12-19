@@ -1,0 +1,154 @@
+{
+  "heading": "Ask Madison",
+  "intro": "Your questions, answered. Mostly honestly.",
+  "jumpLinkLabel": "Ask Madison (FAQ)",
+  "openAllLabel": "Open all",
+  "closeAllLabel": "Close all",
+  "groups": [
+    {
+      "heading": "Finding your next book",
+      "questions": [
+        {
+          "question": "Where should I start?",
+          "answer": "Depends what you're looking for! Tell me your mood and I'll [find you a book](/start-here/).",
+          "anchor": "where-to-start"
+        },
+        {
+          "question": "What order should I read The Island books in?",
+          "answer": "Start with *Amy's Year*. After that, [the Books page](/books/) sorted by reading order has the whole map.",
+          "anchor": "island-reading-order"
+        },
+        {
+          "question": "Do I need to read *The House* before *Sophie's Punishment*?",
+          "answer": "You don't have to, but *Sophie's Punishment* spoils *The House*, so I'd read *The House* first. It also spoils the Island books through *Amy's Island*, so save it for after those.",
+          "anchor": "house-before-sophie"
+        },
+        {
+          "question": "What are the content warnings and content notes?",
+          "answer": "Warnings flag things that might upset you. Notes tell you what's on the page, so you can find your kinks, or skip them. On [the Books page](/books/) you can hide any book that has something you'd rather not read.",
+          "anchor": "content-warnings"
+        },
+        {
+          "question": "How dark do your books get?",
+          "answer": "Pretty dark! Most aren't super violent, though. Check the content warnings on each book page if you're unsure.",
+          "anchor": "how-dark"
+        },
+        {
+          "question": "Are they romances? Do they end happily?",
+          "answer": "Many are, and the true romances get their happy endings. The murder mystery makes no promises.",
+          "anchor": "happy-endings"
+        },
+        {
+          "question": "Are all the characters adults?",
+          "answer": "Yes, in every book. Every character in a sexual scene is an adult. No exceptions, ever.",
+          "anchor": "all-adults"
+        }
+      ]
+    },
+    {
+      "heading": "Buying the books",
+      "questions": [
+        {
+          "question": "Where can I buy your books?",
+          "answer": "Most are on Amazon, and many are in [Kindle Unlimited](/books/?ku=1). The spiciest few live on Smashwords. Each book page links to the right store.",
+          "anchor": "where-to-buy"
+        },
+        {
+          "question": "Why aren't all your books on Kindle Unlimited?",
+          "answer": "A few were a little too spicy for certain stores. Naturally, those are the ones everyone asks about.",
+          "anchor": "kindle-unlimited"
+        },
+        {
+          "question": "Do you have paperbacks or audiobooks?",
+          "answer": "Some paperbacks, printed on demand through Amazon: [*Amy's Year*](/books/amys-year/), [*The Island*](/books/the-island/), [*Amy's Choice*](/books/amys-choice/), [*Amy's Island*](/books/amys-island/), all six House books plus [*The House: The Complete Series*](/books/the-house-complete-series/), [*Cori's Submission*](/books/coris-submission/), and [*The Blue Room*](/books/the-blue-room/). Each book page has the link. No audiobooks yet. I'd want real human voice actors, and that isn't cheap. One day!",
+          "anchor": "paperbacks"
+        }
+      ]
+    },
+    {
+      "heading": "The books and the worlds",
+      "questions": [
+        {
+          "question": "Why is *The Ritual* so long?",
+          "answer": "It was supposed to be a short story. Then Eve had a lot more to say. About 320,000 words more.",
+          "anchor": "ritual-length"
+        },
+        {
+          "question": "What's next for The Benjaminites?",
+          "answer": "Some unexpected visitors bring a reckoning.",
+          "anchor": "benjaminites-next"
+        },
+        {
+          "question": "Will there be more Island books?",
+          "answer": "I hope so! I have some ideas for where to go next.",
+          "anchor": "more-island-books"
+        },
+        {
+          "question": "Where did the Island begin?",
+          "answer": "The Island goes back further than you'd think: to something I wrote in college, more than 20 years ago. Nobody will ever see that one. You're welcome.",
+          "anchor": "island-beginnings"
+        },
+        {
+          "question": "What is Sir's real name?",
+          "answer": "Nice try. He's never told me, either.",
+          "anchor": "sirs-name"
+        },
+        {
+          "question": "Who's your favorite character to write?",
+          "answer": "Conrad, from *The Island*. I love a morally gray character, which is probably why *Conrad's Betrayal* is my favorite of the series.",
+          "anchor": "favorite-character"
+        },
+        {
+          "question": "Has your writing changed since *Amy's Year*?",
+          "answer": "I'd hope so! *Amy's Year* came out in 2016 and *Amy's Nightmare* in 2024. The writing, the depth of the story, and the focus of the plot have all grown up. The characters still make terrible decisions. Some things are sacred.",
+          "anchor": "writing-changes"
+        },
+        {
+          "question": "Can I suggest a story idea?",
+          "answer": "Sometimes it works! A few developments in later books came straight from ideas readers left in their reviews. So leave a review, and tell me what you want to happen.",
+          "anchor": "story-ideas"
+        }
+      ]
+    },
+    {
+      "heading": "About me",
+      "questions": [
+        {
+          "question": "What made you start writing?",
+          "answer": "Honestly? I read *Fifty Shades of Grey* and thought I could do better.",
+          "anchor": "started-writing"
+        },
+        {
+          "question": "Where do the ideas come from?",
+          "answer": "My own darkest fantasies, mostly.",
+          "anchor": "idea-sources"
+        },
+        {
+          "question": "How much is drawn from real life?",
+          "answer": "Well, I've never been kidnapped by a billionaire and taken to his private island…",
+          "anchor": "real-life"
+        },
+        {
+          "question": "Do people in your life know you write these?",
+          "answer": "Most of them do, and they're proud of me.",
+          "anchor": "family-and-friends"
+        },
+        {
+          "question": "Were you an accountant when you wrote *The Island*?",
+          "answer": "No! That came later. But I'd already given Sir a Logistics department and a five-year payout plan, so I suppose the signs were there.",
+          "anchor": "accountant"
+        },
+        {
+          "question": "What's the snake's name?",
+          "answer": "Soba. The cats are Thunder and Cloud, and they'd like it known that they were here first.",
+          "anchor": "snake-name"
+        },
+        {
+          "question": "How can I reach you?",
+          "answer": "Social media is the best way. Find me on [Instagram], [TikTok], and [Facebook].",
+          "anchor": "contact"
+        }
+      ]
+    }
+  ]
+}

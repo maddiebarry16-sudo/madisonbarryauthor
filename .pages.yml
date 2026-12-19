@@ -551,6 +551,46 @@ content:
       - { name: bio, label: Bio, type: text, description: Leave a blank line between paragraphs. }
       - { name: linksHeading, label: Links heading, type: string }
 
+  - name: faq
+    label: Ask Madison (FAQ)
+    icon: MessageQuestion
+    type: file
+    path: src/data/faq.json
+    fields:
+      - { name: heading, label: Heading, type: string }
+      - { name: intro, label: Intro line, type: string }
+      - { name: jumpLinkLabel, label: Link near the top of the About page, type: string, description: Leave blank to hide. }
+      - { name: openAllLabel, label: '"Open all" button', type: string, description: Leave blank to hide the button. }
+      - { name: closeAllLabel, label: '"Close all" button', type: string }
+      - name: groups
+        label: Groups of questions
+        description: Drag to change the order.
+        type: object
+        list:
+          collapsible: { collapsed: true, summary: '{heading}' }
+        fields:
+          - { name: heading, label: Group heading, type: string }
+          - name: questions
+            label: Questions
+            type: object
+            list:
+              collapsible: { collapsed: true, summary: '{index}. {question}' }
+            fields:
+              - { name: question, label: Question, type: string, required: true, description: 'Put *stars* around book titles for italics.' }
+              - name: answer
+                label: Answer
+                description: 'Put *stars* around book titles for italics. For a link, type [the words](/books/the-ritual/). To link to one of your social pages, type just its name in square brackets, like [Instagram]: it uses the link from Site-wide settings.'
+                type: text
+                required: true
+              - name: anchor
+                label: Link name
+                description: 'A short name for linking straight to this question. "paperbacks" gives madisonbarryauthor.com/about/#paperbacks. Every question needs a different one. Changing it later breaks links you have already shared.'
+                type: string
+                required: true
+                pattern:
+                  regex: '^[a-z0-9]+(-[a-z0-9]+)*$'
+                  message: Use small letters, numbers and hyphens only, with no spaces
+
   - name: general
     label: Site-wide settings
     icon: Settings
@@ -576,6 +616,13 @@ content:
         list: true
         fields:
           - { name: label, label: Name, type: string }
+          - { name: url, label: Link, type: string }
+      - name: footerLinks
+        label: Links to your own pages (footer only)
+        type: object
+        list: true
+        fields:
+          - { name: label, label: Text, type: string }
           - { name: url, label: Link, type: string }
       - { name: footerNotice, label: Footer notice, type: string }
       - { name: copyrightName, label: Copyright name, type: string }

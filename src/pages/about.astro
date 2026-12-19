@@ -1,7 +1,10 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import Faq from '../components/Faq.astro';
 import about from '../data/about.json';
+import faq from '../data/faq.json';
 import general from '../data/general.json';
+import { faqGroups } from '../lib/faq';
 import { paragraphs } from '../lib/books';
 
 const links = general.links.filter((l) => l.url);
@@ -21,8 +24,17 @@ const links = general.links.filter((l) => l.url);
         )
       }
       <div data-reveal="2">
-        <h1 class="mb-8 font-display text-[clamp(2.6rem,6vw,4rem)] font-semibold">{about.heading}</h1>
-        <div class="space-y-5 font-body text-lg leading-relaxed text-cream/90">
+        <h1 class="font-display text-[clamp(2.6rem,6vw,4rem)] font-semibold">{about.heading}</h1>
+        {
+          faqGroups.length > 0 && faq.jumpLinkLabel && (
+            <p class="mt-2">
+              <a href="#faq" class="font-body text-gold italic hover:underline" data-faq-jump>
+                {faq.jumpLinkLabel} ↓
+              </a>
+            </p>
+          )
+        }
+        <div class="mt-8 space-y-5 font-body text-lg leading-relaxed text-cream/90">
           {paragraphs(about.bio).map((p) => <p>{p}</p>)}
         </div>
       </div>
@@ -45,4 +57,6 @@ const links = general.links.filter((l) => l.url);
       </section>
     )
   }
+
+  {faqGroups.length > 0 && <Faq />}
 </Layout>

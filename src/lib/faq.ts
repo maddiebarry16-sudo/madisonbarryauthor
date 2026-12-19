@@ -1,0 +1,42 @@
+import faq from '../data/faq.json';
+import general from '../data/general.json';
+
+const escapeHtml = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+/**
+ * FAQ text to HTML. Understands *italics*, [words](link), and [Name] on its own,
+ * which links to the footer link with that name.
+ * Pass the site address as `base` to get full addresses (for search engines).
+ */
+export function richText(text: string, base?: URL) {
+  return escapeHtml(text)
+    .replace(/\[([^\]]+)\](?:\(([^)\s]+)\))?/g, (whole, words: string, link?: string) => {
+      const url = link ?? general.links.find((l) => escapeHtml(l.label) === words)?.url;
+      if (!url) return link === undefined ? words : whole;
+      const external = /^https:/.test(url);
+      const href = base ? new URL(url, base).href : url;
+      return `<a href="${href}"${external ? ' target="_blank" rel="noopener"' : ''}>${words}</a>`;
+    })
+    .replace(/\*([^*]+)\*/g, '<em>$1</em>');
+}
+
+/** Groups with at least one finished question; blank ones are left out. */
+export const faqGroups = faq.groups
+  .map((g) => ({ ...g, questions: (g.questions ?? []).filter((q) => q.question && q.answer && q.anchor) }))
+  .filter((g) => g.questions.length);
+
+/** FAQPage structured data, from the same questions and answers shown on the page. */
+export function faqStructuredData(base: URL) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqGroups.flatMap((g) =>
+      g.questions.map((q) => ({
+        '@type': 'Question',
+        name: q.question.replace(/\*([^*]+)\*/g, '$1'),
+        url: new URL(`/about/#${q.anchor}`, base).href,
+        acceptedAnswer: { '@type': 'Answer', text: richText(q.answer, base) },
+      })),
+    ),
+  };
+}
