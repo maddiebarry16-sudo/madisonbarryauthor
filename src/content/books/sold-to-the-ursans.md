@@ -23,7 +23,6 @@ contentNotes:
   - src/content/tags/content-notes/bondage-and-restraints.json
   - src/content/tags/content-notes/spanking-caning-or-other-impact-play.json
   - src/content/tags/content-notes/toys-and-plugs.json
-  - src/content/tags/content-notes/knife-play.json
 settings:
   - src/content/tags/settings/sci-fi-space.json
 boxSet: false
