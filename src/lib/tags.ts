@@ -1,11 +1,15 @@
 // Content tags and book lengths. Tag lists live in src/content/tags, length labels in src/data/lengths.json.
 import { getCollection } from 'astro:content';
+import groups from '../data/tag-groups.json';
 import lengths from '../data/lengths.json';
 import { slugify, type Book } from './books';
 
 export interface Tag {
   id: string;
   label: string;
+  /** Heading it's listed under. Settings have none. */
+  group: string;
+  offerAsWant: boolean;
 }
 export interface Tags {
   warnings: Tag[];
@@ -14,15 +18,26 @@ export interface Tags {
 }
 
 async function list(name: 'contentWarnings' | 'contentNotes' | 'settings'): Promise<Tag[]> {
-  const all = await getCollection(name);
-  return all
-    .sort((a, b) => a.data.order - b.data.order || a.data.label.localeCompare(b.data.label))
-    .map((t) => ({ id: t.id, label: t.data.label }));
+  const order = name === 'settings' ? [] : groups[name];
+  const place = (t: Tag) => (order.includes(t.group) ? order.indexOf(t.group) : order.length);
+  return (await getCollection(name))
+    .map((t) => ({ id: t.id, ...t.data, group: order.length ? t.data.group || groups.otherLabel : '' }))
+    .sort((a, b) => place(a) - place(b) || a.group.localeCompare(b.group) || a.label.localeCompare(b.label));
 }
 
-/** The three master lists, in order. */
+/** The three master lists: by group, then A to Z. */
 export async function getTags(): Promise<Tags> {
   return { warnings: await list('contentWarnings'), notes: await list('contentNotes'), settings: await list('settings') };
+}
+
+/** Splits an ordered list of tags (or anything with a group) into its groups. */
+export function byGroup<T extends { group?: string }>(items: T[]) {
+  const out: { heading: string; items: T[] }[] = [];
+  for (const i of items) {
+    if (out.at(-1)?.heading !== (i.group ?? '')) out.push({ heading: i.group ?? '', items: [] });
+    out.at(-1)!.items.push(i);
+  }
+  return out;
 }
 
 /** A book's tags in master-list order. Box sets combine the tags of the books inside. */

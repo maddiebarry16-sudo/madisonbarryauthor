@@ -1,4 +1,5 @@
 {
   "label": "Pet play",
-  "order": 6
+  "group": "Power and control",
+  "offerAsWant": true
 }

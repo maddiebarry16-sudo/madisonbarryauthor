@@ -1,4 +1,5 @@
 {
   "label": "Catheter",
-  "order": 20
+  "group": "Medical and body",
+  "offerAsWant": true
 }

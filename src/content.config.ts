@@ -20,8 +20,9 @@ const tagList = (list: string) =>
     loader: glob({ pattern: '*.json', base: `./src/content/tags/${list}` }),
     schema: z.object({
       label: z.string().min(1),
-      // Blank = end of the list.
-      order: z.preprocess((v) => (v === '' || v === null ? undefined : v), z.coerce.number().default(9999)),
+      group: optionalString,
+      // False keeps a content note out of the "I want" choices (for things nearly every book has).
+      offerAsWant: z.boolean().nullish().transform((v) => v ?? true),
     }),
   });
 

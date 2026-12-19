@@ -120,7 +120,7 @@ content:
         options:
           collection: content-warnings
           multiple: true
-          label: '{label}'
+          label: '{group}: {label}'
           search: label
       - name: contentNotes
         label: Content Notes
@@ -129,7 +129,7 @@ content:
         options:
           collection: content-notes
           multiple: true
-          label: '{label}'
+          label: '{group}: {label}'
           search: label
       - name: settings
         label: Settings
@@ -210,16 +210,29 @@ content:
     create:
       label: Add a tag
     view:
-      fields: [label, order]
+      fields: [label, group]
       primary: label
-      sort: [order, label]
+      sort: [label, group]
       search: [label]
       default:
-        sort: order
+        sort: label
         order: asc
     fields:
       - { name: label, label: Tag, type: string, required: true, description: 'Shown to readers exactly as typed. You can reword it any time. Please do not rename the file itself: books find the tag by its file name.' }
-      - { name: order, label: Position in the list, type: number, description: Leave blank to put it at the end. }
+      - name: group
+        label: Group
+        description: The heading this tag is listed under. Tags run A to Z inside each group. To add or rename a group, ask Claude.
+        type: select
+        required: true
+        options:
+          values:
+            - 'Consent and captivity'
+            - 'BDSM intensity'
+            - 'Violence and danger'
+            - 'Abuse and trauma'
+            - 'Relationships'
+            - 'Pregnancy and loss'
+            - 'Mental health and addiction'
 
   - name: content-notes
     label: Tags - Content Notes
@@ -231,16 +244,32 @@ content:
     create:
       label: Add a tag
     view:
-      fields: [label, order]
+      fields: [label, group]
       primary: label
-      sort: [order, label]
+      sort: [label, group]
       search: [label]
       default:
-        sort: order
+        sort: label
         order: asc
     fields:
       - { name: label, label: Tag, type: string, required: true, description: 'Shown to readers exactly as typed. You can reword it any time. Please do not rename the file itself: books find the tag by its file name.' }
-      - { name: order, label: Position in the list, type: number, description: Leave blank to put it at the end. }
+      - name: group
+        label: Group
+        description: The heading this tag is listed under. Tags run A to Z inside each group. To add or rename a group, ask Claude.
+        type: select
+        required: true
+        options:
+          values:
+            - 'Who’s involved'
+            - 'Power and control'
+            - 'Sex acts'
+            - 'Bondage and pain'
+            - 'Medical and body'
+      - name: offerAsWant
+        label: Offer as something to look for
+        description: Untick for things nearly every book has. Readers can still hide books with it, and it still shows on book pages.
+        type: boolean
+        default: true
 
   - name: settings
     label: Tags - Settings
@@ -252,16 +281,25 @@ content:
     create:
       label: Add a tag
     view:
-      fields: [label, order]
+      fields: [label]
       primary: label
-      sort: [order, label]
+      sort: [label]
       search: [label]
       default:
-        sort: order
+        sort: label
         order: asc
     fields:
       - { name: label, label: Tag, type: string, required: true, description: 'Shown to readers exactly as typed. You can reword it any time. Please do not rename the file itself: books find the tag by its file name.' }
-      - { name: order, label: Position in the list, type: number, description: Leave blank to put it at the end. }
+
+  - name: tag-groups
+    label: Tags - Order of groups
+    icon: Tag
+    type: file
+    path: src/data/tag-groups.json
+    fields:
+      - { name: contentWarnings, label: Content Warnings groups, type: string, list: true, description: 'Drag to change the order readers see. To add or rename a group, ask Claude.' }
+      - { name: contentNotes, label: Content Notes groups, type: string, list: true }
+      - { name: otherLabel, label: Heading for tags with no group, type: string }
 
   - name: lengths
     label: Length labels

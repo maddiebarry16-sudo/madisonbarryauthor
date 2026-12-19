@@ -1,4 +1,5 @@
 {
   "label": "Alien or non-human partner",
-  "order": 29
+  "group": "Who’s involved",
+  "offerAsWant": true
 }

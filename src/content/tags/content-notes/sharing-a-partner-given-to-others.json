@@ -1,4 +1,5 @@
 {
   "label": "Sharing (a partner given to others)",
-  "order": 9
+  "group": "Who’s involved",
+  "offerAsWant": true
 }
