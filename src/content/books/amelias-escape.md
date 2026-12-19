@@ -11,9 +11,26 @@ kindleUnlimited: false
 bannedByAmazon: false
 featured: false
 releaseDate: 2017-09-22
-contentNote: ""
 boxSet: false
 hidden: false
+wordCount: 81480
+contentWarnings:
+  - src/content/tags/content-warnings/strong-bdsm-sadomasochism.json
+  - src/content/tags/content-warnings/punishment.json
+  - src/content/tags/content-warnings/nonconsent.json
+  - src/content/tags/content-warnings/kidnapping-or-captivity.json
+  - src/content/tags/content-warnings/sex-trafficking-or-forced-sex-work.json
+  - src/content/tags/content-warnings/large-age-gap.json
+  - src/content/tags/content-warnings/child-neglect.json
+  - src/content/tags/content-warnings/grooming-nothing-sexual-before-adulthood.json
+contentNotes:
+  - src/content/tags/content-notes/anal-sex.json
+  - src/content/tags/content-notes/spanking-caning-or-other-impact-play.json
+  - src/content/tags/content-notes/bondage-and-restraints.json
+  - src/content/tags/content-notes/multiple-partners-or-group-sex.json
+  - src/content/tags/content-notes/virginity-first-time.json
+settings:
+  - src/content/tags/settings/private-island.json
 retailers:
   - store: "Smashwords"
     label: ""

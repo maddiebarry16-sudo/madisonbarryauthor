@@ -11,7 +11,7 @@ const slugs = fs
   .filter((f) => f.endsWith('.md') && !/^hidden:\s*true\s*$/m.test(fs.readFileSync(path.join(root, 'src/content/books', f), 'utf8')))
   .map((f) => f.replace(/\.md$/, ''));
 
-const expected = ['index.html', 'books/index.html', 'about/index.html', '404.html', 'sitemap-index.xml', ...slugs.map((s) => `books/${s}/index.html`)];
+const expected = ['index.html', 'books/index.html', 'about/index.html', 'start-here/index.html', '404.html', 'sitemap-index.xml', ...slugs.map((s) => `books/${s}/index.html`)];
 
 for (const page of expected) {
   const file = path.join(dist, page);

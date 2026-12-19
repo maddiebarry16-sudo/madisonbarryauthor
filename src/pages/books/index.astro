@@ -2,8 +2,10 @@
 import Layout from '../../layouts/Layout.astro';
 import BookCard from '../../components/BookCard.astro';
 import BoxSetCard from '../../components/BoxSetCard.astro';
+import Chips from '../../components/Chips.astro';
 import page from '../../data/books-page.json';
-import { getBooks, groupBySeries, slugify } from '../../lib/books';
+import { getBooks, groupBySeries, slugify, sortTitle, type Book } from '../../lib/books';
+import { bookTags, getTags, lengthLabels, lengthOf, tokens } from '../../lib/tags';
 
 const books = await getBooks();
 const { groups, standalones } = groupBySeries(books);
@@ -11,6 +13,34 @@ const sections = [
   ...groups.map((g) => ({ id: slugify(g.name), name: g.name, description: g.description, note: g.readingNote, url: g.seriesUrl, books: g.books, boxSets: g.boxSets })),
   ...(standalones.length ? [{ id: 'standalones', name: page.standalonesHeading, description: '', note: '', url: '', books: standalones, boxSets: [] as typeof standalones }] : []),
 ];
+const tags = await getTags();
+
+/** What the filters need to know about a book, as data- attributes. */
+const facts = (b: Book, series: string) => ({
+  'data-item': b.id,
+  'data-series': series,
+  'data-title': sortTitle(b.data.title),
+  'data-words': b.data.wordCount ?? '',
+  'data-length': lengthOf(b.data.wordCount)?.id ?? '',
+  'data-date': b.data.releaseDate?.getTime() ?? '',
+  'data-tags': tokens(bookTags(b, books, tags)).join(' '),
+});
+const hasDates = books.some((b) => b.data.releaseDate);
+const sorts = [
+  ['series', page.sortSeries],
+  ['title', page.sortTitle],
+  ['shortest', page.sortShortest],
+  ['longest', page.sortLongest],
+  ...(hasDates ? [['newest', page.sortNewest]] : []),
+].filter(([, label]) => label);
+const opts = (prefix: string, list: { id: string; label: string; group?: string }[]) => list.map((t) => ({ value: prefix + t.id, label: t.label, group: t.group }));
+const filters = [
+  { name: 'series', heading: page.seriesHeading, help: '', options: sections.map((s) => ({ value: s.id, label: s.name })) },
+  { name: 'length', heading: page.lengthHeading, help: '', options: opts('', lengthLabels) },
+  { name: 'setting', heading: page.settingHeading, help: '', options: opts('', tags.settings) },
+  { name: 'want', heading: page.wantHeading, help: page.wantHelp, options: opts('', tags.notes.filter((t) => t.offerAsWant)) },
+];
+const cardWidth = 'w-[calc(50%-12px)] sm:w-[calc(33.333%-16px)] md:w-[calc(25%-18px)] lg:w-[calc(16.666%-20px)]';
 ---
 
 <Layout title={page.seoTitle} description={page.intro}>
@@ -20,19 +50,62 @@ const sections = [
       {page.intro && <p class="mx-auto mt-4 max-w-2xl font-body text-lg text-cream/80 italic">{page.intro}</p>}
     </header>
 
-    <div class="mb-14 flex flex-wrap items-center justify-center gap-2" role="group" aria-label={page.filterLabel} data-filters>
-      {page.filterLabel && <span class="mr-1 font-ui text-sm text-muted">{page.filterLabel}</span>}
-      <button type="button" class="btn btn-ghost px-4 py-1.5 text-sm" aria-pressed="true" data-filter="all">{page.filterAllLabel}</button>
-      {
-        sections.map((s) => (
-          <button type="button" class="btn btn-ghost px-4 py-1.5 text-sm" aria-pressed="false" data-filter={s.id}>
-            {s.name}
-          </button>
-        ))
-      }
-    </div>
+    <form class="mb-14" data-filters hidden>
+      <button type="button" class="btn btn-ghost mb-4 w-full md:hidden" aria-expanded="false" aria-controls="filter-panel" data-panel-toggle>
+        {page.filtersButton}
+      </button>
 
-    <div class="space-y-20">
+      <div id="filter-panel" class="hidden space-y-3 md:block" data-panel>
+        <details class="rounded-lg border border-[#9c1630]/70 bg-oxblood/15" data-group="hide" data-picked-text={page.pickedText}>
+          <summary class="cursor-pointer px-5 py-4 font-display text-xl text-cream-bright italic">
+            {page.hideHeading} <span class="ml-2 font-ui text-sm text-gold not-italic" data-picked></span>
+          </summary>
+          <div class="chips-no space-y-5 px-5 pb-5">
+            {page.hideHelp && <p class="font-body text-sm text-cream/80">{page.hideHelp}</p>}
+            <fieldset>
+              <legend class="mb-3 font-ui text-xs tracking-[0.2em] text-gold uppercase">{page.hideWarningsHeading}</legend>
+              <Chips name="hide" options={opts('w.', tags.warnings)} />
+            </fieldset>
+            <fieldset>
+              <legend class="mb-3 font-ui text-xs tracking-[0.2em] text-gold uppercase">{page.hideNotesHeading}</legend>
+              <Chips name="hide" options={opts('n.', tags.notes)} />
+            </fieldset>
+          </div>
+        </details>
+
+        <div class="grid items-start gap-3 md:grid-cols-2">
+          {
+            filters.map((f) => (
+              <details class="rounded-lg border border-line bg-ink-raised" data-group={f.name} data-picked-text={page.pickedText}>
+                <summary class="cursor-pointer px-5 py-3 font-body text-cream">
+                  {f.heading} <span class="ml-2 font-ui text-sm text-gold" data-picked />
+                </summary>
+                <fieldset class="px-5 pb-5">
+                  <legend class="sr-only">{f.heading}</legend>
+                  {f.help && <p class="mb-3 font-body text-sm text-cream/80">{f.help}</p>}
+                  <Chips name={f.name} options={f.options} />
+                </fieldset>
+              </details>
+            ))
+          }
+        </div>
+      </div>
+
+      <div class="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3 font-ui text-sm text-cream">
+        <label class="flex items-center gap-2">
+          <span class="text-muted">{page.sortLabel}</span>
+          <select name="sort" class="rounded-full border border-[#6b5a5a] bg-ink px-4 py-2 text-cream" autocomplete="off">
+            {sorts.map(([value, label]) => <option value={value}>{label}</option>)}
+          </select>
+        </label>
+        <p aria-live="polite" data-count data-text={page.matchText}></p>
+        <button type="reset" class="text-gold underline underline-offset-4 hover:text-cream" data-clear hidden>{page.clearLabel}</button>
+      </div>
+    </form>
+
+    <p class="py-10 text-center font-body text-lg text-cream/80 italic" data-empty hidden>{page.noMatchText}</p>
+
+    <div class="space-y-20" data-view="series">
       {
         sections.map((s) => (
           <section id={s.id} class="scroll-mt-8" data-section={s.id}>
@@ -48,7 +121,7 @@ const sections = [
             )}
             <div class="mt-10 flex flex-wrap justify-center gap-6">
               {s.books.map((b) => (
-                <div class="w-[calc(50%-12px)] sm:w-[calc(33.333%-16px)] md:w-[calc(25%-18px)] lg:w-[calc(16.666%-20px)]">
+                <div class={cardWidth} {...facts(b, s.id)}>
                   <BookCard book={b} showSeries={s.id === 'standalones'} />
                 </div>
               ))}
@@ -56,7 +129,9 @@ const sections = [
             {s.boxSets.length > 0 && (
               <div class="mx-auto mt-10 grid max-w-3xl gap-4">
                 {s.boxSets.map((b) => (
-                  <BoxSetCard book={b} eyebrow={page.boxSetEyebrow} linkLabel={page.boxSetLinkLabel} />
+                  <div {...facts(b, s.id)}>
+                    <BoxSetCard book={b} eyebrow={page.boxSetEyebrow} linkLabel={page.boxSetLinkLabel} />
+                  </div>
                 ))}
               </div>
             )}
@@ -64,23 +139,22 @@ const sections = [
         ))
       }
     </div>
+
+    {/* The same books in one plain grid, used by every sort except series order. */}
+    <div class="flex flex-wrap justify-center gap-6" data-view="flat" hidden>
+      {
+        sections.flatMap((s) =>
+          [...s.books, ...s.boxSets].map((b) => (
+            <div class={cardWidth} {...facts(b, s.id)}>
+              <BookCard book={b} showSeries />
+            </div>
+          )),
+        )
+      }
+    </div>
   </div>
 
-  <style>
-    [aria-pressed='true'] {
-      border-color: var(--color-gold);
-      color: var(--color-gold);
-      background: rgb(201 162 126 / 0.1);
-    }
-  </style>
-
   <script>
-    const buttons = document.querySelectorAll<HTMLButtonElement>('[data-filter]');
-    const sections = document.querySelectorAll<HTMLElement>('[data-section]');
-    function apply(id: string) {
-      buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filter === id)));
-      sections.forEach((s) => (s.hidden = id !== 'all' && s.dataset.section !== id));
-    }
-    buttons.forEach((b) => b.addEventListener('click', () => apply(b.dataset.filter!)));
+    import '../../scripts/book-filters';
   </script>
 </Layout>

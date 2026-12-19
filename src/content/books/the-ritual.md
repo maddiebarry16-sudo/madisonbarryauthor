@@ -8,19 +8,49 @@ seriesOrder: 1
 seriesLabel: The Benjaminites · Book One
 status: Out Now
 kindleUnlimited: true
+bannedByAmazon: false
 lengthBadge: 320,000 words. Cancel your plans.
-showReviewPrompt: true
 featured: true
 releaseDate: 2026-12-18
-contentNote: >-
-  CW: strong BDSM, dubcon, sexual abuse, miscarriage, religious trauma,
-  punishment
+wordCount: 323500
+startHere: true
+contentWarnings:
+  - src/content/tags/content-warnings/strong-bdsm-sadomasochism.json
+  - src/content/tags/content-warnings/punishment.json
+  - src/content/tags/content-warnings/humiliation.json
+  - src/content/tags/content-warnings/dubious-consent.json
+  - src/content/tags/content-warnings/nonconsent.json
+  - src/content/tags/content-warnings/religious-coercion-or-trauma.json
+  - src/content/tags/content-warnings/past-sexual-abuse-not-shown-on-the-page.json
+  - src/content/tags/content-warnings/miscarriage.json
+  - src/content/tags/content-warnings/violence.json
+  - src/content/tags/content-warnings/pregnancy.json
+  - src/content/tags/content-warnings/difficult-or-traumatic-childbirth.json
+contentNotes:
+  - src/content/tags/content-notes/anal-sex.json
+  - src/content/tags/content-notes/fisting.json
+  - src/content/tags/content-notes/spanking-caning-or-other-impact-play.json
+  - src/content/tags/content-notes/bondage-and-restraints.json
+  - src/content/tags/content-notes/multiple-partners-or-group-sex.json
+  - src/content/tags/content-notes/exhibitionism-or-being-watched.json
+  - src/content/tags/content-notes/virginity-first-time.json
+  - src/content/tags/content-notes/urination-play-including-being-made-to-pee-while-watched.json
+  - src/content/tags/content-notes/catheter.json
+  - src/content/tags/content-notes/enema.json
+  - src/content/tags/content-notes/figging.json
+  - src/content/tags/content-notes/nipple-torture.json
+  - src/content/tags/content-notes/shaving-or-waxing.json
+  - src/content/tags/content-notes/needle-play.json
+settings:
+  - src/content/tags/settings/isolated-religious-community.json
+  - src/content/tags/settings/forbidden-love.json
 boxSet: false
 includes: []
 retailers:
   - store: Amazon (Kindle)
     label: ""
     url: https://www.amazon.com/Ritual-Benjaminites-Book-One-ebook/dp/B0HVV7HNFV
+showReviewPrompt: true
 hidden: false
 ---
 > *At the Second Full Moon of Autumn, I was summoned for my Ritual.*  

@@ -23,7 +23,7 @@ const featured = books
   .filter((b) => b.featured)
   .sort((a, b) => new Date(b.releaseDate || 0) - new Date(a.releaseDate || 0))[0];
 
-const pages = ['/', '/books/', '/about/', ...books.map((b) => `/books/${b.slug}/`)];
+const pages = ['/', '/books/', '/about/', '/start-here/', ...books.map((b) => `/books/${b.slug}/`)];
 
 /** Collects console errors, page errors and failed same-site requests. */
 function watch(page) {
@@ -60,6 +60,9 @@ for (const url of pages) {
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
     expect(overflow, 'horizontal overflow in px').toBeLessThanOrEqual(0);
 
+    const blank = await page.evaluate(() => [...document.querySelectorAll('.btn')].filter((b) => b.getClientRects().length && !b.innerText.trim()).length);
+    expect(blank, 'buttons with no text').toBe(0);
+
     if (general.adultNotice) await expect(page.getByTestId('adult-notice')).toHaveText(general.adultNotice);
 
     expect(problems).toEqual([]);
@@ -84,16 +87,19 @@ test('every series with books appears on the Books page, and the filter works', 
 
   test.skip(withBooks.length < 2, 'filter needs two series');
   const [first, second] = withBooks;
-  await page.getByRole('button', { name: first.name, exact: true }).click();
+  const button = page.locator('[data-panel-toggle]');
+  if (await button.isVisible()) await button.click(); // phones
+  await page.locator('[data-group="series"] summary').click();
+  await page.getByRole('checkbox', { name: first.name, exact: true }).check();
   await expect(page.getByRole('heading', { level: 2, name: first.name })).toBeVisible();
   await expect(page.getByRole('heading', { level: 2, name: second.name })).toBeHidden();
-  await page.locator('[data-filter="all"]').click();
+  await page.locator('[data-clear]').click();
   await expect(page.getByRole('heading', { level: 2, name: second.name })).toBeVisible();
 });
 
 test('book cards link to every visible book', async ({ page }) => {
   await page.goto('/books/');
-  await expect(page.locator('[data-book-card]')).toHaveCount(books.length);
+  await expect(page.locator('[data-view="series"] [data-book-card]')).toHaveCount(books.length);
 });
 
 test('box sets list their books, and those books point back to the box set', async ({ page }) => {
@@ -114,7 +120,7 @@ test('"Banned by Amazon" books show the badge on their card and page', async ({ 
   const banned = books.filter((b) => b.bannedByAmazon);
   test.skip(!banned.length, 'no banned books');
   await page.goto('/books/');
-  const card = page.locator(`[data-book-card][href="/books/${banned[0].slug}/"]`);
+  const card = page.locator(`[data-view="series"] [data-book-card][href="/books/${banned[0].slug}/"]`);
   await expect(card.locator('[data-banned-badge]')).toBeVisible();
   await page.goto(`/books/${banned[0].slug}/`);
   await expect(page.locator('[data-banned-badge]').first()).toBeVisible();

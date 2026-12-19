@@ -3,9 +3,14 @@ import seriesData from '../data/series.json';
 
 export type Book = CollectionEntry<'books'>;
 
+/** A title as a library files it: "The Ritual" goes under R. */
+export function sortTitle(title: string) {
+  return title.replace(/^(the|an?)\s+/i, '');
+}
+
 export async function getBooks(): Promise<Book[]> {
   const all = await getCollection('books', (b) => !b.data.hidden);
-  return all.sort((a, b) => a.data.seriesOrder - b.data.seriesOrder || a.data.title.localeCompare(b.data.title));
+  return all.sort((a, b) => a.data.seriesOrder - b.data.seriesOrder || sortTitle(a.data.title).localeCompare(sortTitle(b.data.title)));
 }
 
 export function bookUrl(book: Book) {

@@ -1,0 +1,29 @@
+---
+// Tappable checkboxes styled as chips. Options with a group are listed under group headings.
+import { byGroup } from '../lib/tags';
+
+interface Props {
+  name: string;
+  options: { value: string; label: string; group?: string }[];
+}
+const { name, options } = Astro.props;
+const groups = byGroup(options);
+---
+
+<div class:list={['grid gap-x-8 gap-y-5', groups.length > 1 && 'md:grid-cols-2']}>
+  {
+    groups.map((g) => (
+      <div role={g.heading ? 'group' : undefined} aria-label={g.heading || undefined} data-chip-group={g.heading || undefined}>
+        {g.heading && <p class="mb-2 font-body text-sm text-cream/80 italic">{g.heading}</p>}
+        <div class="flex flex-wrap gap-2">
+          {g.items.map((o) => (
+            <label class="chip">
+              <input type="checkbox" name={name} value={o.value} autocomplete="off" />
+              <span>{o.label}</span>
+            </label>
+          ))}
+        </div>
+      </div>
+    ))
+  }
+</div>
