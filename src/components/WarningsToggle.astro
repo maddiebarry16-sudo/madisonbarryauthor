@@ -1,7 +1,7 @@
 ---
 // Content warnings and notes, hidden until the reader asks for them.
 import labels from '../data/book-page.json';
-import type { Tag } from '../lib/tags';
+import { byGroup, type Tag } from '../lib/tags';
 
 interface Props {
   groups: { heading: string; tags: Tag[]; id: string }[];
@@ -20,11 +20,16 @@ const groups = Astro.props.groups.filter((g) => g.tags.length);
         {groups.map((g) => (
           <div data-tag-list={g.id}>
             {g.heading && <h3 class="mb-2 font-ui text-xs tracking-[0.2em] text-gold uppercase">{g.heading}</h3>}
-            <ul class="list-disc space-y-1 pl-5 font-body text-sm text-cream/80 marker:text-gold/60">
-              {g.tags.map((t) => (
-                <li>{t.label}</li>
-              ))}
-            </ul>
+            {byGroup(g.tags).map((sub) => (
+              <div class="mb-3">
+                {sub.heading && <p class="font-body text-sm text-cream-bright italic">{sub.heading}</p>}
+                <ul class="list-disc space-y-0.5 pl-5 font-body text-sm text-cream/80 marker:text-gold/60">
+                  {sub.items.map((t) => (
+                    <li>{t.label}</li>
+                  ))}
+                </ul>
+              </div>
+            ))}
           </div>
         ))}
       </div>

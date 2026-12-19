@@ -72,7 +72,8 @@ test('Books page filters hide, require and combine correctly, and survive a relo
   // A warning some books have and the sample doesn't, so the sample stays visible.
   const hide = books.flatMap(tokensOf).find((t) => t.startsWith('w.') && !tokensOf(sample).includes(t));
   test.skip(!hide, 'no warning to hide by');
-  const want = tagsOf(sample, 'contentNotes').slice(0, 2);
+  const offered = (t) => JSON.parse(fs.readFileSync(`src/content/tags/content-notes/${t}.json`, 'utf8')).offerAsWant !== false;
+  const want = tagsOf(sample, 'contentNotes').filter(offered).slice(0, 2);
 
   await page.goto('/books/');
   expect((await shown(page)).length).toBe(books.length);
@@ -125,6 +126,26 @@ test('every Books page filter option shows exactly the right books', async ({ pa
   }
 });
 
+test('tags are listed under their groups, A to Z, in the filters and the game', async ({ page }) => {
+  const groups = readJson('tag-groups.json');
+  const read = (dir) => fs.readdirSync(`src/content/tags/${dir}`).map((f) => ({ id: refId(f), ...JSON.parse(fs.readFileSync(`src/content/tags/${dir}/${f}`, 'utf8')) }));
+  const ordered = (dir, order) =>
+    [...order, groups.otherLabel].flatMap((g) => read(dir).filter((t) => (t.group || groups.otherLabel) === g).sort((a, b) => a.label.localeCompare(b.label)));
+  const warnings = ordered('content-warnings', groups.contentWarnings);
+  const notes = ordered('content-notes', groups.contentNotes);
+  const values = (selector) =>
+    page.locator(selector).evaluateAll((els) => els.map((e) => [e.value, e.closest('[data-chip-group]')?.dataset.chipGroup ?? '']));
+  const want = (prefix, list) => list.map((t) => [prefix + t.id, t.group || groups.otherLabel]);
+  const offered = notes.filter((t) => t.offerAsWant !== false);
+
+  await page.goto('/books/');
+  expect(await values('input[name="hide"]')).toEqual([...want('w.', warnings), ...want('n.', notes)]);
+  expect(await values('input[name="want"]')).toEqual(want('', offered));
+  await page.goto('/start-here/');
+  expect(await values('[data-step="nos"] input')).toEqual([...want('w.', warnings), ...want('n.', notes)]);
+  expect(await values('[data-step="notes"] input')).toEqual(want('n.', offered));
+});
+
 test('Books page sorting works', async ({ page }) => {
   await page.goto('/books/?sort=shortest');
   const words = (await shown(page)).map((id) => bySlug(id).wordCount ?? Infinity);
@@ -132,7 +153,9 @@ test('Books page sorting works', async ({ page }) => {
   expect(words).toEqual([...words].sort((a, b) => a - b));
   await page.locator('select[name="sort"]').selectOption('title');
   const titles = (await shown(page)).map((id) => bySlug(id).title);
-  expect(titles).toEqual([...titles].sort((a, b) => a.localeCompare(b)));
+  // "The Ritual" is filed under R.
+  const filed = titles.map((t) => t.replace(/^(the|an?)\s+/i, ''));
+  expect(filed).toEqual([...filed].sort((a, b) => a.localeCompare(b)));
 });
 
 

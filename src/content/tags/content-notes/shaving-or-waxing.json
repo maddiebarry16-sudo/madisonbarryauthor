@@ -1,4 +1,5 @@
 {
   "label": "Shaving or waxing",
-  "order": 28
+  "group": "Medical and body",
+  "offerAsWant": true
 }

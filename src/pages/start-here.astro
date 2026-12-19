@@ -11,6 +11,7 @@ import { bookTags, getTags, gameLength, gameLengths, lengthLine, tokens } from '
 interface Option {
   value: string;
   label: string;
+  group?: string;
 }
 interface Step {
   id: string;
@@ -44,7 +45,7 @@ const texts = {
   startTooDark: game.startTooDarkText,
   recommendedStart: game.recommendedStartText,
 };
-const opts = (prefix: string, list: { id: string; label: string }[]): Option[] => list.map((t) => ({ value: prefix + t.id, label: t.label }));
+const opts = (prefix: string, list: { id: string; label: string; group?: string }[]): Option[] => list.map((t) => ({ value: prefix + t.id, label: t.label, group: t.group }));
 const darkChoices = game.darkness.options.map((o) => ({
   value: ((o.hides ?? []) as string[]).map((p) => `w.${p.split('/').pop()!.replace('.json', '')}`).join(' '),
   label: o.label,
@@ -53,7 +54,7 @@ const steps: Step[] = [
   { id: 'length', ...game.time, choices: opts('', gameLengths), chips: [] },
   { id: 'dark', question: game.darkness.question, help: game.darkness.help, anyLabel: '', choices: darkChoices, chips: [] },
   { id: 'settings', ...game.place, choices: [], chips: [{ heading: '', options: opts('s.', tags.settings) }] },
-  { id: 'notes', ...game.kinks, max: 5, choices: [], chips: [{ heading: '', options: opts('n.', tags.notes) }] },
+  { id: 'notes', ...game.kinks, max: 5, choices: [], chips: [{ heading: '', options: opts('n.', tags.notes.filter((t) => t.offerAsWant)) }] },
   {
     id: 'nos',
     ...game.nos,

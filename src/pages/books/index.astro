@@ -4,7 +4,7 @@ import BookCard from '../../components/BookCard.astro';
 import BoxSetCard from '../../components/BoxSetCard.astro';
 import Chips from '../../components/Chips.astro';
 import page from '../../data/books-page.json';
-import { getBooks, groupBySeries, slugify, type Book } from '../../lib/books';
+import { getBooks, groupBySeries, slugify, sortTitle, type Book } from '../../lib/books';
 import { bookTags, getTags, lengthLabels, lengthOf, tokens } from '../../lib/tags';
 
 const books = await getBooks();
@@ -19,7 +19,7 @@ const tags = await getTags();
 const facts = (b: Book, series: string) => ({
   'data-item': b.id,
   'data-series': series,
-  'data-title': b.data.title,
+  'data-title': sortTitle(b.data.title),
   'data-words': b.data.wordCount ?? '',
   'data-length': lengthOf(b.data.wordCount)?.id ?? '',
   'data-date': b.data.releaseDate?.getTime() ?? '',
@@ -33,12 +33,12 @@ const sorts = [
   ['longest', page.sortLongest],
   ...(hasDates ? [['newest', page.sortNewest]] : []),
 ].filter(([, label]) => label);
-const opts = (prefix: string, list: { id: string; label: string }[]) => list.map((t) => ({ value: prefix + t.id, label: t.label }));
+const opts = (prefix: string, list: { id: string; label: string; group?: string }[]) => list.map((t) => ({ value: prefix + t.id, label: t.label, group: t.group }));
 const filters = [
   { name: 'series', heading: page.seriesHeading, help: '', options: sections.map((s) => ({ value: s.id, label: s.name })) },
   { name: 'length', heading: page.lengthHeading, help: '', options: opts('', lengthLabels) },
   { name: 'setting', heading: page.settingHeading, help: '', options: opts('', tags.settings) },
-  { name: 'want', heading: page.wantHeading, help: page.wantHelp, options: opts('', tags.notes) },
+  { name: 'want', heading: page.wantHeading, help: page.wantHelp, options: opts('', tags.notes.filter((t) => t.offerAsWant)) },
 ];
 const cardWidth = 'w-[calc(50%-12px)] sm:w-[calc(33.333%-16px)] md:w-[calc(25%-18px)] lg:w-[calc(16.666%-20px)]';
 ---

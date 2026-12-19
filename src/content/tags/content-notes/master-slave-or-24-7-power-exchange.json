@@ -1,4 +1,5 @@
 {
   "label": "Master/slave or 24/7 power exchange",
-  "order": 5
+  "group": "Power and control",
+  "offerAsWant": true
 }
