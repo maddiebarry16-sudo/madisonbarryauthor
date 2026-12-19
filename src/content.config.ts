@@ -65,8 +65,22 @@ const books = defineCollection({
   }),
 });
 
+// Free PDFs offered on book pages. Anyone can download these, so never put reader-only files here.
+const downloads = defineCollection({
+  loader: glob({ pattern: '*.json', base: './src/content/downloads' }),
+  schema: z.object({
+    title: z.string().min(1),
+    description: optionalString,
+    file: z.string().startsWith('/downloads/'),
+    books: refs,
+    order: z.preprocess((v) => (v === '' || v === null ? undefined : v), z.coerce.number().default(99)),
+    hidden: z.boolean().default(false),
+  }),
+});
+
 export const collections = {
   books,
+  downloads,
   contentWarnings: tagList('content-warnings'),
   contentNotes: tagList('content-notes'),
   settings: tagList('settings'),
