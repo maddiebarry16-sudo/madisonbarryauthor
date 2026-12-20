@@ -1,0 +1,13 @@
+{
+  "title": "The Island: Guest Brochure",
+  "description": "Welcome to a private resort you won’t find on any map. Amenities, packages, and guest reviews. For readers 18+.",
+  "file": "/downloads/the-island-guest-brochure.pdf",
+  "books": [
+    "src/content/books/amys-year.md"
+  ],
+  "series": [
+    "The Island Series"
+  ],
+  "order": 1,
+  "hidden": false
+}

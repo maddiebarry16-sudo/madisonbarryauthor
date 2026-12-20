@@ -3,15 +3,17 @@ import Layout from '../../layouts/Layout.astro';
 import BookCard from '../../components/BookCard.astro';
 import BoxSetCard from '../../components/BoxSetCard.astro';
 import Chips from '../../components/Chips.astro';
+import Downloads from '../../components/Downloads.astro';
 import page from '../../data/books-page.json';
 import { getBooks, groupBySeries, slugify, sortTitle, type Book } from '../../lib/books';
+import { getSeriesDownloads } from '../../lib/downloads';
 import { bookTags, getTags, lengthLabels, lengthOf, tokens } from '../../lib/tags';
 
 const books = await getBooks();
 const { groups, standalones } = groupBySeries(books);
 const sections = [
-  ...groups.map((g) => ({ id: slugify(g.name), name: g.name, description: g.description, note: g.readingNote, url: g.seriesUrl, books: g.books, boxSets: g.boxSets })),
-  ...(standalones.length ? [{ id: 'standalones', name: page.standalonesHeading, description: '', note: '', url: '', books: standalones, boxSets: [] as typeof standalones }] : []),
+  ...(await Promise.all(groups.map(async (g) => ({ id: slugify(g.name), name: g.name, description: g.description, note: g.readingNote, url: g.seriesUrl, books: g.books, boxSets: g.boxSets, downloads: await getSeriesDownloads(g.name) })))),
+  ...(standalones.length ? [{ id: 'standalones', name: page.standalonesHeading, description: '', note: '', url: '', books: standalones, boxSets: [] as typeof standalones, downloads: [] }] : []),
 ];
 const tags = await getTags();
 
@@ -126,6 +128,12 @@ const cardWidth = 'w-[calc(50%-12px)] sm:w-[calc(33.333%-16px)] md:w-[calc(25%-1
                   {page.seriesLinkLabel} →
                 </a>
               </p>
+            )}
+            {s.downloads.length > 0 && (
+              <div class="mx-auto mt-8 max-w-4xl" data-downloads>
+                {page.downloadsHeading && <p class="mb-4 text-center font-display text-xl italic">{page.downloadsHeading}</p>}
+                <Downloads downloads={s.downloads} sideBySide />
+              </div>
             )}
             <div class="mt-10 flex flex-wrap justify-center gap-6">
               {s.books.map((b) => (

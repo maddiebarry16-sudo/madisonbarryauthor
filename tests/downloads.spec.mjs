@@ -1,4 +1,4 @@
-// Free downloads on book pages. Data-driven: expectations come from the content files.
+// Free downloads on book pages and in series sections. Data-driven: expectations come from the content files.
 import { test, expect } from '@playwright/test';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -16,6 +16,8 @@ const books = fs
   .map((f) => ({ slug: refId(f), ...parseYaml(fs.readFileSync(path.join('src/content/books', f), 'utf8').split(/^---\s*$/m)[1]) }))
   .filter((b) => !b.hidden);
 const shownOn = (b) => downloads.filter((d) => !d.hidden && (d.books ?? []).map(refId).includes(b.slug));
+const { series } = JSON.parse(fs.readFileSync('src/data/series.json', 'utf8'));
+const inSeries = (name) => downloads.filter((d) => !d.hidden && (d.series ?? []).includes(name));
 
 test('each book page lists exactly its own free downloads', async ({ page }) => {
   for (const b of books) {
@@ -26,10 +28,28 @@ test('each book page lists exactly its own free downloads', async ({ page }) => 
   }
 });
 
-for (const b of books.filter((b) => shownOn(b).length)) {
-  test(`free downloads work: ${b.slug}`, async ({ page }) => {
-    await page.goto(`/books/${b.slug}/`);
-    for (const d of shownOn(b)) {
+test('each series section lists exactly its own free downloads', async ({ page }) => {
+  await page.goto('/books/');
+  for (const s of series) {
+    const section = page.locator('[data-section]').filter({ has: page.getByRole('heading', { level: 2, name: s.name, exact: true }) });
+    if (!(await section.count())) continue; // a series with no visible books has no section
+    const ids = await section.locator('[data-download]').evaluateAll((els) => els.map((e) => e.dataset.download));
+    expect(ids.sort(), s.name).toEqual(inSeries(s.name).map((d) => d.id).sort());
+    await expect(section.locator('[data-downloads]')).toHaveCount(ids.length ? 1 : 0);
+  }
+});
+
+const places = [
+  ...books.map((b) => ({ name: b.slug, url: `/books/${b.slug}/`, items: shownOn(b) })),
+  ...series
+    .filter((s) => books.some((b) => b.series === s.name))
+    .map((s) => ({ name: s.name, url: '/books/', items: inSeries(s.name) })),
+].filter((p) => p.items.length);
+
+for (const { name, url, items } of places) {
+  test(`free downloads work: ${name}`, async ({ page }) => {
+    await page.goto(url);
+    for (const d of items) {
       const card = page.locator(`[data-download="${d.id}"]`);
       await expect(card.getByRole('heading')).toHaveText(d.title);
       if (d.description) await expect(card).toContainText(d.description);

@@ -237,14 +237,25 @@ content:
           extensions: [pdf]
       - name: books
         label: Show on these books' pages
-        description: Pick one or more books. With none picked, it doesn't show anywhere.
+        description: Pick any books whose own page should offer it.
         type: reference
         options:
           collection: books
           multiple: true
           label: '{title}'
           search: title
-      - { name: order, label: Position in list, type: number, default: 1, description: 'If a book has several downloads, 1 comes first.' }
+      - name: series
+        label: Show on these series
+        description: Shows it on the Books page, under the series description. With no books and no series picked, it doesn't show anywhere.
+        type: select
+        options:
+          multiple: true
+          values:
+            - The Benjaminites
+            - The Island Series
+            - The House Series
+            - The Disciplinary Diversion Series
+      - { name: order, label: Position in list, type: number, default: 1, description: 'If a book or series has several downloads, 1 comes first.' }
       - { name: hidden, label: Hide from the site, type: boolean, default: false, description: 'This hides the button. The PDF itself can still be opened by anyone who has its address.' }
 
   # ---------------------------------------------------------------- Tags
@@ -417,6 +428,7 @@ content:
       - { name: noMatchText, label: 'Text when nothing matches', type: string }
       - { name: standalonesHeading, label: Standalones heading, type: string }
       - { name: seriesLinkLabel, label: Series Amazon link text, type: string }
+      - { name: downloadsHeading, label: Free downloads heading (in a series), type: string, description: 'Shown above a series'' free PDFs. Leave blank to hide.' }
       - { name: boxSetEyebrow, label: Small label above box set titles, type: string }
       - { name: boxSetLinkLabel, label: Box set link text, type: string }
 

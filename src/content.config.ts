@@ -65,7 +65,7 @@ const books = defineCollection({
   }),
 });
 
-// Free PDFs offered on book pages. Anyone can download these, so never put reader-only files here.
+// Free PDFs offered on book pages and in series sections. Anyone can download these, so never put reader-only files here.
 const downloads = defineCollection({
   loader: glob({ pattern: '*.json', base: './src/content/downloads' }),
   schema: z.object({
@@ -73,6 +73,7 @@ const downloads = defineCollection({
     description: optionalString,
     file: z.string().startsWith('/downloads/'),
     books: refs,
+    series: z.array(z.string()).nullish().transform((v) => v ?? []),
     order: z.preprocess((v) => (v === '' || v === null ? undefined : v), z.coerce.number().default(99)),
     hidden: z.boolean().default(false),
   }),
