@@ -8,6 +8,7 @@ import BoxSetCard from '../../components/BoxSetCard.astro';
 import WarningsToggle from '../../components/WarningsToggle.astro';
 import labels from '../../data/book-page.json';
 import { getBooks, firstParagraph, type Book } from '../../lib/books';
+import Downloads from '../../components/Downloads.astro';
 import { getDownloads } from '../../lib/downloads';
 import { bookTags, fill, getTags, lengthLine } from '../../lib/tags';
 
@@ -124,20 +125,7 @@ const released = d.releaseDate?.toLocaleDateString('en-US', { year: 'numeric', m
           downloads.length > 0 && (
             <section class="mt-12" data-downloads>
               {labels.downloadsHeading && <h2 class="mb-4 font-display text-2xl italic">{labels.downloadsHeading}</h2>}
-              <ul class="grid gap-4">
-                {downloads.map((f) => (
-                  <li class="flex flex-col items-start gap-4 rounded border border-line bg-ink-raised px-5 py-5 sm:flex-row sm:items-center sm:justify-between" data-download={f.id}>
-                    <div>
-                      <h3 class="font-display text-xl text-cream-bright italic">{f.title}</h3>
-                      {f.description && <p class="mt-1 font-body text-sm text-cream/80">{f.description}</p>}
-                      {labels.downloadInfo && <p class="mt-2 font-body text-xs text-muted">{fill(labels.downloadInfo, { size: f.size })}</p>}
-                    </div>
-                    <a href={encodeURI(decodeURI(f.file))} download class="btn btn-ghost shrink-0" aria-label={`${labels.downloadButton || 'Download'}: ${f.title}`}>
-                      {labels.downloadButton || 'Download'}
-                    </a>
-                  </li>
-                ))}
-              </ul>
+              <Downloads downloads={downloads} />
             </section>
           )
         }

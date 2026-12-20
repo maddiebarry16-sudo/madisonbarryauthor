@@ -125,7 +125,8 @@ for (const { file, d } of downloads) {
   if (!d.title) errors.push(`${rel(file)}: the download has no title`);
   if (!/^\/downloads\/.+\.pdf$/i.test(d.file ?? '')) errors.push(`${rel(file)}: the download has no PDF picked`);
   for (const b of d.books ?? []) if (!allBookIds.has(refId(b))) errors.push(`${rel(file)}: is set to show on a book that doesn't exist: ${b}`);
-  if (!d.hidden && !(d.books ?? []).length) warnings.push(`${rel(file)}: "${d.title}" has no books picked, so it doesn't show anywhere`);
+  for (const s of d.series ?? []) if (!seriesNames.has(s)) errors.push(`${rel(file)}: is set to show on a series that doesn't exist: ${s}`);
+  if (!d.hidden && !(d.books ?? []).length && !(d.series ?? []).length) warnings.push(`${rel(file)}: "${d.title}" has no books or series picked, so it doesn't show anywhere`);
 }
 
 // ---------- FAQ

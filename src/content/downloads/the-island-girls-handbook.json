@@ -1,0 +1,13 @@
+{
+  "title": "The Island Girls’ Handbook",
+  "description": "Sir’s rules for new arrivals. Please read before your first night. Safe to read before Amy’s Year. For readers 18+.",
+  "file": "/downloads/the-island-girls-handbook.pdf",
+  "books": [
+    "src/content/books/amys-year.md"
+  ],
+  "series": [
+    "The Island Series"
+  ],
+  "order": 2,
+  "hidden": false
+}
