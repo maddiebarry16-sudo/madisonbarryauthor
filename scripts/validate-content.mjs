@@ -125,7 +125,23 @@ for (const { file, d } of downloads) {
   if (!d.title) errors.push(`${rel(file)}: the download has no title`);
   if (!/^\/downloads\/.+\.pdf$/i.test(d.file ?? '')) errors.push(`${rel(file)}: the download has no PDF picked`);
   for (const b of d.books ?? []) if (!allBookIds.has(refId(b))) errors.push(`${rel(file)}: is set to show on a book that doesn't exist: ${b}`);
-  if (!d.hidden && !(d.books ?? []).length) warnings.push(`${rel(file)}: "${d.title}" has no books picked, so it doesn't show anywhere`);
+  for (const s of d.series ?? []) if (!seriesNames.has(s)) errors.push(`${rel(file)}: is set to show on a series that doesn't exist: ${s}`);
+  if (!d.hidden && !(d.books ?? []).length && !(d.series ?? []).length) warnings.push(`${rel(file)}: "${d.title}" has no books or series picked, so it doesn't show anywhere`);
+}
+
+// ---------- FAQ
+const socialLinks = new Set((data['general.json']?.links ?? []).map((l) => l.label));
+const anchors = new Set(['faq', 'main', 'mobile-menu']); // already used on the About page
+for (const q of (data['faq.json']?.groups ?? []).flatMap((g) => g.questions ?? [])) {
+  const where = `src/data/faq.json: "${q.question || q.anchor || 'blank question'}"`;
+  if (!q.question || !q.answer) errors.push(`${where} needs both a question and an answer`);
+  if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(q.anchor ?? '')) errors.push(`${where} needs a link name made of small letters, numbers and hyphens`);
+  else if (anchors.has(q.anchor)) errors.push(`${where}: the link name "${q.anchor}" is already used`);
+  anchors.add(q.anchor);
+  for (const [, words, link] of (q.answer ?? '').matchAll(/\[([^\]]+)\](?:\(([^)]*)\))?/g)) {
+    if (link === undefined && !socialLinks.has(words)) errors.push(`${where}: [${words}] has no link, and isn't the name of a link in Site-wide settings`);
+    else if (link !== undefined && !/^(\/|#|https:\/\/)\S*$/.test(link)) errors.push(`${where}: the link on [${words}] must start with / or https:// and have no spaces`);
+  }
 }
 
 // ---------- Every link and media path in data + books

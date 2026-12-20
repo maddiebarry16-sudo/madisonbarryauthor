@@ -9,9 +9,11 @@ This is Madison Barry's author website. The owner is not a developer. Explain th
 - `src/content/tags/{content-warnings,content-notes,settings}/*.json`: the three master tag lists, one file per tag (`label`, `group`, and for notes `offerAsWant`). Tags show by group, then A to Z; settings have no groups. When adding or renaming a group, change it in **all three** places: `src/data/tag-groups.json`, the Group dropdown in `.pages.yml`, and the tags that use it. The file name is the tag's permanent id; books refer to it, so change the `label`, never the file name. Box sets have no tags of their own: they combine the tags of the books in `includes`.
 - `src/data/lengths.json`: length labels, their word-count cutoffs, and words per page. `src/lib/tags.ts` does the working out.
 - `src/lib/match.ts`: the Start Here game's matching rules. Hard nos and the darkness choice are absolute; then length, then setting, then points for content notes. Box sets only join in for the longest length. `startHere: true` marks the books a new reader can start a series with.
-- `src/content/downloads/*.json`: free PDFs offered on book pages (`title`, `description`, `file`, `books`). The PDFs are in `public/downloads/`. **The GitHub project is public, so never put reader-only or code-locked files anywhere in it.** For a Kindle Unlimited book, keep free excerpts within Amazon's KDP Select sample limit.
+- `src/data/faq.json`: the "Ask Madison" questions on the About page. `src/lib/faq.ts` turns `*italics*`, `[words](link)` and `[Instagram]` (a footer link's name on its own) into HTML, and builds the FAQPage structured data. Never change a question's `anchor`: people link to it.
+- `public/_redirects`: short addresses such as `/faq/`. Only Cloudflare reads it, so test it with `npx wrangler dev`, not `npm run dev`.
+- `src/content/downloads/*.json`: free PDFs offered on book pages (`books`) and in series sections of the Books page (`series`, by series name). The PDFs are in `public/downloads/`. **The GitHub project is public, so never put reader-only or code-locked files anywhere in it.** For a Kindle Unlimited book, keep free excerpts within Amazon's KDP Select sample limit.
 - `_backup/`: the old free-text content notes, kept for reference. Not used by the site.
-- `.pages.yml`: Pages CMS forms. When adding a series, add it to **both** `src/data/series.json` and the `series` select options here.
+- `.pages.yml`: Pages CMS forms. When adding a series, add it to `src/data/series.json` **and** both `series` select options here (books and free downloads).
 - `public/images/covers/`: book covers.
 - `scripts/validate-*.mjs`, `tests/*.spec.mjs`, `.github/workflows/ci.yml`: the automated checks (the job is named `verify`).
 - Local preview: `npm run dev` (port 4321).

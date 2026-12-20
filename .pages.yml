@@ -237,14 +237,25 @@ content:
           extensions: [pdf]
       - name: books
         label: Show on these books' pages
-        description: Pick one or more books. With none picked, it doesn't show anywhere.
+        description: Pick any books whose own page should offer it.
         type: reference
         options:
           collection: books
           multiple: true
           label: '{title}'
           search: title
-      - { name: order, label: Position in list, type: number, default: 1, description: 'If a book has several downloads, 1 comes first.' }
+      - name: series
+        label: Show on these series
+        description: Shows it on the Books page, under the series description. With no books and no series picked, it doesn't show anywhere.
+        type: select
+        options:
+          multiple: true
+          values:
+            - The Benjaminites
+            - The Island Series
+            - The House Series
+            - The Disciplinary Diversion Series
+      - { name: order, label: Position in list, type: number, default: 1, description: 'If a book or series has several downloads, 1 comes first.' }
       - { name: hidden, label: Hide from the site, type: boolean, default: false, description: 'This hides the button. The PDF itself can still be opened by anyone who has its address.' }
 
   # ---------------------------------------------------------------- Tags
@@ -417,6 +428,7 @@ content:
       - { name: noMatchText, label: 'Text when nothing matches', type: string }
       - { name: standalonesHeading, label: Standalones heading, type: string }
       - { name: seriesLinkLabel, label: Series Amazon link text, type: string }
+      - { name: downloadsHeading, label: Free downloads heading (in a series), type: string, description: 'Shown above a series'' free PDFs. Leave blank to hide.' }
       - { name: boxSetEyebrow, label: Small label above box set titles, type: string }
       - { name: boxSetLinkLabel, label: Box set link text, type: string }
 
@@ -551,6 +563,56 @@ content:
       - { name: bio, label: Bio, type: text, description: Leave a blank line between paragraphs. }
       - { name: linksHeading, label: Links heading, type: string }
 
+  - name: faq
+    label: Ask Madison (FAQ)
+    icon: MessageQuestion
+    type: file
+    path: src/data/faq.json
+    fields:
+      - { name: heading, label: Heading, type: string }
+      - { name: intro, label: Intro line, type: string }
+      - { name: jumpLinkLabel, label: Link near the top of the About page, type: string, description: Leave blank to hide. }
+      - { name: openAllLabel, label: '"Open all" button', type: string, description: Leave blank to hide the button. }
+      - { name: closeAllLabel, label: '"Close all" button', type: string }
+      - name: groups
+        label: Groups of questions
+        description: Drag to change the order.
+        type: object
+        list:
+          collapsible: { collapsed: true, summary: '{heading}' }
+        fields:
+          - { name: heading, label: Group heading, type: string }
+          - name: questions
+            label: Questions
+            type: object
+            list:
+              collapsible: { collapsed: true, summary: '{index}. {question}' }
+            fields:
+              - { name: question, label: Question, type: string, required: true, description: 'Put *stars* around book titles for italics.' }
+              - name: answer
+                label: Answer
+                description: 'Put *stars* around book titles for italics. For a link, type [the words](/books/the-ritual/). To link to one of your social pages, type just its name in square brackets, like [Instagram]: it uses the link from Site-wide settings.'
+                type: text
+                required: true
+              - name: anchor
+                label: Link name
+                description: 'A short name for linking straight to this question. "paperbacks" gives madisonbarryauthor.com/about/#paperbacks. Every question needs a different one. Changing it later breaks links you have already shared.'
+                type: string
+                required: true
+                pattern:
+                  regex: '^[a-z0-9]+(-[a-z0-9]+)*$'
+                  message: Use small letters, numbers and hyphens only, with no spaces
+              - name: photos
+                label: Photos (optional)
+                description: 'Shown in a row under the answer, cropped square. Phone photos can have your location hidden inside them, and uploads are public, so ask Claude to add those.'
+                type: object
+                list:
+                  collapsible: { collapsed: true, summary: '{caption}' }
+                fields:
+                  - { name: image, label: Photo, type: image }
+                  - { name: caption, label: Name under the photo (optional), type: string }
+                  - { name: alt, label: Photo description for screen readers, type: string }
+
   - name: general
     label: Site-wide settings
     icon: Settings
@@ -576,6 +638,13 @@ content:
         list: true
         fields:
           - { name: label, label: Name, type: string }
+          - { name: url, label: Link, type: string }
+      - name: footerLinks
+        label: Links to your own pages (footer only)
+        type: object
+        list: true
+        fields:
+          - { name: label, label: Text, type: string }
           - { name: url, label: Link, type: string }
       - { name: footerNotice, label: Footer notice, type: string }
       - { name: copyrightName, label: Copyright name, type: string }
