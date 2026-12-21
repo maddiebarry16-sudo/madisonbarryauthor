@@ -1,0 +1,16 @@
+{
+  "title": "The House: A Timeline (Full-Series Spoilers)",
+  "description": "Spoiler warning: this gives away the ending of every House book, and Sophie’s Punishment too. Best saved until you’ve read them all. Twenty years of the House, 1997 to 2017, with each moment marked by the book that tells it. For readers 18+.",
+  "file": "/downloads/the-house-timeline.pdf",
+  "books": [
+    "src/content/books/pet-lucy.md",
+    "src/content/books/master-michael.md",
+    "src/content/books/slave-tara.md",
+    "src/content/books/master-james.md",
+    "src/content/books/pet-alicia.md",
+    "src/content/books/sir-leo.md",
+    "src/content/books/the-house-complete-series.md"
+  ],
+  "order": 1,
+  "hidden": false
+}
