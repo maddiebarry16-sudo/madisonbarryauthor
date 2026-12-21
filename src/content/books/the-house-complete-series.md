@@ -41,4 +41,4 @@ Somewhere in an industrial park in Los Angeles, behind a door that hides a myste
 
 Lucy comes to The House to fix what she thinks is broken in her. Michael comes looking for a woman who will truly be his. Tara has waited fifteen years for her Master to put her first. James thinks he can keep his two lives apart. Alicia finally finds a place where her fantasies aren’t something to be ashamed of. And Leo, who built The House, will do anything to keep it standing.
 
-Each of them tells their own story, and no two of them see The House quite the same way. T*he House: The Complete Series* collects all six books of The House Series, an erotic BDSM series about willing submission and the freedom of letting go. When you’ve finished, Sophie’s Punishment is where The House meets The Island.
+Each of them tells their own story, and no two of them see The House quite the same way. *The House: The Complete Series* collects all six books of The House Series, an erotic BDSM series about willing submission and the freedom of letting go. When you’ve finished, Sophie’s Punishment is where The House meets The Island.
