@@ -23,7 +23,7 @@ const featured = books
   .filter((b) => b.featured)
   .sort((a, b) => new Date(b.releaseDate || 0) - new Date(a.releaseDate || 0))[0];
 
-const pages = ['/', '/books/', '/about/', '/start-here/', ...books.map((b) => `/books/${b.slug}/`)];
+const pages = ['/', '/books/', '/about/', '/start-here/', '/freebies/', ...books.map((b) => `/books/${b.slug}/`)];
 
 /** Collects console errors, page errors and failed same-site requests. */
 function watch(page) {

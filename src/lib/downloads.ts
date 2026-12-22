@@ -22,3 +22,6 @@ export const getDownloads = (bookId: string) => pick((d) => d.books.includes(boo
 export const getSeriesDownloads = (series: string) => pick((d) => d.series.includes(series));
 
 export type Download = Awaited<ReturnType<typeof pick>>[number];
+
+/** Every download, in order, for the Freebies page. */
+export const getAllDownloads = () => pick(() => true);

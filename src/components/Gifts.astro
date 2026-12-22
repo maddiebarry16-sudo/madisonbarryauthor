@@ -1,0 +1,102 @@
+---
+// Locked gift cards. The answer is checked privately by worker/index.js, so it never appears in the page.
+import freebies from '../data/freebies.json';
+import labels from '../data/book-page.json';
+import GoesWith from './GoesWith.astro';
+import type { Book } from '../lib/books';
+import type { Gift } from '../lib/gifts';
+
+interface Props {
+  gifts: Gift[];
+  /** Give every visible book to add links to the books each gift goes with. */
+  books?: Book[];
+}
+const { gifts, books } = Astro.props;
+const texts = {
+  checking: freebies.checkingText || freebies.unlockButton,
+  wrong: freebies.wrongText,
+  unlocked: freebies.unlockedText,
+  notReady: freebies.notReadyText,
+  error: freebies.errorText,
+  download: labels.downloadButton || 'Download',
+};
+---
+
+<ul class="grid gap-5" data-gifts data-texts={JSON.stringify(texts)}>
+  {
+    gifts.map((g) => (
+      <li class="gift grid gap-5 rounded border border-gold/30 px-5 py-6 sm:grid-cols-[auto_1fr] sm:gap-7 sm:px-7" data-gift={g.id}>
+        <span class="lock grid h-16 w-16 place-items-center rounded-full border border-gold/40 text-gold sm:h-20 sm:w-20" aria-hidden="true">
+          <svg viewBox="0 0 24 24" class="h-8 w-8 sm:h-9 sm:w-9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+            <path class="shackle" d="M8 11V7a4 4 0 0 1 8 0v4" />
+            <rect x="5" y="11" width="14" height="10" rx="2" />
+            <path d="M12 15.2v2" />
+          </svg>
+        </span>
+        <div class="min-w-0">
+          <h3 class:list={["font-display text-cream-bright italic", books ? "text-2xl" : "text-xl"]}>{g.title}</h3>
+          {g.description && <p class="mt-1 font-body text-sm text-cream/80">{g.description}</p>}
+          {books && <GoesWith ids={g.books} books={books} />}
+          <form class="mt-5" data-folder={g.folder}>
+            <label for={`answer-${g.id}`} class="block font-body text-lg text-cream-bright">{g.question}</label>
+            <div class="mt-3 flex flex-col gap-3 sm:flex-row">
+              <input
+                id={`answer-${g.id}`}
+                name="answer"
+                type="text"
+                required
+                maxlength="60"
+                autocomplete="off"
+                autocapitalize="off"
+                spellcheck="false"
+                placeholder={freebies.answerPlaceholder}
+                aria-describedby={`status-${g.id}`}
+                class="w-full min-w-0 rounded-full border border-[#6b5a5a] bg-ink px-5 py-3 font-body text-base text-cream placeholder:text-muted focus:border-gold sm:max-w-xs"
+              />
+              <button type="submit" class="btn btn-primary shrink-0">{freebies.unlockButton}</button>
+            </div>
+          </form>
+          <p id={`status-${g.id}`} class="mt-3 font-body text-sm text-gold italic empty:hidden" role="status" tabindex="-1" data-status></p>
+          {g.hint && (
+            <p class="mt-1 font-body text-sm text-cream/80" data-hint hidden>
+              {freebies.hintLabel} {g.hint}
+            </p>
+          )}
+          <div class="mt-4 flex flex-wrap gap-3 empty:hidden" data-files></div>
+          {freebies.noScriptText && <noscript><p class="mt-3 font-body text-sm text-gold">{freebies.noScriptText}</p></noscript>}
+        </div>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .gift {
+    background: radial-gradient(circle at 0 0, rgb(122 16 34 / 0.45), transparent 60%), var(--color-ink-raised);
+  }
+  .lock {
+    background: rgb(12 10 11 / 0.6);
+    transition: box-shadow 0.6s, border-color 0.6s;
+  }
+  .shackle {
+    transform-origin: 16px 11px;
+    transition: transform 0.6s cubic-bezier(0.3, 1.4, 0.5, 1);
+  }
+  .gift[data-open] .lock {
+    border-color: var(--color-gold);
+    box-shadow: 0 0 35px rgb(201 162 126 / 0.45);
+  }
+  .gift[data-open] .shackle {
+    transform: rotate(22deg);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .lock,
+    .shackle {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  import '../scripts/gifts';
+</script>

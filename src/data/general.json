@@ -18,6 +18,10 @@
       "url": "/books/"
     },
     {
+      "label": "Freebies",
+      "url": "/freebies/"
+    },
+    {
       "label": "About",
       "url": "/about/"
     }

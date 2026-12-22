@@ -79,9 +79,26 @@ const downloads = defineCollection({
   }),
 });
 
+// Reader gifts, opened by answering a question. Everything here is public, so the answer and the file must NOT be here:
+// they live in private Cloudflare storage, in <folder>/<answer>/. See worker/index.js.
+const gifts = defineCollection({
+  loader: glob({ pattern: '*.json', base: './src/content/gifts' }),
+  schema: z.object({
+    title: z.string().min(1),
+    description: optionalString,
+    question: z.string().min(1),
+    hint: optionalString,
+    folder: z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/),
+    books: refs,
+    order: z.preprocess((v) => (v === '' || v === null ? undefined : v), z.coerce.number().default(99)),
+    hidden: z.boolean().default(false),
+  }),
+});
+
 export const collections = {
   books,
   downloads,
+  gifts,
   contentWarnings: tagList('content-warnings'),
   contentNotes: tagList('content-notes'),
   settings: tagList('settings'),

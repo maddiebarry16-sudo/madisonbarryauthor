@@ -10,6 +10,9 @@ import labels from '../../data/book-page.json';
 import { getBooks, firstParagraph, type Book } from '../../lib/books';
 import Downloads from '../../components/Downloads.astro';
 import { getDownloads } from '../../lib/downloads';
+import Gifts from '../../components/Gifts.astro';
+import freebies from '../../data/freebies.json';
+import { getGifts } from '../../lib/gifts';
 import { bookTags, fill, getTags, lengthLine } from '../../lib/tags';
 
 export async function getStaticPaths() {
@@ -44,6 +47,7 @@ const warningGroups = [
 ];
 const hasWarnings = warningGroups.some((g) => g.tags.length);
 const downloads = await getDownloads(book.id);
+const gifts = await getGifts(book.id);
 const released = d.releaseDate?.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
 ---
 
@@ -126,6 +130,15 @@ const released = d.releaseDate?.toLocaleDateString('en-US', { year: 'numeric', m
             <section class="mt-12" data-downloads>
               {labels.downloadsHeading && <h2 class="mb-4 font-display text-2xl italic">{labels.downloadsHeading}</h2>}
               <Downloads downloads={downloads} />
+            </section>
+          )
+        }
+
+        {
+          gifts.length > 0 && (
+            <section class="mt-12">
+              {freebies.bookPageGiftHeading && <h2 class="mb-4 font-display text-2xl italic">{freebies.bookPageGiftHeading}</h2>}
+              <Gifts gifts={gifts} />
             </section>
           )
         }
