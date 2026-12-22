@@ -229,7 +229,7 @@ content:
       - { name: description, label: Short description (optional), type: string, description: 'One or two lines shown under the title.' }
       - name: file
         label: PDF
-        description: 'PDF only, under 25 MB. Anyone can download it, and everything uploaded here is public. Do not use this for reader-only bonuses.'
+        description: 'PDF only, under 25 MB. Anyone can download it, and everything uploaded here is public. For something readers unlock with a question, use Reader gifts instead.'
         type: file
         required: true
         options:
@@ -237,7 +237,7 @@ content:
           extensions: [pdf]
       - name: books
         label: Show on these books' pages
-        description: Pick any books whose own page should offer it.
+        description: Pick any books whose own page should offer it. It always shows on the Freebies page too.
         type: reference
         options:
           collection: books
@@ -246,7 +246,7 @@ content:
           search: title
       - name: series
         label: Show on these series
-        description: Shows it on the Books page, under the series description. With no books and no series picked, it doesn't show anywhere.
+        description: Shows it on the Books page, under the series description.
         type: select
         options:
           multiple: true
@@ -257,6 +257,49 @@ content:
             - The Disciplinary Diversion Series
       - { name: order, label: Position in list, type: number, default: 1, description: 'If a book or series has several downloads, 1 comes first.' }
       - { name: hidden, label: Hide from the site, type: boolean, default: false, description: 'This hides the button. The PDF itself can still be opened by anyone who has its address.' }
+
+  # ---------------------------------------------------------------- Reader gifts
+  - name: gifts
+    label: Reader gifts
+    icon: Gift
+    type: collection
+    path: src/content/gifts
+    format: json
+    filename: '{primary}.json'
+    create:
+      label: Add a gift
+    view:
+      fields: [title, hidden]
+      primary: title
+      sort: [title, order]
+      search: [title]
+      default:
+        sort: title
+        order: asc
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - { name: description, label: Short description (optional), type: string, description: 'One or two lines shown under the title. Everyone can see this, even before unlocking.' }
+      - { name: question, label: Question, type: string, required: true, description: 'Something a reader of the book would know. Everyone can see it, so watch for spoilers. Do NOT write the answer anywhere on this form, because everything here is public.' }
+      - { name: hint, label: Hint (optional), type: string, description: Shown after a wrong answer. }
+      - name: folder
+        label: Gift folder name
+        description: 'The name of this gift''s folder in Cloudflare storage. Inside it, make a folder named with the answer, and put the file in there. For more than one right answer, separate them with commas in the folder name.'
+        type: string
+        required: true
+        pattern:
+          regex: '^[a-z0-9]+(-[a-z0-9]+)*$'
+          message: Use small letters, numbers and hyphens only, with no spaces
+      - name: books
+        label: Show on these books' pages
+        description: Pick any books whose own page should offer it. It always shows on the Freebies page too.
+        type: reference
+        options:
+          collection: books
+          multiple: true
+          label: '{title}'
+          search: title
+      - { name: order, label: Position in list, type: number, default: 1, description: 1 comes first. }
+      - { name: hidden, label: Hide from the site, type: boolean, default: false }
 
   # ---------------------------------------------------------------- Tags
   - name: content-warnings
@@ -549,6 +592,32 @@ content:
       - { name: boxSetPromoHeading, label: '"Also available in" heading (on books that are part of a box set)', type: string }
       - { name: boxSetPromoLinkLabel, label: Box set link text, type: string }
       - { name: booksInBoxSetHeading, label: '"Books in this box set" heading (on box set pages)', type: string }
+
+  - name: freebies
+    label: Freebies page
+    icon: Gift
+    type: file
+    path: src/data/freebies.json
+    fields:
+      - { name: seoTitle, label: Browser tab title, type: string }
+      - { name: heading, label: Heading, type: string, required: true }
+      - { name: intro, label: Intro, type: text }
+      - { name: freeHeading, label: Free downloads heading, type: string }
+      - { name: freeIntro, label: Free downloads intro, type: text }
+      - { name: giftsHeading, label: Reader gifts heading, type: string }
+      - { name: giftsIntro, label: Reader gifts intro, type: text }
+      - { name: goesWithLabel, label: '"Goes with" text (before the book names)', type: string }
+      - { name: otherHeading, label: Heading for freebies that aren't part of a series, type: string }
+      - { name: bookPageGiftHeading, label: Reader gifts heading on book pages, type: string }
+      - { name: answerPlaceholder, label: Grey text in the answer box, type: string }
+      - { name: unlockButton, label: Unlock button text, type: string, required: true }
+      - { name: checkingText, label: Button text while checking, type: string }
+      - { name: hintLabel, label: Word before a hint, type: string }
+      - { name: wrongText, label: Message for a wrong answer, type: string, required: true }
+      - { name: unlockedText, label: Message for a right answer, type: string, required: true }
+      - { name: notReadyText, label: Message when a gift has no file yet, type: string, required: true }
+      - { name: errorText, label: Message when something goes wrong, type: string, required: true }
+      - { name: noScriptText, label: Message for browsers without JavaScript, type: string }
 
   - name: about
     label: About page

@@ -1,0 +1,28 @@
+---
+// "Goes with: Pet Lucy, Master Michael". A long list from one series becomes a link to that series.
+import freebies from '../data/freebies.json';
+import { bookUrl, groupBySeries, slugify, type Book } from '../lib/books';
+
+interface Props {
+  /** Ids of the books it goes with. */
+  ids: string[];
+  /** Every visible book. */
+  books: Book[];
+}
+const { ids, books } = Astro.props;
+const mine = books.filter((b) => ids.includes(b.id));
+const names = new Set(mine.map((b) => b.data.series));
+const series = mine.length > 3 && names.size === 1 && groupBySeries(books).groups.find((g) => names.has(g.name));
+const links = series ? [{ href: `/books/#${slugify(series.name)}`, text: series.name }] : mine.map((b) => ({ href: bookUrl(b), text: b.data.title }));
+---
+
+{
+  links.length > 0 && (
+    <p class="mt-2 font-body text-sm text-muted" data-goes-with>
+      {freebies.goesWithLabel}{' '}
+      {links.map((l, i) => (
+        <Fragment>{i > 0 && ', '}<a href={l.href} class="text-gold italic underline decoration-gold/40 underline-offset-2 hover:text-cream">{l.text}</a></Fragment>
+      ))}
+    </p>
+  )
+}

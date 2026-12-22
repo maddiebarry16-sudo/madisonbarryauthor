@@ -1,30 +1,55 @@
 ---
-// Free PDF cards, used on book pages and in series sections.
+// Free PDF cards, used on book pages, in series sections, and on the Freebies page.
 import labels from '../data/book-page.json';
+import BookCover from './BookCover.astro';
+import GoesWith from './GoesWith.astro';
+import type { Book } from '../lib/books';
 import type { Download } from '../lib/downloads';
 
 interface Props {
   downloads: Download[];
   /** Puts cards next to each other on wider screens. */
   sideBySide?: boolean;
+  /** Give every visible book to add a cover and links to the books each download goes with. */
+  books?: Book[];
 }
-const { downloads, sideBySide = false } = Astro.props;
+const { downloads, sideBySide = false, books } = Astro.props;
 const button = labels.downloadButton || 'Download';
+const coverFor = (f: Download) => books?.find((b) => f.books.includes(b.id));
+const Title = books ? 'h4' : 'h3';
 ---
 
 <ul class:list={['grid gap-4', sideBySide && downloads.length > 1 && 'md:grid-cols-2']}>
   {
-    downloads.map((f) => (
-      <li class="flex flex-col items-start gap-4 rounded border border-line bg-ink-raised px-5 py-5 sm:flex-row sm:items-center sm:justify-between" data-download={f.id}>
-        <div>
-          <h3 class="font-display text-xl text-cream-bright italic">{f.title}</h3>
-          {f.description && <p class="mt-1 font-body text-sm text-cream/80">{f.description}</p>}
-          {labels.downloadInfo && <p class="mt-2 font-body text-xs text-muted">{labels.downloadInfo.replace('{size}', f.size)}</p>}
-        </div>
-        <a href={encodeURI(decodeURI(f.file))} download class="btn btn-ghost shrink-0" aria-label={`${button}: ${f.title}`}>
-          {button}
-        </a>
-      </li>
-    ))
+    downloads.map((f) => {
+      const cover = coverFor(f);
+      return (
+        <li
+          class:list={[
+            'rounded border border-line bg-ink-raised px-5 py-5',
+            cover ? 'grid grid-cols-[80px_1fr] items-start gap-5 sm:grid-cols-[100px_1fr]' : 'flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between',
+          ]}
+          data-download={f.id}
+        >
+          {cover && <BookCover title={cover.data.title} cover={cover.data.cover} alt={cover.data.coverAlt} />}
+          <div>
+            <Title class="font-display text-xl text-cream-bright italic">{f.title}</Title>
+            {f.description && <p class="mt-1 font-body text-sm text-cream/80">{f.description}</p>}
+            {books && <GoesWith ids={f.books} books={books} />}
+            {labels.downloadInfo && <p class="mt-2 font-body text-xs text-muted">{labels.downloadInfo.replace('{size}', f.size)}</p>}
+            {cover && (
+              <a href={encodeURI(decodeURI(f.file))} download class="btn btn-ghost mt-4" aria-label={`${button}: ${f.title}`} data-download-button>
+                {button}
+              </a>
+            )}
+          </div>
+          {!cover && (
+            <a href={encodeURI(decodeURI(f.file))} download class="btn btn-ghost shrink-0" aria-label={`${button}: ${f.title}`} data-download-button>
+              {button}
+            </a>
+          )}
+        </li>
+      );
+    })
   }
 </ul>

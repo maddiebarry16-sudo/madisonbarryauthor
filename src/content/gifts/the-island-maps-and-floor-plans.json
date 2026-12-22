@@ -1,0 +1,21 @@
+{
+  "title": "The Island: Maps and Floor Plans",
+  "description": "Find your way around the resort. For readers 18+.",
+  "question": "What city is Amy from?",
+  "hint": "",
+  "folder": "island-maps",
+  "books": [
+    "src/content/books/amys-year.md",
+    "src/content/books/amys-choice.md",
+    "src/content/books/amys-island.md",
+    "src/content/books/amys-nightmare.md",
+    "src/content/books/alexs-revenge.md",
+    "src/content/books/conrads-betrayal.md",
+    "src/content/books/sophies-punishment.md",
+    "src/content/books/stories-from-the-island.md",
+    "src/content/books/the-island.md",
+    "src/content/books/the-island-trilogy.md"
+  ],
+  "order": 1,
+  "hidden": false
+}
