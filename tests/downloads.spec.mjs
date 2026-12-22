@@ -44,6 +44,7 @@ const places = [
   ...series
     .filter((s) => books.some((b) => b.series === s.name))
     .map((s) => ({ name: s.name, url: '/books/', items: inSeries(s.name) })),
+  { name: 'Freebies page', url: '/freebies/', items: downloads.filter((d) => !d.hidden) },
 ].filter((p) => p.items.length);
 
 for (const { name, url, items } of places) {
@@ -53,7 +54,7 @@ for (const { name, url, items } of places) {
       const card = page.locator(`[data-download="${d.id}"]`);
       await expect(card.getByRole('heading')).toHaveText(d.title);
       if (d.description) await expect(card).toContainText(d.description);
-      const button = card.getByRole('link');
+      const button = card.locator('[data-download-button]');
       await expect(button).toHaveText(labels.downloadButton);
       const [download] = await Promise.all([page.waitForEvent('download'), button.click()]);
       const original = fs.readFileSync(path.join('public', decodeURIComponent(d.file)));

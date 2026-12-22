@@ -126,7 +126,30 @@ for (const { file, d } of downloads) {
   if (!/^\/downloads\/.+\.pdf$/i.test(d.file ?? '')) errors.push(`${rel(file)}: the download has no PDF picked`);
   for (const b of d.books ?? []) if (!allBookIds.has(refId(b))) errors.push(`${rel(file)}: is set to show on a book that doesn't exist: ${b}`);
   for (const s of d.series ?? []) if (!seriesNames.has(s)) errors.push(`${rel(file)}: is set to show on a series that doesn't exist: ${s}`);
-  if (!d.hidden && !(d.books ?? []).length && !(d.series ?? []).length) warnings.push(`${rel(file)}: "${d.title}" has no books or series picked, so it doesn't show anywhere`);
+  if (!d.hidden && !(d.books ?? []).length && !(d.series ?? []).length) warnings.push(`${rel(file)}: "${d.title}" has no books or series picked, so it only shows on the Freebies page`);
+}
+
+// ---------- Reader gifts
+const giftsDir = path.join(root, 'src/content/gifts');
+const gifts = [];
+const giftFolders = new Map();
+for (const f of fs.existsSync(giftsDir) ? fs.readdirSync(giftsDir).filter((f) => f.endsWith('.json')) : []) {
+  const file = path.join(giftsDir, f);
+  const where = rel(file);
+  try {
+    const g = JSON.parse(fs.readFileSync(file, 'utf8'));
+    gifts.push({ file, g });
+    if (!g.title) errors.push(`${where}: the gift has no title`);
+    if (!g.question) errors.push(`${where}: the gift has no question`);
+    if ('answer' in g) errors.push(`${where}: has the answer in it. This project is public, so the answer belongs only in Cloudflare storage`);
+    if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(g.folder ?? '')) errors.push(`${where}: needs a gift folder name made of small letters, numbers and hyphens`);
+    else if (giftFolders.has(g.folder)) errors.push(`${where}: the gift folder "${g.folder}" is already used by ${giftFolders.get(g.folder)}`);
+    giftFolders.set(g.folder, where);
+    for (const b of g.books ?? []) if (!allBookIds.has(refId(b))) errors.push(`${where}: is set to show on a book that doesn't exist: ${b}`);
+    if (!g.hidden && !(g.books ?? []).length) warnings.push(`${where}: "${g.title}" has no books picked, so it only shows on the Freebies page`);
+  } catch (e) {
+    errors.push(`${where} is not valid JSON: ${e.message}`);
+  }
 }
 
 // ---------- FAQ
@@ -191,7 +214,7 @@ for (const file of filesIn(path.join(root, 'public'))) {
 // ---------- Report
 for (const w of warnings) console.warn(`⚠  ${w}`);
 for (const e of errors) console.error(`✖  ${e}`);
-console.log(`\nChecked ${Object.keys(data).length} data files, ${books.length} books, ${downloads.length} downloads, ${mediaRefs.length} image and file references.`);
+console.log(`\nChecked ${Object.keys(data).length} data files, ${books.length} books, ${downloads.length} downloads, ${gifts.length} gifts, ${mediaRefs.length} image and file references.`);
 if (errors.length) {
   console.error(`${errors.length} problem(s) must be fixed before publishing.`);
   process.exit(1);
