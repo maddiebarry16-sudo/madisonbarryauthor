@@ -9,7 +9,7 @@ Replace the Wix site at madisonbarryauthor.com with a fast, $0/month static site
 | Page | Contents |
 |---|---|
 | **Home** | Big "Out Now" feature for **The Ritual** (Book 1 of *The Benjaminites*): cover, teaser, buy buttons. Then series/recent books as a cover grid, a short "Meet Madison" teaser, and the adults-only notice. |
-| **Books** | Full catalog (20+ titles), grouped by series with reading order, then standalones. Sort by title, length or newest. Filter by series, length, setting, content notes, and "Hide books with". |
+| **Books** | Full catalog (20+ titles), grouped by series with reading order, then standalone novels, then short stories (split by word count). Sort by title, length or newest. Filter by series, length, setting, content notes, and "Hide books with". |
 | **Start Here** | A five-question game that suggests a book from its tags and length. |
 | **Book page (one per book)** | Cover (portrait, never cropped), title, series badge ("Book 3 of The Island Series"), status badges (Out Now / New / Kindle Unlimited), blurb, "Before you read" (length, setting, and content warnings and notes behind a button), buy buttons for any number of stores. |
 | **Freebies** | Every free download, grouped by series, then gifts for readers, which open when the reader answers a question from the book. Both also show on their books' pages. |
@@ -24,7 +24,7 @@ Not included in v1: newsletter, events, contact form, blog. Any of these can be 
 - The House Series (six books plus the complete collection)
 - The Disciplinary Diversion Series (Kindle-exclusive shorts)
 - Competing for Master (Kindle-exclusive short story series)
-- Standalones: The Millionaire's Shackles, Cori's Submission, The Blue Room, Sold to the Ursans, In the Billionaire's Playroom
+- Standalones: The Millionaire's Shackles, Cori's Submission, The Blue Room, Sold to the Ursans, In the Billionaire's Playroom. *Punished by the Priest* added December 2026.
 
 ## Stores
 Each book gets its own list of buy links. Some books are Kindle-exclusive (Amazon + KU badge). Others are wide: Amazon, Apple Books, B&N, Kobo, Smashwords, and others.
