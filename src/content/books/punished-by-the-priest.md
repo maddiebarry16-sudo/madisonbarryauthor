@@ -29,7 +29,10 @@ contentNotes:
   - src/content/tags/content-notes/virginity-first-time.json
 settings:
   - src/content/tags/settings/contemporary.json
-retailers: []
+retailers:
+  - store: "Amazon (Kindle)"
+    label: ""
+    url: "https://a.co/d/0ghrY2cn"
 ---
 
 When drugs are found in 18-year-old Eve's dorm room, the school headmaster, Father Kendall, offers her a way to avoid being expelled and possibly arrested. Submit herself to him for punishment, he tells her, and any wrongdoing will disappear, and she can continue on to graduation. But Eve is innocent, and she doesn't understand why he doesn't believe her. Left with no options, she agrees.
