@@ -1,5 +1,6 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 import seriesData from '../data/series.json';
+import lengths from '../data/lengths.json';
 
 export type Book = CollectionEntry<'books'>;
 
@@ -29,6 +30,7 @@ export function inSeries(book: Book) {
  * Series in the order listed in series.json, each with its (visible) books.
  * A series with only one book so far is shown among the standalones instead
  * (its cards still show the series line), until the next book arrives.
+ * Standalones are split by word count (novelMinWords in lengths.json); with no word count, a book counts as a novel.
  */
 export function groupBySeries(books: Book[]) {
   const all = seriesData.series.map((s) => {
@@ -37,8 +39,9 @@ export function groupBySeries(books: Book[]) {
   });
   const groups = all.filter((g) => g.books.length >= MIN_SERIES_BOOKS);
   const inGroups = new Set(groups.flatMap((g) => [...g.books, ...g.boxSets]));
-  const standalones = books.filter((b) => !inGroups.has(b));
-  return { groups, standalones };
+  const others = books.filter((b) => !inGroups.has(b));
+  const isShort = (b: Book) => (b.data.wordCount ?? Infinity) < lengths.novelMinWords;
+  return { groups, novels: others.filter((b) => !isShort(b)), shortStories: others.filter(isShort) };
 }
 
 /** The book featured on the home page: a featured book, newest release first. */

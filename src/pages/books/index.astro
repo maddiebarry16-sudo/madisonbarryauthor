@@ -10,10 +10,15 @@ import { getSeriesDownloads } from '../../lib/downloads';
 import { bookTags, getTags, lengthLabels, lengthOf, tokens } from '../../lib/tags';
 
 const books = await getBooks();
-const { groups, standalones } = groupBySeries(books);
+const { groups, novels, shortStories } = groupBySeries(books);
 const sections = [
   ...(await Promise.all(groups.map(async (g) => ({ id: slugify(g.name), name: g.name, description: g.description, note: g.readingNote, url: g.seriesUrl, books: g.books, boxSets: g.boxSets, downloads: await getSeriesDownloads(g.name) })))),
-  ...(standalones.length ? [{ id: 'standalones', name: page.standalonesHeading, description: '', note: '', url: '', books: standalones, boxSets: [] as typeof standalones, downloads: [] }] : []),
+  ...[
+    { id: 'standalones', name: page.standalonesHeading, books: novels },
+    { id: 'short-stories', name: page.shortStoriesHeading, books: shortStories },
+  ]
+    .filter((s) => s.books.length)
+    .map((s) => ({ ...s, description: '', note: '', url: '', boxSets: [] as Book[], downloads: [] })),
 ];
 const tags = await getTags();
 
@@ -138,7 +143,7 @@ const cardWidth = 'w-[calc(50%-12px)] sm:w-[calc(33.333%-16px)] md:w-[calc(25%-1
             <div class="mt-10 flex flex-wrap justify-center gap-6">
               {s.books.map((b) => (
                 <div class={cardWidth} {...facts(b, s.id)}>
-                  <BookCard book={b} showSeries={s.id === 'standalones'} />
+                  <BookCard book={b} showSeries={s.id === 'standalones' || s.id === 'short-stories'} />
                 </div>
               ))}
             </div>

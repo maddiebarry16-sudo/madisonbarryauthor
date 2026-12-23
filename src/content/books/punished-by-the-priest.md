@@ -2,7 +2,7 @@
 title: "Punished by the Priest"
 tagline: ""
 series: "Standalone"
-seriesOrder: 11
+seriesOrder: 1
 seriesLabel: ""
 cover: "/images/covers/punished-by-the-priest.jpg"
 coverAlt: ""

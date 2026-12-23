@@ -169,3 +169,23 @@ test('unknown pages show the custom 404 page', async ({ page }) => {
   expect(res?.status()).toBe(404);
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(general.notFoundHeading);
 });
+
+test('books outside a series are split into novels and short stories by word count', async ({ page }) => {
+  const { novelMinWords } = readJson('lengths.json');
+  const text = readJson('books-page.json');
+  const own = series.filter((s) => books.filter((b) => b.series === s.name && !b.boxSet).length >= 2).map((s) => s.name);
+  const others = books.filter((b) => !own.includes(b.series));
+  const isShort = (b) => b.wordCount && b.wordCount < novelMinWords;
+  await page.goto('/books/');
+  for (const [id, heading, list] of [
+    ['standalones', text.standalonesHeading, others.filter((b) => !isShort(b))],
+    ['short-stories', text.shortStoriesHeading, others.filter(isShort)],
+  ]) {
+    const section = page.locator(`[data-section="${id}"]`);
+    await expect(section).toHaveCount(list.length ? 1 : 0);
+    if (!list.length) continue;
+    await expect(section.getByRole('heading', { level: 2 })).toHaveText(heading);
+    const shown = await section.locator('[data-item]').evaluateAll((els) => els.map((e) => e.dataset.item));
+    expect(shown.sort()).toEqual(list.map((b) => b.slug).sort());
+  }
+});

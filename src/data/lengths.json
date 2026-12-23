@@ -1,5 +1,6 @@
 {
   "wordsPerPage": 275,
+  "novelMinWords": 40000,
   "labels": [
     {
       "id": "snack",

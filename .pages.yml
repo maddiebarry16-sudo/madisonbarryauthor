@@ -72,7 +72,7 @@ content:
             - The Disciplinary Diversion Series
       - name: seriesOrder
         label: Position in list
-        description: Books are sorted by this number within their series (1 first). Standalones use it too.
+        description: Books are sorted by this number within their series (1 first). Standalone novels and short stories are each sorted by it too.
         type: number
         default: 1
       - name: seriesLabel
@@ -332,7 +332,7 @@ content:
             - 'BDSM intensity'
             - 'Violence and danger'
             - 'Abuse and trauma'
-            - 'Relationships'
+            - 'Relationship dynamics'
             - 'Pregnancy and loss'
             - 'Mental health and addiction'
 
@@ -410,6 +410,7 @@ content:
     path: src/data/lengths.json
     fields:
       - { name: wordsPerPage, label: Words per ebook page, type: number, required: true }
+      - { name: novelMinWords, label: Words needed to count as a novel, type: number, required: true, description: 'Books that are not in a series go under "Standalone novels" from this many words, and under "Short stories" below it.' }
       - name: labels
         label: Length labels
         description: A book gets the label with the highest "from" number it reaches.
@@ -433,7 +434,8 @@ content:
       - { name: heroMoreLabel, label: '"Read more" link text', type: string }
       - { name: seriesHeading, label: Series section heading, type: string }
       - { name: seriesLinkLabel, label: '"See the whole series" link text', type: string }
-      - { name: standalonesHeading, label: Standalones heading, type: string }
+      - { name: standalonesHeading, label: Standalone novels heading, type: string }
+      - { name: shortStoriesHeading, label: Short stories heading, type: string }
       - { name: aboutHeading, label: About box heading, type: string }
       - { name: aboutText, label: About box text, type: text }
       - { name: aboutButton, label: About box button text, type: string }
@@ -469,7 +471,8 @@ content:
       - { name: matchText, label: 'Number of matching books', type: string }
       - { name: clearLabel, label: 'Clear button', type: string }
       - { name: noMatchText, label: 'Text when nothing matches', type: string }
-      - { name: standalonesHeading, label: Standalones heading, type: string }
+      - { name: standalonesHeading, label: Standalone novels heading, type: string }
+      - { name: shortStoriesHeading, label: Short stories heading, type: string }
       - { name: seriesLinkLabel, label: Series Amazon link text, type: string }
       - { name: downloadsHeading, label: Free downloads heading (in a series), type: string, description: 'Shown above a series'' free PDFs. Leave blank to hide.' }
       - { name: boxSetEyebrow, label: Small label above box set titles, type: string }

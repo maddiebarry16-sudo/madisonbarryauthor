@@ -1,8 +1,9 @@
 {
   "seoTitle": "Books",
   "heading": "The Books",
-  "intro": "Every series in suggested reading order, plus standalones and short stories.",
-  "standalonesHeading": "Standalones & short stories",
+  "intro": "Every series in suggested reading order, plus standalone novels and short stories.",
+  "standalonesHeading": "Standalone novels",
+  "shortStoriesHeading": "Short stories & novellas",
   "seriesLinkLabel": "Series page on Amazon",
   "downloadsHeading": "Free extras",
   "boxSetEyebrow": "Box set",
