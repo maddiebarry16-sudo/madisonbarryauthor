@@ -13,17 +13,22 @@ releaseDate: 2018-08-09
 hidden: false
 wordCount: 20600
 contentWarnings:
+  - src/content/tags/content-warnings/strong-bdsm-sadomasochism.json
+  - src/content/tags/content-warnings/humiliation.json
+  - src/content/tags/content-warnings/nonconsent.json
   - src/content/tags/content-warnings/punishment.json
   - src/content/tags/content-warnings/dubious-consent.json
   - src/content/tags/content-warnings/emotional-abuse-or-manipulation.json
   - src/content/tags/content-warnings/religious-coercion-or-trauma.json
   - src/content/tags/content-warnings/large-age-gap.json
 contentNotes:
+  - src/content/tags/content-notes/anal-sex.json
+  - src/content/tags/content-notes/bondage-and-restraints.json
+  - src/content/tags/content-notes/enema.json
   - src/content/tags/content-notes/spanking-caning-or-other-impact-play.json
   - src/content/tags/content-notes/virginity-first-time.json
 settings:
   - src/content/tags/settings/contemporary.json
-  - src/content/tags/settings/forbidden-love.json
 retailers: []
 ---
 
