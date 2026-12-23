@@ -9,7 +9,11 @@ import { getBooks, getFeatured, groupBySeries, bookUrl, firstParagraph, slugify 
 
 const books = await getBooks();
 const featured = getFeatured(books);
-const { groups, standalones } = groupBySeries(books.filter((b) => b !== featured));
+const { groups, novels, shortStories } = groupBySeries(books.filter((b) => b !== featured));
+const others = [
+  { id: 'standalones', heading: home.standalonesHeading, books: novels },
+  { id: 'short-stories', heading: home.shortStoriesHeading, books: shortStories },
+].filter((s) => s.books.length);
 const teaser = home.heroTeaser || (featured ? firstParagraph(featured.body) : '');
 ---
 
@@ -70,20 +74,20 @@ const teaser = home.heroTeaser || (featured ? firstParagraph(featured.body) : ''
     }
 
     {
-      standalones.length > 0 && (
-        <section aria-labelledby="standalones">
+      others.map((s) => (
+        <section aria-labelledby={s.id}>
           <div class="mb-8 border-b border-line pb-3">
-            <h3 id="standalones" class="font-display text-2xl text-cream-bright italic">
-              {home.standalonesHeading}
+            <h3 id={s.id} class="font-display text-2xl text-cream-bright italic">
+              {s.heading}
             </h3>
           </div>
           <div class="grid grid-cols-3 gap-4 sm:gap-6 md:grid-cols-6">
-            {standalones.map((b) => (
+            {s.books.map((b) => (
               <BookCard book={b} showSeries />
             ))}
           </div>
         </section>
-      )
+      ))
     }
 
     {
