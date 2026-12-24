@@ -72,6 +72,8 @@ const downloads = defineCollection({
     title: z.string().min(1),
     description: optionalString,
     file: z.string().startsWith('/downloads/'),
+    // True when the PDF is the whole book, not an extra: its book page offers it in place of buy links.
+    fullBook: z.boolean().default(false),
     books: refs,
     series: z.array(z.string()).nullish().transform((v) => v ?? []),
     order: z.preprocess((v) => (v === '' || v === null ? undefined : v), z.coerce.number().default(99)),

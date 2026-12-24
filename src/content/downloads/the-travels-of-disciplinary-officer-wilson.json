@@ -1,0 +1,11 @@
+{
+  "title": "The Travels of Disciplinary Officer Wilson",
+  "description": "Four dark, dystopian stories about a man who travels from town to town punishing women who break the rules, told by both him and the women. Contains nonconsent and harsh punishment. For readers 18+.",
+  "file": "/downloads/the-travels-of-disciplinary-officer-wilson.pdf",
+  "fullBook": true,
+  "books": [
+    "src/content/books/the-travels-of-disciplinary-officer-wilson.md"
+  ],
+  "order": 1,
+  "hidden": false
+}

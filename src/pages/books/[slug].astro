@@ -46,12 +46,16 @@ const warningGroups = [
   { id: 'notes', heading: labels.contentNotesHeading, tags: tags.notes },
 ];
 const hasWarnings = warningGroups.some((g) => g.tags.length);
-const downloads = await getDownloads(book.id);
+const allDownloads = await getDownloads(book.id);
+// The whole book as a free download takes the place of missing buy links.
+const fullBook = allDownloads.filter((f) => f.fullBook);
+const downloads = allDownloads.filter((f) => !f.fullBook);
+const showBuy = d.retailers.length > 0 || !fullBook.length;
 const gifts = await getGifts(book.id);
 const released = d.releaseDate?.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
 ---
 
-<Layout title={d.title} description={firstParagraph(book.body)} image={d.cover || undefined}>
+<Layout title={d.title} description={fullBook[0]?.description || firstParagraph(book.body)} image={d.cover || undefined}>
   <article class="candle-glow">
     <div class="mx-auto grid max-w-6xl items-start gap-10 px-6 pt-10 pb-16 md:grid-cols-[minmax(240px,380px)_1fr] md:gap-14">
       <div class="mx-auto w-full max-w-[300px] md:sticky md:top-8 md:max-w-none" data-reveal>
@@ -113,7 +117,16 @@ const released = d.releaseDate?.toLocaleDateString('en-US', { year: 'numeric', m
           </p>
         )}
 
-        <div class="mt-10">
+        {
+          fullBook.length > 0 && (
+            <section class="mt-10" data-full-book>
+              {labels.fullBookHeading && <h2 class="mb-4 font-display text-2xl italic">{labels.fullBookHeading}</h2>}
+              <Downloads downloads={fullBook} primary />
+            </section>
+          )
+        }
+
+        {showBuy && <div class="mt-10" data-buy>
           {labels.buyHeading && <h2 class="mb-4 font-display text-2xl italic">{labels.buyHeading}</h2>}
           <BuyButtons retailers={d.retailers} emptyText={labels.noLinksText} />
           {reviewParts && (
@@ -123,7 +136,7 @@ const released = d.releaseDate?.toLocaleDateString('en-US', { year: 'numeric', m
               {reviewParts[3]}
             </p>
           )}
-        </div>
+        </div>}
 
         {
           downloads.length > 0 && (
