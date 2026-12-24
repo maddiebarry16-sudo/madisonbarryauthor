@@ -12,7 +12,7 @@ Replace the Wix site at madisonbarryauthor.com with a fast, $0/month static site
 | **Books** | Full catalog (20+ titles), grouped by series with reading order, then standalone novels, then short stories (split by word count). Sort by title, length or newest. Filter by series, length, setting, content notes, and "Hide books with". |
 | **Start Here** | A five-question game that suggests a book from its tags and length. |
 | **Book page (one per book)** | Cover (portrait, never cropped), title, series badge ("Book 3 of The Island Series"), status badges (Out Now / New / Kindle Unlimited), blurb, "Before you read" (length, setting, and content warnings and notes behind a button), buy buttons for any number of stores. |
-| **Freebies** | Every free download, grouped by series, then gifts for readers, which open when the reader answers a question from the book. Both also show on their books' pages. |
+| **Freebies** | Every free download (whole books first, then extras grouped by series), then gifts for readers, which open when the reader answers a question from the book. Both also show on their books' pages. |
 | **About** | Bio, author photo, links to Amazon author page, Goodreads, Facebook, Instagram, TikTok, Medium, Literotica. Below that, "Ask Madison": the FAQ, at `/about/#faq` (short address `/faq/`). |
 | **Footer (every page)** | Social and reading links, FAQ link, adults-only notice. |
 

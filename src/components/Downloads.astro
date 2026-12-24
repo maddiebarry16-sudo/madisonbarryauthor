@@ -1,21 +1,25 @@
 ---
 // Free PDF cards, used on book pages, in series sections, and on the Freebies page.
 import labels from '../data/book-page.json';
+import freebies from '../data/freebies.json';
 import BookCover from './BookCover.astro';
 import GoesWith from './GoesWith.astro';
-import type { Book } from '../lib/books';
+import { bookUrl, type Book } from '../lib/books';
 import type { Download } from '../lib/downloads';
 
 interface Props {
   downloads: Download[];
   /** Puts cards next to each other on wider screens. */
   sideBySide?: boolean;
+  /** Makes the buttons big and red, like a buy button. */
+  primary?: boolean;
   /** Give every visible book to add a cover and links to the books each download goes with. */
   books?: Book[];
 }
-const { downloads, sideBySide = false, books } = Astro.props;
+const { downloads, sideBySide = false, primary = false, books } = Astro.props;
 const button = labels.downloadButton || 'Download';
 const coverFor = (f: Download) => books?.find((b) => f.books.includes(b.id));
+const buttonClass = primary ? 'btn-primary' : 'btn-ghost';
 const Title = books ? 'h4' : 'h3';
 ---
 
@@ -35,16 +39,21 @@ const Title = books ? 'h4' : 'h3';
           <div>
             <Title class="font-display text-xl text-cream-bright italic">{f.title}</Title>
             {f.description && <p class="mt-1 font-body text-sm text-cream/80">{f.description}</p>}
-            {books && <GoesWith ids={f.books} books={books} />}
+            {books && !f.fullBook && <GoesWith ids={f.books} books={books} />}
+            {f.fullBook && cover && freebies.aboutBookLabel && (
+              <p class="mt-2 font-body text-sm">
+                <a href={bookUrl(cover)} class="text-gold italic underline decoration-gold/40 underline-offset-2 hover:text-cream" data-about-book>{freebies.aboutBookLabel}</a>
+              </p>
+            )}
             {labels.downloadInfo && <p class="mt-2 font-body text-xs text-muted">{labels.downloadInfo.replace('{size}', f.size)}</p>}
             {cover && (
-              <a href={encodeURI(decodeURI(f.file))} download class="btn btn-ghost mt-4" aria-label={`${button}: ${f.title}`} data-download-button>
+              <a href={encodeURI(decodeURI(f.file))} download class:list={['btn mt-4', buttonClass]} aria-label={`${button}: ${f.title}`} data-download-button>
                 {button}
               </a>
             )}
           </div>
           {!cover && (
-            <a href={encodeURI(decodeURI(f.file))} download class="btn btn-ghost shrink-0" aria-label={`${button}: ${f.title}`} data-download-button>
+            <a href={encodeURI(decodeURI(f.file))} download class:list={['btn shrink-0', buttonClass]} aria-label={`${button}: ${f.title}`} data-download-button>
               {button}
             </a>
           )}

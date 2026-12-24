@@ -235,6 +235,11 @@ content:
         options:
           media: downloads
           extensions: [pdf]
+      - name: fullBook
+        label: This is the whole book
+        description: 'Tick when the PDF is a complete book or story you give away, not an extra. Pick its book below. The download then takes the place of the buy links on that book''s page, and is listed first on the Freebies page.'
+        type: boolean
+        default: false
       - name: books
         label: Show on these books' pages
         description: Pick any books whose own page should offer it. It always shows on the Freebies page too.
@@ -589,6 +594,7 @@ content:
       - { name: backLabel, label: Back link text, type: string }
       - { name: noLinksText, label: Text when a book has no buy links, type: string }
       - { name: reviewPrompt, label: Review request (below the buy buttons), type: string, description: 'Put [square brackets] around the word that should link to the book''s Amazon page. Only shows on books with "Ask readers for an Amazon review" ticked.' }
+      - { name: fullBookHeading, label: Heading above a whole book that's free to download, type: string }
       - { name: downloadsHeading, label: Free downloads heading, type: string }
       - { name: downloadButton, label: Download button text, type: string, required: true }
       - { name: downloadInfo, label: Small line under each download, type: string, description: 'Use {size} where the file size should appear. Leave blank to hide.' }
@@ -609,6 +615,8 @@ content:
       - { name: freeIntro, label: Free downloads intro, type: text }
       - { name: giftsHeading, label: Reader gifts heading, type: string }
       - { name: giftsIntro, label: Reader gifts intro, type: text }
+      - { name: fullBooksHeading, label: Heading for whole books and stories, type: string }
+      - { name: aboutBookLabel, label: Link from a whole book to its own page, type: string }
       - { name: goesWithLabel, label: '"Goes with" text (before the book names)', type: string }
       - { name: otherHeading, label: Heading for freebies that aren't part of a series, type: string }
       - { name: bookPageGiftHeading, label: Reader gifts heading on book pages, type: string }

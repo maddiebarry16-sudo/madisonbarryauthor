@@ -91,7 +91,6 @@ for (const { file, fm, body } of books) {
   if (!fm.hidden && !fm.cover) warnings.push(`${where}: "${fm.title}" has no cover image yet (a text placeholder is shown)`);
   if (!fm.hidden && !body.trim()) warnings.push(`${where}: "${fm.title}" has no description yet`);
   if (/PLACEHOLDER/.test(body)) warnings.push(`${where}: "${fm.title}" still has placeholder description text`);
-  if (!fm.hidden && !(fm.retailers ?? []).some((r) => r?.url)) warnings.push(`${where}: "${fm.title}" has no buy links yet`);
   const bookIds = new Set(books.map((b) => path.basename(b.file, '.md')));
   for (const inc of fm.includes ?? []) {
     const id = String(inc).split('/').pop().replace(/\.md$/, '');
@@ -127,6 +126,13 @@ for (const { file, d } of downloads) {
   for (const b of d.books ?? []) if (!allBookIds.has(refId(b))) errors.push(`${rel(file)}: is set to show on a book that doesn't exist: ${b}`);
   for (const s of d.series ?? []) if (!seriesNames.has(s)) errors.push(`${rel(file)}: is set to show on a series that doesn't exist: ${s}`);
   if (!d.hidden && !(d.books ?? []).length && !(d.series ?? []).length) warnings.push(`${rel(file)}: "${d.title}" has no books or series picked, so it only shows on the Freebies page`);
+}
+
+for (const { file, d } of downloads.filter(({ d }) => d.fullBook)) if (!(d.books ?? []).length) errors.push(`${rel(file)}: is marked as the whole book, but no book is picked`);
+// Books given away whole on the site don't need buy links.
+const givenAway = new Set(downloads.filter(({ d }) => d.fullBook && !d.hidden).flatMap(({ d }) => (d.books ?? []).map(refId)));
+for (const { file, fm } of visible) {
+  if (!(fm.retailers ?? []).some((r) => r?.url) && !givenAway.has(path.basename(file, '.md'))) warnings.push(`${rel(file)}: "${fm.title}" has no buy links yet`);
 }
 
 // ---------- Reader gifts

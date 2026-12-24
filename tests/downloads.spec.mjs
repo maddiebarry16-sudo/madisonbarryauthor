@@ -24,7 +24,23 @@ test('each book page lists exactly its own free downloads', async ({ page }) => 
     await page.goto(`/books/${b.slug}/`);
     const ids = await page.locator('[data-download]').evaluateAll((els) => els.map((e) => e.dataset.download));
     expect(ids.sort(), b.slug).toEqual(shownOn(b).map((d) => d.id).sort());
-    await expect(page.locator('[data-downloads]')).toHaveCount(ids.length ? 1 : 0);
+    const full = shownOn(b).filter((d) => d.fullBook);
+    await expect(page.locator('[data-downloads]'), b.slug).toHaveCount(ids.length > full.length ? 1 : 0);
+    // A whole book that's free takes the place of missing buy links.
+    await expect(page.locator('[data-full-book] [data-download]'), b.slug).toHaveCount(full.length);
+    await expect(page.locator('[data-buy]'), b.slug).toHaveCount(full.length && !(b.retailers ?? []).some((r) => r.url) ? 0 : 1);
+  }
+});
+
+test('whole books come first on the Freebies page and link to their own page', async ({ page }) => {
+  const full = downloads.filter((d) => d.fullBook && !d.hidden);
+  test.skip(!full.length, 'no whole books to download');
+  await page.goto('/freebies/');
+  const first = page.locator('[data-freebie-group]').first();
+  await expect(first.locator('[data-download]')).toHaveCount(full.length);
+  for (const d of full) {
+    const hrefs = d.books.map((b) => `/books/${refId(b)}/`);
+    expect(hrefs).toContain(await first.locator(`[data-download="${d.id}"] [data-about-book]`).getAttribute('href'));
   }
 });
 
