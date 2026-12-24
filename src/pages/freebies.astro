@@ -10,10 +10,12 @@ import { getGifts } from '../lib/gifts';
 
 const books = await getBooks();
 const gifts = await getGifts();
-// Each download goes under the series it's set to show on, or else the series of its first book.
-const downloads = (await getAllDownloads()).map((d) => ({ d, series: d.series[0] || books.find((b) => d.books.includes(b.id))?.data.series }));
+// Whole books come first. Every other download goes under the series it's set to show on, or else the series of its first book.
+const all = await getAllDownloads();
+const downloads = all.filter((d) => !d.fullBook).map((d) => ({ d, series: d.series[0] || books.find((b) => d.books.includes(b.id))?.data.series }));
 const names = seriesData.series.map((s) => s.name);
 const groups = [
+  { name: page.fullBooksHeading, items: all.filter((d) => d.fullBook) },
   ...names.map((name) => ({ name, items: downloads.filter((x) => x.series === name).map((x) => x.d) })),
   { name: page.otherHeading, items: downloads.filter((x) => !x.series || !names.includes(x.series)).map((x) => x.d) },
 ].filter((g) => g.items.length);

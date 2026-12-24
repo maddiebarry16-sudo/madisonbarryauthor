@@ -7,6 +7,7 @@
   "backLabel": "All books",
   "noLinksText": "Buy links coming soon.",
   "reviewPrompt": "Finished it? A short [review] on Amazon helps more than you'd think.",
+  "fullBookHeading": "Read it free",
   "downloadsHeading": "Free extras",
   "downloadButton": "Download",
   "downloadInfo": "PDF · {size}",
