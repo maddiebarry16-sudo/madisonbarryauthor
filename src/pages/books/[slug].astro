@@ -13,6 +13,7 @@ import { getDownloads } from '../../lib/downloads';
 import Gifts from '../../components/Gifts.astro';
 import freebies from '../../data/freebies.json';
 import { getGifts } from '../../lib/gifts';
+import { storeClick } from '../../lib/clicks';
 import { bookTags, fill, getTags, lengthLine } from '../../lib/tags';
 
 export async function getStaticPaths() {
@@ -128,11 +129,11 @@ const released = d.releaseDate?.toLocaleDateString('en-US', { year: 'numeric', m
 
         {showBuy && <div class="mt-10" data-buy>
           {labels.buyHeading && <h2 class="mb-4 font-display text-2xl italic">{labels.buyHeading}</h2>}
-          <BuyButtons retailers={d.retailers} emptyText={labels.noLinksText} />
+          <BuyButtons book={book.id} retailers={d.retailers} emptyText={labels.noLinksText} />
           {reviewParts && (
             <p class="mt-4 font-body text-sm text-muted" data-review-prompt>
               {reviewParts[1]}
-              {reviewParts[2] && <a href={amazonUrl} target="_blank" rel="noopener" class="underline decoration-gold/50 underline-offset-2 hover:text-gold">{reviewParts[2]}</a>}
+              {reviewParts[2] && <a href={amazonUrl} target="_blank" rel="noopener" data-goatcounter-click={storeClick(amazonUrl!, `${book.id}-review`, 'Amazon')} class="underline decoration-gold/50 underline-offset-2 hover:text-gold">{reviewParts[2]}</a>}
               {reviewParts[3]}
             </p>
           )}

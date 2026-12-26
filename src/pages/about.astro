@@ -6,6 +6,7 @@ import faq from '../data/faq.json';
 import general from '../data/general.json';
 import { faqGroups } from '../lib/faq';
 import { paragraphs } from '../lib/books';
+import { linkClick } from '../lib/clicks';
 
 const links = general.links.filter((l) => l.url);
 ---
@@ -48,7 +49,7 @@ const links = general.links.filter((l) => l.url);
         <ul class="flex flex-wrap justify-center gap-3">
           {links.map((l) => (
             <li>
-              <a href={l.url} target="_blank" rel="noopener" class="btn btn-ghost">
+              <a href={l.url} target="_blank" rel="noopener" data-goatcounter-click={linkClick(l.url, l.label)} class="btn btn-ghost">
                 {l.label}
               </a>
             </li>

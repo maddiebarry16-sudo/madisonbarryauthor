@@ -1,4 +1,6 @@
 // Sends a reader's answer to worker/index.js and shows the download buttons if it's right.
+import { slugify } from '../lib/slugify';
+
 interface GiftFile {
   name: string;
   size: number;
@@ -37,11 +39,14 @@ for (const list of document.querySelectorAll<HTMLElement>('[data-gifts]')) {
               a.href = f.url;
               a.download = f.name;
               a.className = 'btn btn-primary';
+              a.dataset.goatcounterClick = `download-${slugify(f.name.replace(/\.[^.]+$/, ''))}`;
               const many = result.files.length > 1 ? `${f.name.replace(/\.[^.]+$/, '')} · ` : '';
               a.textContent = `${texts.download} · ${many}${sizeText(f.size)}`;
               return a;
             }),
           );
+          // These links are new, so GoatCounter has to be told. If it hasn't loaded yet, it finds them itself.
+          (window as { goatcounter?: { bind_events?: () => void } }).goatcounter?.bind_events?.();
           card.dataset.open = '';
           form.hidden = true;
           if (hint) hint.hidden = true;

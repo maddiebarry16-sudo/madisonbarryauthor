@@ -67,6 +67,7 @@ test('a wrong answer can be retried, and a right one shows the download', async 
   await expect(status).toHaveText(texts.unlockedText);
   await expect(box).toBeHidden();
   await expect(card.locator('[data-files] a')).toHaveAttribute('href', '/api/gift?file=Gift.pdf');
+  await expect(card.locator('[data-files] a')).toHaveAttribute('data-goatcounter-click', 'download-gift');
 });
 
 test('answers are forgiving about how they are typed', () => {
