@@ -1,18 +1,21 @@
 ---
 import type { Book } from '../lib/books';
+import { storeClick } from '../lib/clicks';
 
 interface Props {
+  /** The book's id, used to name its clicks in GoatCounter. */
+  book: string;
   retailers: Book['data']['retailers'];
   emptyText?: string;
 }
-const { retailers, emptyText } = Astro.props;
+const { book, retailers, emptyText } = Astro.props;
 ---
 
 {
   retailers.length > 0 ? (
     <div class="flex flex-wrap gap-3" data-buy-buttons>
       {retailers.map((r, i) => (
-        <a href={r.url} class:list={['btn', i === 0 ? 'btn-primary' : 'btn-ghost']} target="_blank" rel="noopener">
+        <a href={r.url} class:list={['btn', i === 0 ? 'btn-primary' : 'btn-ghost']} target="_blank" rel="noopener" data-goatcounter-click={storeClick(r.url, book, r.store)}>
           {r.label || r.store}
         </a>
       ))}
