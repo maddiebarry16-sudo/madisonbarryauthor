@@ -28,7 +28,7 @@ const pages = ['/', '/books/', '/about/', '/start-here/', '/freebies/', ...books
 /** Collects console errors, page errors and failed same-site requests. */
 function watch(page) {
   const problems = [];
-  page.on('console', (m) => m.type() === 'error' && problems.push(`console: ${m.text()}`));
+  page.on('console', (m) => m.type() === 'error' && !m.location().url.includes('gc.zgo.at') && problems.push(`console: ${m.text()}`));
   page.on('pageerror', (e) => problems.push(`page error: ${e.message}`));
   page.on('response', (r) => {
     if (r.url().startsWith('http://127.0.0.1') && r.status() >= 400) problems.push(`${r.status()} ${r.url()}`);

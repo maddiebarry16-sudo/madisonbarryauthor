@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import general from '../data/general.json';
+import { linkClick } from '../lib/clicks';
 
 interface Props {
   title?: string;
@@ -127,14 +128,14 @@ const year = new Date().getFullYear();
             <ul class="mb-6 flex flex-wrap justify-center gap-x-6 gap-y-2">
               {links.map((l) => (
                 <li>
-                  <a href={l.url} class="transition-colors hover:text-gold" target="_blank" rel="noopener">
+                  <a href={l.url} data-goatcounter-click={linkClick(l.url, l.label)} class="transition-colors hover:text-gold" target="_blank" rel="noopener">
                     {l.label}
                   </a>
                 </li>
               ))}
               {footerLinks.map((l) => (
                 <li>
-                  <a href={l.url} class="transition-colors hover:text-gold">
+                  <a href={l.url} data-goatcounter-click={linkClick(l.url, l.label)} class="transition-colors hover:text-gold">
                     {l.label}
                   </a>
                 </li>
@@ -176,5 +177,6 @@ const year = new Date().getFullYear();
       update();
       top?.addEventListener('click', () => window.scrollTo({ top: 0 }));
     </script>
+    <script is:inline data-goatcounter="https://maddiebarry.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
   </body>
 </html>

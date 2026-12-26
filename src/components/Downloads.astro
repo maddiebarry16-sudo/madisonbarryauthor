@@ -6,6 +6,7 @@ import BookCover from './BookCover.astro';
 import GoesWith from './GoesWith.astro';
 import { bookUrl, type Book } from '../lib/books';
 import type { Download } from '../lib/downloads';
+import { downloadClick } from '../lib/clicks';
 
 interface Props {
   downloads: Download[];
@@ -47,13 +48,13 @@ const Title = books ? 'h4' : 'h3';
             )}
             {labels.downloadInfo && <p class="mt-2 font-body text-xs text-muted">{labels.downloadInfo.replace('{size}', f.size)}</p>}
             {cover && (
-              <a href={encodeURI(decodeURI(f.file))} download class:list={['btn mt-4', buttonClass]} aria-label={`${button}: ${f.title}`} data-download-button>
+              <a href={encodeURI(decodeURI(f.file))} download class:list={['btn mt-4', buttonClass]} aria-label={`${button}: ${f.title}`} data-download-button data-goatcounter-click={downloadClick(f.file)}>
                 {button}
               </a>
             )}
           </div>
           {!cover && (
-            <a href={encodeURI(decodeURI(f.file))} download class:list={['btn shrink-0', buttonClass]} aria-label={`${button}: ${f.title}`} data-download-button>
+            <a href={encodeURI(decodeURI(f.file))} download class:list={['btn shrink-0', buttonClass]} aria-label={`${button}: ${f.title}`} data-download-button data-goatcounter-click={downloadClick(f.file)}>
               {button}
             </a>
           )}

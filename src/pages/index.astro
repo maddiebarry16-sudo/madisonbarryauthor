@@ -41,7 +41,7 @@ const teaser = home.heroTeaser || (featured ? firstParagraph(featured.body) : ''
                 </a>
               )
             }
-            <BuyButtons retailers={featured.data.retailers} />
+            <BuyButtons book={featured.id} retailers={featured.data.retailers} />
           </div>
         </div>
       </section>

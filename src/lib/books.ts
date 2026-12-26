@@ -51,12 +51,7 @@ export function getFeatured(books: Book[]) {
   return featured[0];
 }
 
-export function slugify(s: string) {
-  return s
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-|-$/g, '');
-}
+export { slugify } from './slugify';
 
 /** First paragraph of a Markdown blurb, as plain text. */
 export function firstParagraph(md: string | undefined) {

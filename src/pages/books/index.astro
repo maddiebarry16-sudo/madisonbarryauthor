@@ -7,6 +7,7 @@ import Downloads from '../../components/Downloads.astro';
 import page from '../../data/books-page.json';
 import { getBooks, groupBySeries, slugify, sortTitle, type Book } from '../../lib/books';
 import { getSeriesDownloads } from '../../lib/downloads';
+import { storeClick } from '../../lib/clicks';
 import { bookTags, getTags, lengthLabels, lengthOf, tokens } from '../../lib/tags';
 
 const books = await getBooks();
@@ -129,7 +130,7 @@ const cardWidth = 'w-[calc(50%-12px)] sm:w-[calc(33.333%-16px)] md:w-[calc(25%-1
             {s.note && <p class="mx-auto mb-3 max-w-3xl text-center font-body text-sm text-muted italic">{s.note}</p>}
             {s.url && (
               <p class="mb-3 text-center">
-                <a href={s.url} target="_blank" rel="noopener" class="font-body text-sm text-gold italic hover:underline">
+                <a href={s.url} target="_blank" rel="noopener" data-goatcounter-click={storeClick(s.url, `${s.id.replace(/-series$/, '')}-series`)} class="font-body text-sm text-gold italic hover:underline">
                   {page.seriesLinkLabel} →
                 </a>
               </p>

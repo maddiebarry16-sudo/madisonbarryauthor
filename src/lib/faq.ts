@@ -1,5 +1,6 @@
 import faq from '../data/faq.json';
 import general from '../data/general.json';
+import { linkClick } from './clicks';
 
 const escapeHtml = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
@@ -15,7 +16,8 @@ export function richText(text: string, base?: URL) {
       if (!url) return link === undefined ? words : whole;
       const external = /^https:/.test(url);
       const href = base ? new URL(url, base).href : url;
-      return `<a href="${href}"${external ? ' target="_blank" rel="noopener"' : ''}>${words}</a>`;
+      const click = !base && linkClick(url, words);
+      return `<a href="${href}"${external ? ' target="_blank" rel="noopener"' : ''}${click ? ` data-goatcounter-click="${click}"` : ''}>${words}</a>`;
     })
     .replace(/\*([^*]+)\*/g, '<em>$1</em>');
 }
